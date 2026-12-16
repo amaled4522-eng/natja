@@ -4,587 +4,708 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>낱자 NATJA — Read Korean in 60 seconds</title>
-<meta name="description" content="A free 60-second Hangul arcade. Build Korean blocks from letters (ㄱ g + ㅏ a = 가), learn real K-words like 라면 ramyeon and 대박 daebak, and see your strongest and trickiest letters. No sign-up, no ads.">
-<meta name="theme-color" content="#070a11">
+<meta name="description" content="A free 60-second Hangul arcade. Build Korean blocks from letters (ㄱ g + ㅏ a = 가), hear and read real K-words from K-Pop, K-Drama, K-Food and travel packs, and see your strongest and trickiest letters. No sign-up, no ads.">
+<meta name="theme-color" content="#f6f4ef">
 <meta property="og:title" content="낱자 NATJA — Read Korean in 60 seconds">
 <meta property="og:description" content="Tap letters, build blocks, read real K-words. A free 60-second Hangul arcade for beginners.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235ef2c6'/%3E%3Ctext x='32' y='46' font-size='36' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23070a11'%3E%E1%84%82%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23141413'/%3E%3Ctext x='32' y='45' font-size='34' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23f6f4ef'%3E%E1%84%82%3C/text%3E%3C/svg%3E">
 <style>
   :root{
-    color-scheme:dark;
-    --bg:#070a11;
-    --panel:#121926;
-    --panel2:#182233;
-    --line:rgba(255,255,255,.10);
-    --ink:#eef4fb;
-    --sub:#8b9ab0;
-    --mint:#5ef2c6;
-    --mint2:#25b18a;
-    --pink:#ff6f9c;
-    --gold:#ffd166;
-    --bad:#ff7a7a;
-    --r:18px;
-    --tap:58px;
-    --font:"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
-    --disp:"Jua","Black Han Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    color-scheme:light;
+    --paper:#f6f4ef;
+    --paper-2:#efece3;
+    --card:#ffffff;
+    --ink:#141413;
+    --ink-2:#3b3a35;
+    --sub:#6b6a65;
+    --line:#e2dfd7;
+    --line-2:#cdc7b8;
+    --indigo:#1d4ed8;
+    --indigo-2:#1639a6;
+    --indigo-soft:#eef2fd;
+    --red:#c83e2b;
+    --red-soft:#fbeeea;
+    --green:#15803d;
+    --green-soft:#ecf3ee;
+    --serif:"Hahmlet","Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --r:12px;
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
   html{-webkit-text-size-adjust:100%}
   body{
-    background:
-      radial-gradient(900px 520px at 50% -8%, #14304a 0%, transparent 62%),
-      radial-gradient(700px 460px at 92% 106%, #3a1830 0%, transparent 60%),
-      radial-gradient(600px 420px at 4% 96%, #10302a 0%, transparent 62%),
-      var(--bg);
+    background:var(--paper);
     color:var(--ink);
-    font-family:var(--font);
+    font-family:var(--sans);
+    font-size:15px;
+    line-height:1.55;
     min-height:100vh;
     min-height:100dvh;
     overflow-x:hidden;
-    -webkit-font-smoothing:antialiased;
-  }
-  .app{
-    width:100%;
-    max-width:540px;
-    margin:0 auto;
-    min-height:100vh;
-    min-height:100dvh;
     display:flex;
     flex-direction:column;
-    padding:calc(10px + env(safe-area-inset-top)) 16px calc(12px + env(safe-area-inset-bottom));
+    -webkit-font-smoothing:antialiased;
   }
-  /* ── top bar ── */
-  .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;min-height:34px}
-  .brand{display:flex;align-items:center;gap:9px;min-width:0}
+  main.wrap{flex:1 0 auto;width:100%}
+  button{font-family:inherit}
+  .wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 18px}
+  @media (min-width:720px){ .wrap{padding:0 28px} }
+
+  /* ── header ───────────────────────────────────────────────── */
+  .sitehead{
+    position:sticky;top:0;z-index:20;
+    background:var(--paper);
+    border-bottom:1px solid var(--line);
+    padding-top:env(safe-area-inset-top);
+  }
+  .headin{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px}
+  .brand{
+    appearance:none;background:none;border:0;padding:0;cursor:pointer;
+    display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-align:left;
+  }
   .mark{
-    width:30px;height:30px;border-radius:9px;flex:0 0 auto;
-    background:linear-gradient(180deg,#8ff5cd,#39c99d);
-    color:#04140f;font-weight:900;font-size:17px;
+    width:30px;height:30px;flex:0 0 auto;border-radius:8px;font-family:var(--sans);
+    border:1px solid var(--line-2);background:var(--card);
     display:flex;align-items:center;justify-content:center;
-    box-shadow:0 6px 18px -8px rgba(94,242,198,.9);
-    font-family:var(--disp);
+    font-size:15px;font-weight:700;line-height:1;
   }
-  .brand b{font-size:15px;font-weight:800;letter-spacing:.14em}
-  .brand small{display:block;font-size:10.5px;color:var(--sub);font-weight:700;letter-spacing:.1em;margin-top:1px}
-  .iconbtn{
-    appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.04);
-    color:var(--sub);border-radius:11px;height:34px;padding:0 11px;
-    font-size:12px;font-weight:700;font-family:inherit;cursor:pointer;
-    display:flex;align-items:center;gap:6px;
+  .brandname{font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1;display:flex;align-items:baseline;gap:7px}
+  .brandname small{font-family:var(--sans);font-size:9.5px;font-weight:700;letter-spacing:.2em;color:var(--sub)}
+  .nav{display:flex;align-items:center;gap:8px;min-width:0}
+  .navlinks{display:none;align-items:center;gap:2px}
+  @media (min-width:760px){ .navlinks{display:flex} }
+  .navlink{
+    appearance:none;background:none;border:0;cursor:pointer;
+    padding:7px 9px;font-size:13px;font-weight:600;color:var(--ink-2);
+    border-radius:7px;letter-spacing:-.01em;white-space:nowrap;
   }
-  .iconbtn:active{transform:scale(.97)}
+  .navlink:hover{background:var(--paper-2);color:var(--ink)}
+  .soundbtn{
+    appearance:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+    height:32px;padding:0 11px;border-radius:999px;
+    border:1px solid var(--line-2);background:var(--card);
+    font-size:12px;font-weight:650;color:var(--ink-2);
+  }
+  .soundbtn:hover{border-color:var(--ink-2)}
+  .soundbtn .dot{width:7px;height:7px;border-radius:50%;background:var(--green);flex:0 0 auto}
+  .soundbtn .dot.off{background:var(--line-2)}
+  @media (max-width:400px){ .brandname small{display:none} }
 
-  .screen{display:none;flex:1;flex-direction:column;min-height:0}
-  .screen.on{display:flex;animation:fade .24s ease both}
-  @keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+  /* ── screens ───────────────────────────────────────────────── */
+  .screen{display:none}
+  .screen.on{display:block;animation:fade .18s ease both}
+  @keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 
-  /* ── home ── */
-  .hero{margin:8px 0 4px;text-align:center}
-  .demo{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;margin:10px 0 16px}
-  .demo .mini{
+  /* ── home: hero ────────────────────────────────────────────── */
+  .hero{display:grid;gap:30px;padding:34px 0 30px}
+  @media (min-width:900px){
+    .hero{grid-template-columns:1.12fr .88fr;align-items:center;gap:52px;padding:58px 0 44px}
+  }
+  .kicker{
+    margin:0 0 14px;font-size:11px;font-weight:700;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--red);
+  }
+  .display{
+    font-family:var(--serif);font-weight:700;margin:0;
+    font-size:clamp(37px,7.4vw,58px);line-height:1.04;letter-spacing:-.025em;
+  }
+  .lede{margin:16px 0 0;color:var(--sub);font-size:15.5px;line-height:1.65;max-width:44ch}
+  .cta{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+  @media (max-width:540px){ .cta{flex-direction:column;align-items:stretch} .cta .btn{width:100%} }
+  .today{display:flex;flex-direction:column;gap:4px;margin-top:22px;font-size:13px;color:var(--sub);min-height:20px}
+  .meta{line-height:1.5}
+  .meta b{color:var(--ink);font-weight:700}
+
+  /* specimen plate */
+  .plate{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .platehead{
+    display:flex;justify-content:space-between;gap:10px;align-items:baseline;
+    font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--sub);
+    border-bottom:1px solid var(--line);padding-bottom:10px;
+  }
+  .specimen{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;padding:24px 0 20px}
+  .box{
     display:flex;flex-direction:column;align-items:center;justify-content:center;
-    width:52px;height:58px;border-radius:14px;
-    background:linear-gradient(180deg,#1b2637,#141c29);
-    border:1px solid var(--line);
-    box-shadow:inset 0 -3px 0 rgba(0,0,0,.45), 0 8px 18px -14px #000;
-    font-size:27px;font-weight:800;line-height:1;
+    width:50px;height:58px;border-radius:9px;border:1px solid var(--line-2);
+    background:var(--paper);font-size:24px;font-weight:700;line-height:1;
   }
-  .demo .mini small{font-size:10px;color:var(--sub);font-weight:700;margin-top:5px;letter-spacing:.02em}
-  .demo .arrow{color:var(--sub);font-size:17px;padding:0 1px}
-  .demo .made{
+  .box small{font-size:10px;font-weight:600;color:var(--sub);margin-top:4px;font-family:var(--sans)}
+  .op{color:var(--sub);font-size:15px}
+  .arrow{color:var(--sub);font-size:15px;padding:0 2px}
+  .made{
     display:flex;flex-direction:column;align-items:center;justify-content:center;
-    width:62px;height:68px;border-radius:16px;
-    background:linear-gradient(180deg,rgba(94,242,198,.20),rgba(94,242,198,.06));
-    border:1px solid rgba(94,242,198,.55);color:#dcfff3;
-    font-size:32px;font-weight:900;line-height:1;
-    box-shadow:0 12px 30px -16px rgba(94,242,198,.9);
+    width:64px;height:72px;border-radius:11px;background:var(--ink);color:#fff;
+    font-size:32px;font-weight:700;line-height:1;font-family:var(--serif);
   }
-  .demo .made small{font-size:10.5px;color:var(--mint);font-weight:800;margin-top:5px}
-  .wordmark{
-    font-family:var(--disp);
-    font-size:clamp(40px,13vw,54px);line-height:1;margin:0;letter-spacing:.01em;
-    background:linear-gradient(180deg,#ffffff 25%,#9ff0d3 100%);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-  }
-  .wordmark span{
-    display:block;margin-top:7px;font-size:13px;letter-spacing:.42em;
-    color:var(--sub);-webkit-text-fill-color:var(--sub);font-family:var(--font);font-weight:800;
-  }
-  .tagline{margin:12px 0 0;color:var(--sub);font-size:14px;line-height:1.55}
-  .tagline b{color:var(--ink);font-weight:800}
+  .made small{font-family:var(--sans);font-size:10px;font-weight:600;color:rgba(255,255,255,.72);margin-top:4px}
+  .platenote{margin:0;padding-top:13px;border-top:1px solid var(--line);font-size:12.5px;color:var(--sub);line-height:1.6}
 
-  .actions{display:flex;flex-direction:column;gap:9px;margin-top:auto;padding-top:20px}
+  /* ── bands ─────────────────────────────────────────────────── */
+  .band{padding:28px 0;border-top:1px solid var(--line)}
+  .homechart{padding:22px 0 6px;border-top:1px solid var(--line);display:flex}
+  .bandhead{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:14px}
+  .bandhead h2{font-family:var(--serif);font-size:18px;font-weight:700;margin:0;letter-spacing:-.01em}
+  .bandhead span{font-size:12px;color:var(--sub);text-align:right}
+  @media (max-width:520px){ .bandhead{display:block} .bandhead span{display:block;margin-top:3px;text-align:left} }
+
+  /* buttons */
   .btn{
-    appearance:none;font-family:inherit;cursor:pointer;text-align:left;
-    min-height:var(--tap);border-radius:var(--r);
-    border:1px solid var(--line);background:var(--panel);color:var(--ink);
-    font-size:16.5px;font-weight:800;letter-spacing:-.01em;
-    display:flex;align-items:center;gap:11px;padding:0 16px;
-    transition:transform .07s ease, background .15s ease, border-color .15s ease;
+    appearance:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    min-height:46px;padding:0 18px;border-radius:10px;
+    border:1px solid var(--line-2);background:var(--card);color:var(--ink);
+    font-size:14.5px;font-weight:650;letter-spacing:-.01em;text-align:left;justify-content:flex-start;
+    transition:background .12s ease,border-color .12s ease,transform .06s ease;
   }
-  .btn:active{transform:scale(.985)}
-  .btn .ico{
-    width:30px;height:30px;flex:0 0 auto;border-radius:9px;
-    background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;
-    font-size:14px;font-weight:800;color:var(--sub);
-  }
-  .btn .k{margin-left:auto;font-size:11.5px;font-weight:800;color:var(--sub);letter-spacing:.04em}
-  .btn.primary{
-    background:linear-gradient(180deg,#8ff5cd,#3fce9d);
-    color:#04170f;border-color:transparent;
-    box-shadow:0 14px 34px -16px rgba(94,242,198,.85), inset 0 -3px 0 rgba(0,0,0,.18);
-  }
-  .btn.primary .ico{background:rgba(4,23,15,.14);color:#04170f}
-  .btn.primary .k{color:rgba(4,23,15,.6)}
-  .btn.ghost{background:rgba(255,255,255,.03)}
+  .btn:active{transform:translateY(1px)}
+  .btn:hover{border-color:var(--ink-2)}
+  .btn.primary{background:var(--indigo);border-color:var(--indigo);color:#fff}
+  .btn.primary:hover{background:var(--indigo-2);border-color:var(--indigo-2)}
+  .btn .k{margin-left:auto;padding-left:8px;font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;opacity:.62}
+  .btn.primary .k{opacity:.8}
+  .btn.ghost{background:transparent}
   .btn.center{justify-content:center;text-align:center}
+  .btn.hide{display:none}
   .btn:disabled{opacity:.45;cursor:not-allowed}
-  .row2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-  .meta{margin-top:2px;text-align:center;color:var(--sub);font-size:12px;min-height:16px;line-height:1.5}
-  .meta b{color:var(--gold)}
-  .meta .fire{color:var(--pink)}
+  .linkbtn{
+    appearance:none;background:none;border:0;padding:2px 0;cursor:pointer;
+    font-size:12.5px;font-weight:600;color:var(--sub);
+    text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(107,106,101,.35);
+  }
+  .linkbtn:hover{color:var(--ink)}
+  .linkbtn.danger{color:var(--red);text-decoration-color:rgba(200,62,43,.45)}
 
-  /* ── play ── */
-  .hud{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:2px 0 7px}
-  .score{font-variant-numeric:tabular-nums;font-weight:900;font-size:30px;letter-spacing:-.02em;line-height:1}
-  .combo{font-size:11.5px;font-weight:800;color:var(--gold);opacity:.35;margin-top:5px;letter-spacing:.04em}
-  .combo.on{opacity:1}
-  .hudR{display:flex;gap:6px;align-items:center}
-  .quitbtn{width:34px;padding:0;justify-content:center;font-size:13px;color:var(--sub)}
+  /* mode cards */
+  .modes{display:grid;gap:9px}
+  @media (min-width:720px){ .modes{grid-template-columns:repeat(3,1fr)} }
+  .mode{
+    appearance:none;cursor:pointer;text-align:left;font:inherit;color:var(--ink);
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:16px 16px 14px;display:flex;flex-direction:column;gap:5px;min-height:138px;
+    transition:border-color .12s ease,box-shadow .12s ease;
+  }
+  .mode:hover{border-color:var(--line-2);box-shadow:0 10px 26px -22px rgba(20,20,19,.55)}
+  .mode .meta{font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--sub)}
+  .mode strong{font-size:15.5px;font-weight:700;letter-spacing:-.01em}
+  .mode p{margin:2px 0 0;font-size:12.5px;color:var(--sub);line-height:1.55}
+  .mode .go{margin-top:auto;padding-top:10px;font-size:12.5px;font-weight:700;color:var(--indigo)}
+
+  /* word packs */
+  .packs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  @media (min-width:760px){ .packs{grid-template-columns:repeat(5,1fr)} }
+  .pack{
+    appearance:none;cursor:pointer;text-align:left;font:inherit;color:var(--ink);
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:11px 12px;display:flex;flex-direction:column;gap:1px;
+    transition:border-color .12s ease,background .12s ease;
+  }
+  .pack:hover{border-color:var(--line-2)}
+  .pack b{font-size:13.5px;font-weight:700;letter-spacing:-.01em}
+  .pack small{font-size:11px;color:var(--sub)}
+  .pack.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .pack.on small{color:rgba(255,255,255,.66)}
+
+  /* stamps */
+  .stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:860px}
+  .stamp{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+  .stamp .seal{
+    width:48px;height:48px;border-radius:50%;border:1px dashed var(--line-2);
+    background:var(--card);display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-size:15px;font-weight:700;color:var(--sub);
+  }
+  .stamp.done .seal{border:1px solid var(--green);border-style:solid;background:var(--green-soft);color:var(--green)}
+  .stamp b{font-size:10.5px;font-weight:700;line-height:1.25;color:var(--ink-2);letter-spacing:-.01em}
+  .stamp small{font-size:9.5px;color:var(--sub);line-height:1.3;display:block}
+  @media (max-width:560px){
+    .stamps{grid-template-columns:repeat(3,1fr);gap:12px 8px}
+    .stamp .seal{width:42px;height:42px;font-size:14px}
+    .stamp b{font-size:10.5px}
+    .stamp small{font-size:9px}
+  }
+
+  /* ── play ──────────────────────────────────────────────────── */
+  .playwrap{max-width:700px;margin:0 auto;padding:16px 0 40px}
+  .playtop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .playtop-l{display:flex;align-items:center;gap:10px;min-width:0}
+  .playmode{font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .playtop-r{display:flex;align-items:center;gap:6px}
   .chip{
-    font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--sub);
-    border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:rgba(255,255,255,.03);
-    font-variant-numeric:tabular-nums;
+    font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--sub);
+    border:1px solid var(--line);border-radius:999px;padding:4px 9px;background:var(--card);
+    font-variant-numeric:tabular-nums;white-space:nowrap;
   }
-  .bar{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
-  .bar > i{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,var(--mint),#8cc6ff);transition:width .1s linear}
-  .bar.low > i{background:linear-gradient(90deg,var(--bad),var(--gold))}
-  .timerow{display:flex;justify-content:space-between;align-items:center;color:var(--sub);font-size:11px;font-weight:700;margin:6px 2px 0;font-variant-numeric:tabular-nums}
-  .timerow .hintbtn{
-    appearance:none;background:none;border:none;padding:0;color:var(--sub);font:inherit;cursor:pointer;
-    text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(139,154,176,.4);
+  .chip.bonus{color:var(--indigo);border-color:var(--indigo);background:var(--indigo-soft)}
+  .chip.hide{display:none}
+  .scorebar{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:8px}
+  .score{font-size:38px;font-weight:700;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
+  .combos{text-align:right;padding-bottom:3px}
+  .combo{font-size:11px;font-weight:700;letter-spacing:.07em;color:var(--sub);opacity:.5}
+  .combo.on{opacity:1;color:var(--ink)}
+  .combo.fever{color:var(--indigo);opacity:1;letter-spacing:.1em;font-size:11.5px}
+  .combo.fever:empty{display:none}
+  .bar{height:3px;border-radius:99px;background:var(--line);overflow:hidden}
+  .bar > i{display:block;height:100%;width:100%;background:var(--ink);transition:width .1s linear}
+  .bar.low > i{background:var(--red)}
+  .clockrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:7px 0 14px;font-size:11.5px;font-weight:600;color:var(--sub);font-variant-numeric:tabular-nums}
+  .hintbtn{
+    appearance:none;background:none;border:0;padding:0;cursor:pointer;font:inherit;
+    color:var(--sub);text-decoration:underline;text-underline-offset:3px;
   }
+  .hintbtn:hover{color:var(--ink)}
 
-  .stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:relative;padding:8px 0 2px;min-height:0}
-  /* the hear button keeps its slot, so showing it never moves the tiles */
-  .hearslot{min-height:38px;display:flex;align-items:center;justify-content:center}
-  /* feedback + Next own a fixed band, so the options below never jump */
-  .reply{flex:0 0 auto;min-height:106px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;padding-top:6px}
-  .promptMain{text-align:center;font-size:14.5px;font-weight:800;line-height:1.4;letter-spacing:-.01em}
-  .promptMain em{font-style:normal;color:var(--mint)}
-  .promptSub{text-align:center;color:var(--sub);font-size:12px;font-weight:700;line-height:1.45;margin-top:-4px}
-  .promptSub b{color:#cbd8e8}
+  .workspace{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:24px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:12px;min-height:226px;
+  }
+  .promptMain{text-align:center;font-size:14.5px;font-weight:650;line-height:1.4;letter-spacing:-.01em}
+  .promptMain em{font-style:normal;color:var(--indigo)}
+  .promptSub{text-align:center;color:var(--sub);font-size:12.5px;font-weight:500;line-height:1.45}
 
-  .tiles{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;row-gap:8px}
+  .tiles{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;row-gap:7px}
   .tiles.can-hear{cursor:pointer}
-  .tiles.can-hear .tile:not(.has-spk):active{transform:scale(.98)}
   .tile{
     display:flex;flex-direction:column;align-items:center;justify-content:center;
-    min-width:60px;height:66px;padding:0 10px;border-radius:15px;
-    background:linear-gradient(180deg,#1c2738,#131a26);
-    border:1px solid var(--line);
-    box-shadow:inset 0 -3px 0 rgba(0,0,0,.4), 0 10px 22px -18px #000;
-    position:relative;
+    min-width:56px;height:64px;padding:0 10px;border-radius:9px;position:relative;
+    background:var(--paper);border:1px solid var(--line-2);
   }
   .tile.has-spk{cursor:pointer}
-  .tile.has-spk:active{transform:scale(.97)}
-  .tile .spk{position:absolute;right:5px;top:4px;font-size:9.5px;line-height:1;opacity:.62}
-  .tile b{font-size:29px;font-weight:900;line-height:1}
-  .tile small{font-size:10.5px;color:var(--sub);font-weight:700;margin-top:4px;letter-spacing:.02em}
-  .tile.huge{min-width:104px;height:112px;border-radius:20px;background:linear-gradient(180deg,#22313f,#141d29);border-color:rgba(255,255,255,.14)}
-  .tile.huge b{font-size:54px}
-  .tile.huge small{font-size:12px;color:var(--mint)}
-  .tile.blank{border-style:dashed;border-color:rgba(255,209,102,.5);background:rgba(255,209,102,.06);color:rgba(255,209,102,.85)}
-  .tile.blank b{color:rgba(255,209,102,.9);font-size:26px}
-  .tile.mini{min-width:40px;height:50px;padding:0 7px;border-radius:11px}
-  .tile.mini b{font-size:22px}
-  .tile.mini small{font-size:9px;margin-top:3px}
-  .tile.ask{border-color:rgba(94,242,198,.7);box-shadow:inset 0 -3px 0 rgba(0,0,0,.4), 0 0 0 3px rgba(94,242,198,.12)}
-  .op{color:var(--sub);font-size:19px;font-weight:700;padding:0 2px}
-  .eq{color:var(--sub);font-size:19px;font-weight:700;padding:0 1px}
-  .sylgroup{
-    display:flex;align-items:center;gap:5px;padding:6px;border-radius:16px;
-    border:1px dashed rgba(94,242,198,.45);background:rgba(94,242,198,.05);
+  .tile.has-spk:active{transform:scale(.98)}
+  .tile .spk{position:absolute;right:7px;top:6px;font-size:9.5px;line-height:1;color:var(--sub)}
+  .tile b{font-size:27px;font-weight:700;line-height:1}
+  .tile small{font-size:10px;color:var(--sub);font-weight:600;margin-top:3px;letter-spacing:.02em}
+  .tile.huge{min-width:92px;height:100px;border-radius:12px;background:var(--card);border-color:var(--ink)}
+  .tile.huge b{font-size:46px}
+  .tile.huge small{font-size:11.5px;color:var(--ink-2)}
+  .tile.blank{border-style:dashed;background:var(--card);color:var(--sub)}
+  .tile.blank b{font-size:24px;color:var(--line-2)}
+  .tile.mini{min-width:38px;height:48px;padding:0 6px;border-radius:8px}
+  .tile.mini b{font-size:21px}
+  .tile.mini small{font-size:9px;margin-top:2px}
+  .tile.ask{border-color:var(--indigo)}
+  .op,.eq{color:var(--sub);font-size:16px;padding:0 1px}
+  .sylgroup{display:flex;align-items:center;gap:4px;padding:5px;border-radius:10px;border:1px dashed var(--line-2);background:var(--paper)}
+  .poses{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;flex-basis:100%}
+  .poses span{font-size:10px;font-weight:700;color:var(--sub);border:1px dashed var(--line-2);border-radius:6px;padding:2px 7px;letter-spacing:.03em}
+  .poses span.on{color:var(--indigo);border-style:solid;border-color:var(--indigo);background:var(--indigo-soft)}
+  .sceneword{
+    font-size:15px;font-weight:600;line-height:1.3;padding:8px 10px;border-radius:8px;
+    background:var(--paper);border:1px solid var(--line);max-width:100%;text-align:center;
   }
-  .poses{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
-  .poses span{
-    font-size:10.5px;font-weight:800;color:var(--sub);letter-spacing:.03em;
-    border:1px dashed rgba(255,255,255,.16);border-radius:8px;padding:3px 8px;
-  }
-  .poses span.on{color:var(--mint);border-color:rgba(94,242,198,.5);border-style:solid;background:rgba(94,242,198,.08)}
 
-  .feedback{max-width:100%;text-align:center;min-height:18px;font-size:12.5px;font-weight:700;color:var(--sub);line-height:1.45;opacity:0;transition:opacity .16s;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+  .hearslot{min-height:34px;display:flex;align-items:center;justify-content:center}
+  .hear{
+    appearance:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+    min-height:34px;padding:0 13px;border-radius:999px;
+    border:1px solid var(--ink);background:var(--ink);color:#fff;
+    font-size:12px;font-weight:650;letter-spacing:.01em;
+  }
+  .hear:active{transform:translateY(1px)}
+  .hear.off{display:none}
+
+  .reply{width:100%;min-height:46px;margin-top:0;padding-top:4px;display:flex;flex-direction:column;gap:6px}
+  .feedback{
+    font-size:12.5px;font-weight:500;color:var(--sub);line-height:1.5;text-align:center;
+    opacity:0;transition:opacity .16s;display:flex;flex-direction:column;align-items:center;gap:6px;
+  }
   .feedback.on{opacity:1}
-  .feedback.bad{color:#ffb9b9}
-  .feedback b{color:var(--gold)}
+  .feedback.bad{color:var(--red)}
+  .feedback b{color:var(--ink);font-weight:700}
+  .feedback.bad b{color:var(--ink)}
   .reward{
-    margin-top:5px;display:flex;flex-direction:row;align-items:baseline;justify-content:center;gap:7px;flex-wrap:wrap;
-    padding:5px 12px;border-radius:12px;
-    background:linear-gradient(180deg,rgba(94,242,198,.14),rgba(94,242,198,.04));
-    border:1px solid rgba(94,242,198,.38);
-    animation:pop .22s ease both;
+    display:flex;flex-direction:row;align-items:baseline;justify-content:center;gap:8px;flex-wrap:wrap;
+    margin-top:4px;padding:7px 12px;border-radius:9px;
+    background:var(--green-soft);border:1px solid rgba(21,128,61,.28);
+    animation:pop .2s ease both;
   }
-  .reward .rwKo{font-size:19px;font-weight:900;color:#dcfff3;letter-spacing:.02em;line-height:1.2}
-  .reward .rwRom{font-size:11.5px;font-weight:800;color:var(--mint);letter-spacing:.04em;line-height:1.2}
-  .reward .rwEn{font-size:11px;color:#b9c7d8;font-weight:700;line-height:1.2}
-  @keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
-  .shake{animation:shake .24s ease}
-  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-
-  .options{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding-top:8px}
-  .opt{
-    appearance:none;font-family:inherit;cursor:pointer;
-    min-height:clamp(64px,16vw,80px);
-    border-radius:16px;border:1px solid var(--line);
-    background:linear-gradient(180deg,#18212f,#121926);color:var(--ink);
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-    box-shadow:inset 0 -3px 0 rgba(0,0,0,.38);
-    transition:transform .07s ease, background .12s ease, border-color .12s ease;
-    position:relative;padding:6px 8px;
-  }
-  .opt .ov{font-size:clamp(26px,8vw,32px);font-weight:900;line-height:1.05;letter-spacing:-.01em}
-  .opt.jamo .ov{font-size:clamp(30px,9vw,36px)}
-  .opt.word .ov{font-size:clamp(18px,5.4vw,24px);line-height:1.15;word-break:keep-all}
-  .opt .rom{font-size:10.5px;font-weight:800;color:var(--sub);letter-spacing:.03em}
-  .opt .num{position:absolute;left:9px;top:7px;font-size:10px;font-weight:800;color:rgba(139,154,176,.75)}
-  .opt:active{transform:scale(.98)}
-  .opt.right{background:rgba(94,242,198,.16);border-color:var(--mint);color:#eafff6}
-  .opt.right .rom{color:#9df3d5}
-  .opt.wrong{background:rgba(255,122,122,.16);border-color:var(--bad);color:#ffecec}
-  .opt.dim{opacity:.38}
-  .opt:disabled{cursor:default}
-  .playfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:9px}
-  .linkbtn{
-    appearance:none;background:none;border:none;padding:4px 0;cursor:pointer;
-    color:var(--sub);font:inherit;font-size:11.5px;font-weight:700;
-    text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(139,154,176,.35);
-  }
-  .linkbtn.danger{color:#ff9d9d;text-decoration-color:rgba(255,157,157,.5)}
-  .nextwrap{padding-top:0;min-height:36px;display:flex;align-items:center}
+  .reward .rwKo{font-size:17px;font-weight:700;color:var(--ink)}
+  .reward .rwRom{font-size:11.5px;font-weight:700;color:var(--green);letter-spacing:.02em}
+  .reward .rwEn{font-size:11.5px;color:var(--ink-2)}
+  @keyframes pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+  .nextwrap{min-height:34px;display:flex;align-items:center;justify-content:center;padding-top:4px}
   .nextwrap.hide{visibility:hidden;pointer-events:none}
+  .shake{animation:shake .22s ease}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 
-  /* ── result ── */
-  .result{display:flex;flex-direction:column;gap:13px;padding:4px 0 0}
+  .options{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:10px}
+  @media (min-width:560px){ .options{grid-template-columns:repeat(4,1fr)} }
+  .opt{
+    appearance:none;cursor:pointer;position:relative;
+    min-height:66px;padding:8px 8px;border-radius:10px;
+    border:1px solid var(--line);background:var(--card);color:var(--ink);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    transition:border-color .12s ease,background .12s ease,transform .06s ease;
+  }
+  .opt:hover{border-color:var(--line-2)}
+  .opt:active{transform:translateY(1px)}
+  .opt .ov{font-size:27px;font-weight:700;line-height:1.1;letter-spacing:-.01em}
+  .opt.jamo .ov{font-size:30px}
+  .opt.word .ov{font-size:19px;line-height:1.2;word-break:keep-all}
+  .opt .rom{font-size:10.5px;font-weight:600;color:var(--sub);letter-spacing:.02em}
+  .opt .num{position:absolute;left:8px;top:5px;font-size:9.5px;font-weight:700;color:rgba(107,106,101,.55)}
+  .opt.right{border-color:var(--green);background:var(--green-soft)}
+  .opt.right .rom{color:var(--green)}
+  .opt.wrong{border-color:var(--red);background:var(--red-soft)}
+  .opt.wrong .rom{color:var(--red)}
+  .opt.dim{opacity:.4}
+  .opt:disabled{cursor:default}
+  .playfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;padding-top:10px;border-top:1px solid var(--line);font-size:11.5px;color:var(--sub)}
+
+  /* ── result ────────────────────────────────────────────────── */
+  .result{max-width:700px;margin:0 auto;padding:22px 0 40px;display:flex;flex-direction:column;gap:14px}
+  .resCard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px}
   .resHead{text-align:center}
-  .resMode{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--sub)}
-  .resGrade{font-family:var(--disp);font-size:clamp(30px,9vw,38px);letter-spacing:-.01em;margin:7px 0 0}
-  .resGrade.gold{color:var(--gold)}
-  .resScore{font-size:clamp(44px,14vw,58px);font-weight:900;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1.05}
-  .resScore small{font-size:13px;color:var(--sub);font-weight:800;margin-left:5px;letter-spacing:.04em}
-  .resLine{color:var(--sub);font-size:12px;font-weight:700;margin-top:2px}
-  .grid{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;padding:2px 0}
-  .sq{width:15px;height:15px;border-radius:4px;background:rgba(255,255,255,.1)}
-  .sq.ok{background:var(--mint)}
-  .sq.miss{background:var(--bad)}
-  .insights{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .ins{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
-  .ins .k{display:block;font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--sub);text-transform:uppercase}
-  .ins .v{display:block;font-size:13.5px;font-weight:800;margin-top:3px;line-height:1.35}
-  .ins.good .v{color:var(--mint)}
-  .ins.bad .v{color:var(--gold)}
-  .review{font-size:12px;color:var(--sub);font-weight:700;line-height:1.6;text-align:center}
-  .review b{color:var(--pink);font-size:14px;letter-spacing:.06em}
-  .sharewrap{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:11px 12px}
-  .sharehead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:800;color:var(--sub);letter-spacing:.06em;margin-bottom:7px}
-  .sharehead span{font-size:10.5px;font-weight:700;letter-spacing:0;color:rgba(139,154,176,.8)}
+  .resMode{font-size:10px;font-weight:700;letter-spacing:.16em;color:var(--sub);text-transform:uppercase}
+  .resGrade{font-family:var(--serif);font-size:clamp(28px,7vw,36px);font-weight:700;letter-spacing:-.02em;margin:6px 0 0;line-height:1.1}
+  .resGrade.gold{color:var(--ink)}
+  .resGrade.gold::after{content:" ★";font-size:.6em;color:var(--red);vertical-align:middle}
+  .resScore{font-size:clamp(42px,12vw,54px);font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1.05;margin-top:4px}
+  .resScore small{font-size:11px;color:var(--sub);font-weight:700;margin-left:6px;letter-spacing:.14em}
+  .resLine{color:var(--sub);font-size:12.5px;font-weight:500;margin-top:3px}
+  .resTop{color:var(--sub);font-size:11.5px;font-weight:600;margin-top:5px}
+  .rankLadder{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:12px}
+  .rankLadder.hide{display:none}
+  .rankLadder i{display:flex;flex-direction:column;align-items:center;gap:4px;font-style:normal;font-size:8.5px;font-weight:700;color:var(--sub);text-align:center;line-height:1.15}
+  .rankLadder .rbar{display:block;width:100%;height:4px;border-radius:99px;background:var(--line)}
+  .rankLadder i.done .rbar{background:var(--green)}
+  .rankLadder i.now{color:var(--ink)}
+  .rankLadder i.now .rbar{background:var(--ink)}
+  .rankGoal{display:inline-block;margin-top:12px;padding:6px 11px;border-radius:999px;border:1px solid var(--line-2);color:var(--ink);font-size:12px;font-weight:650}
+  .rankGoal.hide{display:none}
+  .badge{margin-top:9px;font-size:12.5px;font-weight:650;color:var(--green);line-height:1.45}
+  .badge.hide{display:none}
+  .resStamps{margin-top:8px;font-size:11.5px;color:var(--sub);font-weight:600}
+  .grid{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+  .sq{width:14px;height:14px;border-radius:3px;background:var(--line)}
+  .sq.ok{background:var(--green)}
+  .sq.miss{background:var(--red)}
+  .insights{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .ins{border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:var(--card)}
+  .ins .k{display:block;font-size:9.5px;font-weight:700;letter-spacing:.12em;color:var(--sub);text-transform:uppercase}
+  .ins .v{display:block;font-size:13px;font-weight:700;margin-top:3px;line-height:1.35}
+  .ins.good .v{color:var(--green)}
+  .ins.bad .v{color:var(--red)}
+  .ins .v.none{color:var(--sub);font-weight:600}
+  .review{font-size:12px;color:var(--sub);font-weight:500;line-height:1.6;text-align:center}
+  .review b{color:var(--ink);font-weight:700}
+  .sharewrap{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px}
+  .sharehead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:10px;font-weight:700;color:var(--sub);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+  .sharehead span{font-size:10px;font-weight:600;letter-spacing:0;text-transform:none;color:rgba(107,106,101,.85)}
   #shareBox{
-    width:100%;resize:none;border:1px dashed rgba(255,255,255,.16);border-radius:11px;
-    background:rgba(0,0,0,.25);color:#cfdbea;font-family:var(--font);
-    font-size:12px;line-height:1.55;padding:9px 10px;
+    width:100%;resize:none;border:1px dashed var(--line-2);border-radius:8px;
+    background:var(--paper);color:var(--ink-2);font-family:var(--mono);
+    font-size:11.5px;line-height:1.65;padding:9px 10px;
   }
-
-  .selnote{font-size:11px;font-weight:800;color:var(--mint);opacity:0;transition:opacity .15s}
+  .selnote{font-size:11px;font-weight:700;color:var(--green);opacity:0;transition:opacity .15s}
   .selnote.on{opacity:1}
-  #btnSelect.copied{color:var(--mint);text-decoration-color:rgba(94,242,198,.6)}
+  #btnSelect.copied{color:var(--green);text-decoration-color:rgba(21,128,61,.5)}
+  .result .actions{display:flex;flex-direction:column;gap:8px;padding-top:2px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .btn.revenge{background:var(--card);border-color:var(--indigo);color:var(--indigo)}
+  .btn.revenge .k{color:var(--indigo);opacity:.8}
 
-  /* ── chart ── */
-  .charttop{
-    display:flex;align-items:center;gap:10px;
-    position:sticky;top:calc(env(safe-area-inset-top) - 4px);z-index:3;margin:0 -2px 6px;padding:6px 2px;
-    background:linear-gradient(180deg,var(--bg) 78%,rgba(7,10,17,0));
-  }
+  /* ── chart ─────────────────────────────────────────────────── */
+  .chartwrap{max-width:900px;margin:0 auto;padding:20px 0 40px}
+  .charttop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
   .backbtn{
-    appearance:none;font-family:inherit;cursor:pointer;
-    display:inline-flex;align-items:center;gap:5px;
-    min-height:34px;padding:0 12px;border-radius:999px;
-    border:1px solid var(--line);background:rgba(255,255,255,.05);
-    color:var(--ink);font-size:12.5px;font-weight:800;
+    appearance:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+    min-height:32px;padding:0 11px;border-radius:999px;
+    border:1px solid var(--line-2);background:var(--card);color:var(--ink);
+    font-size:12px;font-weight:650;
   }
-  .backbtn:active{transform:scale(.97)}
-  .charttoplabel{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--sub);text-transform:uppercase}
-  .chart h2{font-size:18px;margin:6px 0 8px;letter-spacing:-.02em}
-  .chart .lead{color:var(--sub);font-size:13px;line-height:1.7;margin:0 0 12px}
-  .chart .lead b{color:var(--ink)}
-  .tabs{display:flex;gap:6px;margin-bottom:10px;position:sticky;top:calc(env(safe-area-inset-top) + 42px);padding:4px 0;background:linear-gradient(180deg,var(--bg) 78%,rgba(7,10,17,0));z-index:2}
+  .backbtn:hover{border-color:var(--ink-2)}
+  .charttoplabel{font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--sub);text-transform:uppercase}
+  .chart h2{font-family:var(--serif);font-size:22px;font-weight:700;margin:6px 0 8px;letter-spacing:-.02em}
+  .chart .lead{color:var(--sub);font-size:13.5px;line-height:1.7;margin:0 0 14px;max-width:62ch}
+  .chart .lead b{color:var(--ink);font-weight:700}
+  .speakhint{color:var(--sub);font-size:11.5px;font-weight:600;margin:0 0 14px}
+  .tabs{display:flex;gap:20px;border-bottom:1px solid var(--line);margin-bottom:6px}
   .tab{
-    appearance:none;flex:1;cursor:pointer;font-family:inherit;
-    border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--sub);
-    border-radius:11px;min-height:38px;font-size:11.5px;font-weight:800;letter-spacing:.02em;
+    appearance:none;background:none;border:0;border-bottom:2px solid transparent;cursor:pointer;
+    padding:10px 0;font-size:12.5px;font-weight:700;color:var(--sub);letter-spacing:-.01em;
   }
-  .tab.on{background:rgba(94,242,198,.14);border-color:rgba(94,242,198,.55);color:#c9ffee}
-  .chartList{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
+  .tab.on{color:var(--ink);border-bottom-color:var(--ink)}
+  .chartList{display:flex;flex-direction:column}
+  @media (min-width:760px){ .chartList{display:grid;grid-template-columns:1fr 1fr;column-gap:34px} }
   .chartList.hide{display:none}
   .crow{
-    appearance:none;cursor:pointer;font-family:inherit;text-align:left;width:100%;
-    display:grid;grid-template-columns:48px 1fr 18px;gap:10px;align-items:center;
-    background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:9px 11px;color:var(--ink);
+    appearance:none;cursor:pointer;text-align:left;font-family:inherit;width:100%;color:var(--ink);
+    display:grid;grid-template-columns:52px 1fr 44px;gap:12px;align-items:center;
+    background:none;border:0;border-bottom:1px solid var(--line);padding:11px 2px;
   }
-  .crow:active{background:var(--panel2)}
+  .crow:hover{background:rgba(255,255,255,.6)}
   .cj{
-    width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;
-    background:linear-gradient(180deg,#1d2838,#141c28);border:1px solid var(--line);
-    font-size:22px;font-weight:900;
+    width:42px;height:42px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+    background:var(--card);border:1px solid var(--line-2);font-size:20px;font-weight:700;
   }
-  .cm b{font-size:13px;font-weight:800;color:var(--mint);letter-spacing:.03em}
-  .cm small{display:block;font-size:10.5px;color:var(--sub);font-weight:700;margin-top:1px}
-  .ct{grid-column:2;font-size:11.5px;color:#b6c4d6;font-weight:600;line-height:1.45}
+  .cm b{font-size:12.5px;font-weight:700;color:var(--indigo);letter-spacing:.02em}
+  .cm small{display:block;font-size:10.5px;color:var(--sub);font-weight:600;margin-top:1px}
+  .ct{grid-column:2;font-size:12px;color:var(--ink-2);font-weight:500;line-height:1.45}
   .ct em{display:block;font-style:normal;color:var(--sub);font-size:11px;margin-top:2px}
-  .ct em b{color:#dce8f6;font-weight:800}
+  .ct em b{color:var(--ink-2);font-weight:700}
+  .crow .spk{grid-column:3;justify-self:end;font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sub)}
 
-  footer{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);color:var(--sub);font-size:11px;line-height:1.65}
-  footer b{color:#c2cfdf;font-weight:700}
-  footer .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
+  /* ── footer ────────────────────────────────────────────────── */
+  .sitefoot{border-top:1px solid var(--line);margin-top:8px;padding:24px 0 calc(28px + env(safe-area-inset-bottom))}
+  .footgrid{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--sub);line-height:1.7}
+  .footgrid b{color:var(--ink);font-weight:700}
+  .footright{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+  @media (min-width:620px){ .footright{align-items:flex-end} }
+
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  :focus-visible{outline:2px solid var(--mint);outline-offset:2px;border-radius:10px}
+  :focus-visible{outline:2px solid var(--indigo);outline-offset:2px;border-radius:8px}
   body.nohint .rom{display:none}
-  .speakhint{color:var(--sub);font-size:11px;font-weight:700;margin:0 0 8px}
 
-  /* ── Korean voice (audio sprite) ── */
-  .hear{
-    appearance:none;font-family:inherit;cursor:pointer;
-    display:inline-flex;align-items:center;gap:6px;
-    min-height:36px;padding:0 14px;border-radius:999px;
-    border:1px solid rgba(94,242,198,.5);background:rgba(94,242,198,.11);
-    color:#d3fff1;font-size:12.5px;font-weight:800;letter-spacing:.02em;
-  }
-  .hear:active{transform:scale(.97);background:rgba(94,242,198,.2)}
-  .hear.off{display:none}
-  .crow .spk{font-size:12px;opacity:.75;justify-self:end}
-
-  /* ── word packs (K-Pop / K-Drama) ── */
-  .packlabel{font-size:10px;font-weight:800;letter-spacing:.09em;color:rgba(139,154,176,.85);text-transform:uppercase;margin:1px 2px -3px}
-  .packrow{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:2px}
-  .pack{
-    appearance:none;font-family:inherit;cursor:pointer;
-    border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--sub);
-    border-radius:12px;min-height:40px;padding:0 6px;
-    font-size:12px;font-weight:800;letter-spacing:.02em;
-  }
-  .pack.on{background:rgba(94,242,198,.14);border-color:rgba(94,242,198,.55);color:#c9ffee}
-  .pack:active{transform:scale(.98)}
-  .packrow.theme-pink .pack.on{background:rgba(255,111,156,.16);border-color:rgba(255,111,156,.6);color:#ffe1ea}
-
-  /* ── fever / time bonus ── */
-  .chip.bonus{color:var(--gold);border-color:rgba(255,209,102,.6);background:rgba(255,209,102,.14)}
-  .chip.hide{display:none}
-  .combo.fever{color:var(--pink);font-size:12.5px;letter-spacing:.1em;margin-top:3px}
-  .combo.fever.super{color:var(--gold)}
-
-  /* ── debut rank ── */
-  .resTop{color:var(--sub);font-size:11.5px;font-weight:800;margin-top:4px;letter-spacing:.02em}
-  .rankLadder{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:9px}
-  .rankLadder.hide{display:none}
-  .rankLadder i{display:flex;flex-direction:column;align-items:center;gap:4px;font-style:normal;font-size:8.5px;font-weight:800;letter-spacing:.01em;color:rgba(139,154,176,.7);text-align:center;line-height:1.15}
-  .rankLadder .rbar{display:block;width:100%;height:5px;border-radius:99px;background:rgba(255,255,255,.1)}
-  .rankLadder i.done .rbar{background:rgba(94,242,198,.45)}
-  .rankLadder i.now{color:var(--mint)}
-  .rankLadder i.now .rbar{background:var(--mint);box-shadow:0 0 12px rgba(94,242,198,.7)}
-  .rankGoal{margin-top:9px;display:inline-block;padding:7px 12px;border-radius:12px;border:1px solid rgba(255,209,102,.45);background:rgba(255,209,102,.09);color:#ffe9b6;font-size:12.5px;font-weight:800;letter-spacing:.01em}
-  .rankGoal.hide{display:none}
-  .badge{margin-top:8px;font-size:12.5px;font-weight:800;color:var(--gold);line-height:1.45}
-  .badge.hide{display:none}
-
-  /* ── rematch ── */
-  .btn.revenge{background:linear-gradient(180deg,rgba(255,111,156,.22),rgba(255,111,156,.07));border-color:rgba(255,111,156,.55);color:#ffdbe6}
-  .btn.revenge .ico{background:rgba(255,111,156,.16);color:#ffdbe6}
-  .btn.revenge .k{color:rgba(255,219,230,.7)}
-  .btn.hide{display:none}
-  .sceneword{
-    font-size:16px;font-weight:800;line-height:1.25;padding:9px 11px;border-radius:13px;
-    background:rgba(255,255,255,.04);border:1px solid var(--line);max-width:100%;text-align:center;
-  }
-  .sceneEm{color:var(--pink)}
-
-  @media (min-width:760px){
-    .app{max-width:760px;padding-left:24px;padding-right:24px}
-    .options{grid-template-columns:repeat(4,1fr)}
-    .chartList{display:grid;grid-template-columns:1fr 1fr;align-items:start}
-    .chartList.hide{display:none}
-    .hero{margin-top:24px}
-  }
-  /* short screens: give the question the room back */
+  @media (max-width:560px){ .reply{min-height:42px;padding-top:2px} }
   @media (max-height:700px){
-    .reply{min-height:88px}
-    .hearslot{min-height:32px}
-    .stage{gap:8px;padding:4px 0 0}
-    .tile.huge{min-width:92px;height:96px}
-    .tile.huge b{font-size:46px}
-    .reward{padding:3px 10px}
+    .workspace{min-height:190px;padding:16px 14px}
+    .tile.huge{min-width:84px;height:88px}
+    .tile.huge b{font-size:40px}
+    .reply{min-height:78px}
   }
   @media (prefers-reduced-motion: reduce){
     *{animation:none!important;transition:none!important}
   }
+
 </style>
 </head>
 <body>
-<div class="app">
-  <div class="topbar">
-    <div class="brand">
+<header class="sitehead">
+  <div class="wrap headin">
+    <button class="brand" id="btnBrand" type="button" aria-label="낱자 NATJA — home">
       <span class="mark" aria-hidden="true">낱</span>
-      <span><b>NATJA</b><small>READ KOREAN</small></span>
-    </div>
-    <button class="iconbtn" id="btnSound" aria-pressed="true" title="Sound on / off"><span id="soundIcon">🔊</span><span id="soundLabel">Sound</span></button>
+      <span class="brandname">낱자<small>NATJA</small></span>
+    </button>
+    <nav class="nav" aria-label="Main">
+      <div class="navlinks">
+        <button class="navlink" id="navArcade" type="button">Block Builder</button>
+        <button class="navlink" id="navDaily" type="button">Daily</button>
+        <button class="navlink" id="navSound" type="button">Sound Catch</button>
+        <button class="navlink" id="navChart" type="button">Chart</button>
+      </div>
+      <button class="soundbtn" id="btnSound" type="button" aria-pressed="true" title="Sound on or off">
+        <i class="dot" id="soundIcon" aria-hidden="true"></i><span id="soundLabel">Sound</span>
+      </button>
+    </nav>
   </div>
+</header>
+
+<main class="wrap">
 
   <!-- ── home ── -->
   <section class="screen on" id="scrHome" aria-label="Start screen">
     <div class="hero">
-      <div class="demo" aria-hidden="true">
-        <span class="mini">ㅎ<small>h</small></span>
-        <span class="op">+</span>
-        <span class="mini">ㅏ<small>a</small></span>
-        <span class="op">+</span>
-        <span class="mini">ㄴ<small>n</small></span>
-        <span class="arrow">→</span>
-        <span class="made">한<small>han</small></span>
+      <div class="herocopy">
+        <p class="kicker">한글 · a 60-second Hangul practice</p>
+        <h1 class="display">Read Korean<br>in sixty seconds.</h1>
+        <p class="lede">Tap letters, build blocks, and read real K-words out loud. Made for the first week of Hangul — no sign-up, no ads, nothing to install.</p>
+        <div class="cta">
+          <button class="btn primary" id="btnArcade" type="button"><span>Start Block Builder</span><span class="k">60 sec</span></button>
+          <button class="btn" id="btnDaily" type="button"><span id="dailyLabel">Daily 10 K-Words</span></button>
+        </div>
+        <div class="today">
+          <div class="meta" id="bestLine"></div>
+          <div class="meta" id="streakLine"></div>
+          <div class="meta" id="badgeLine"></div>
+        </div>
       </div>
-      <h1 class="wordmark">NATJA<span>낱자</span></h1>
-      <p class="tagline">Read Korean in <b>60 seconds</b>.<br>Tap letters, build blocks, learn real K-words.</p>
+
+      <aside class="plate" aria-label="How a Korean block is made">
+        <div class="platehead"><span>How a block is made</span><span>한 = han</span></div>
+        <div class="specimen" aria-hidden="true">
+          <span class="box">ㅎ<small>h</small></span>
+          <span class="op">+</span>
+          <span class="box">ㅏ<small>a</small></span>
+          <span class="op">+</span>
+          <span class="box">ㄴ<small>n</small></span>
+          <span class="arrow">→</span>
+          <span class="made">한<small>han</small></span>
+        </div>
+        <p class="platenote">A block holds a first sound, a vowel, and sometimes a final sound (batchim). Learn the three pieces and every Korean word becomes readable.</p>
+      </aside>
     </div>
 
-    <div class="actions">
-      <button class="btn primary" id="btnArcade"><span class="ico">▶</span><span>Block Builder</span><span class="k">60s</span></button>
-      <button class="btn" id="btnDaily"><span class="ico">✦</span><span id="dailyLabel">Daily 10 K-Words</span></button>
-      <div class="packlabel">Daily word pack</div>
-      <div class="packrow" id="packRow" role="group" aria-label="K-word pack for the daily run">
-        <button class="pack on" id="packMix" type="button">All mix</button>
-        <button class="pack" id="packKpop" type="button">K-Pop 🎤</button>
-        <button class="pack" id="packKdrama" type="button">K-Drama 🎬</button>
+    <section class="band">
+      <div class="bandhead"><h2>Three ways to play</h2><span>Pick a mode and go</span></div>
+      <div class="modes">
+        <button class="mode" id="btnModeArcade" type="button">
+          <span class="meta">Arcade · 60 seconds</span>
+          <strong>Block Builder</strong>
+          <p>Letters into blocks, against the clock. Combos, fever and a rank at the end.</p>
+          <span class="go">Start the clock →</span>
+        </button>
+        <button class="mode" id="btnModeDaily" type="button">
+          <span class="meta">Daily · 10 words</span>
+          <strong>Daily 10 K-Words</strong>
+          <p>Ten real K-words, fixed for the day, finishing on a K-scene line.</p>
+          <span class="go">Play today's set →</span>
+        </button>
+        <button class="mode" id="btnModeSound" type="button">
+          <span class="meta">Listening · 10 words</span>
+          <strong>Sound Catch</strong>
+          <p>Hear a word, then pick the Hangul that spells it. Ear training, no timer.</p>
+          <span class="go">Train your ear →</span>
+        </button>
       </div>
-      <button class="btn ghost" id="btnChart"><span class="ico">가</span><span>Hangul chart</span><span class="k">19 · 21 · 27</span></button>
-      <div class="meta" id="bestLine"></div>
-      <div class="meta" id="streakLine"></div>
-      <div class="meta" id="badgeLine"></div>
+    </section>
+
+    <section class="band">
+      <div class="bandhead"><h2>Word packs</h2><span>The daily run and Sound Catch draw from the pack you pick</span></div>
+      <div class="packs" id="packRow" role="group" aria-label="Word pack">
+        <button class="pack on" id="packMix" type="button"><b>All mix</b><small>words</small></button>
+        <button class="pack" id="packKpop" type="button"><b>K-Pop</b><small>words</small></button>
+        <button class="pack" id="packKdrama" type="button"><b>K-Drama</b><small>words</small></button>
+        <button class="pack" id="packKfood" type="button"><b>K-Food</b><small>words</small></button>
+        <button class="pack" id="packTravel" type="button"><b>Travel</b><small>words</small></button>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="bandhead"><h2>Your stages</h2><span id="stampCount">0 of 5 collected</span></div>
+      <div class="stamps" id="stampBar" aria-label="Stage stamps"></div>
+    </section>
+
+    <div class="homechart">
+      <button class="btn ghost" id="btnChart" type="button"><span>Hangul chart</span><span class="k">19 · 21 · 27</span></button>
     </div>
   </section>
 
   <!-- ── play ── -->
   <section class="screen" id="scrPlay" aria-label="Game screen">
-    <div class="hud">
-      <div>
+    <div class="playwrap">
+      <div class="playtop">
+        <div class="playtop-l">
+          <button class="linkbtn" id="btnQuitTop" type="button">Exit</button>
+          <span class="playmode" id="playMode">Block Builder</span>
+        </div>
+        <div class="playtop-r">
+          <span class="chip bonus hide" id="hudBonus">+1.5s</span>
+          <span class="chip" id="modeChip">60s</span>
+          <span class="chip" id="qCount">Q1</span>
+        </div>
+      </div>
+      <div class="scorebar">
         <div class="score" id="hudScore">0</div>
-        <div class="combo" id="hudCombo">COMBO 0</div>
-        <div class="combo fever" id="hudFever"></div>
+        <div class="combos">
+          <div class="combo" id="hudCombo">COMBO 0</div>
+          <div class="combo fever" id="hudFever"></div>
+        </div>
       </div>
-      <div class="hudR">
-        <span class="chip bonus hide" id="hudBonus">+1.5s</span>
-        <span class="chip" id="modeChip">60s</span>
-        <span class="chip" id="qCount">Q1</span>
-        <button class="iconbtn quitbtn" id="btnQuitTop" type="button" aria-label="Quit the game">✕</button>
+      <div class="bar" id="timeBar"><i id="timeFill"></i></div>
+      <div class="clockrow">
+        <span id="timeLeft">60.0s</span>
+        <button class="hintbtn" id="btnHint" type="button">romanization on</button>
       </div>
-    </div>
-    <div class="bar" id="timeBar"><i id="timeFill"></i></div>
-    <div class="timerow">
-      <span id="timeLeft">60.0s</span>
-      <button class="hintbtn" id="btnHint">romanization on</button>
-    </div>
 
-    <div class="stage" id="stage">
-      <div class="promptMain" id="promptMain"></div>
-      <div class="promptSub" id="promptSub"></div>
-      <div class="tiles" id="tiles"></div>
-      <div class="hearslot"><button class="hear off" id="btnHear" type="button">🔊 hear it</button></div>
-    </div>
-
-    <!-- 피드백·다음 버튼은 자기 자리를 미리 차지해, 답을 고를 때 아래 보기가 밀리지 않는다 -->
-    <div class="reply">
-      <div class="feedback" id="feedback" role="status" aria-live="polite">
-        <div id="fbText"></div>
-        <div class="reward" id="reward" style="display:none"></div>
+      <div class="workspace" id="stage">
+        <div class="promptMain" id="promptMain"></div>
+        <div class="promptSub" id="promptSub"></div>
+        <div class="tiles" id="tiles"></div>
+        <div class="hearslot"><button class="hear off" id="btnHear" type="button">Play</button></div>
+        <div class="reply">
+          <div class="feedback" id="feedback" role="status" aria-live="polite">
+            <div id="fbText"></div>
+            <div class="reward" id="reward" style="display:none"></div>
+          </div>
+          <div class="nextwrap hide" id="nextWrap">
+            <button class="btn ghost center" id="btnNext" type="button" style="min-height:32px;font-size:12.5px;padding:0 18px">Next question</button>
+          </div>
+        </div>
       </div>
-      <div class="nextwrap hide" id="nextWrap">
-        <button class="btn ghost center" id="btnNext" style="min-height:36px;font-size:12.5px">Next</button>
-      </div>
-    </div>
 
-    <div class="options" id="options"></div>
-    <div class="playfoot">
-      <button class="linkbtn" id="btnQuitPlay">Quit</button>
-      <span class="linkbtn" style="text-decoration:none;opacity:.7" id="hudBest"></span>
+      <div class="options" id="options"></div>
+      <div class="playfoot">
+        <button class="linkbtn" id="btnQuitPlay" type="button">Quit</button>
+        <span id="hudBest"></span>
+      </div>
     </div>
   </section>
 
   <!-- ── result ── -->
   <section class="screen" id="scrResult" aria-label="Result screen">
     <div class="result">
-      <div class="resHead">
-        <div class="resMode" id="resMode">60S BLOCK BUILDER</div>
-        <div class="resGrade" id="resGrade">Hangul Rookie</div>
-        <div class="resScore"><span id="resScore">0</span><small>PTS</small></div>
-        <div class="resLine" id="resLine"></div>
-        <div class="resTop" id="resTop"></div>
-        <div class="rankLadder" id="rankLadder"></div>
-        <div class="rankGoal" id="resGoal"></div>
-        <div class="badge hide" id="resBadge"></div>
+      <div class="resCard">
+        <div class="resHead">
+          <div class="resMode" id="resMode">60S BLOCK BUILDER</div>
+          <div class="resGrade" id="resGrade">Trainee</div>
+          <div class="resScore"><span id="resScore">0</span><small>PTS</small></div>
+          <div class="resLine" id="resLine"></div>
+          <div class="grid" id="shareGrid" style="margin-top:12px"></div>
+          <div class="resTop" id="resTop"></div>
+          <div class="rankLadder" id="rankLadder"></div>
+          <div class="rankGoal" id="resGoal"></div>
+          <div class="badge hide" id="resBadge"></div>
+          <div class="resStamps" id="resStamps"></div>
+        </div>
       </div>
-      <div class="grid" id="shareGrid"></div>
+
       <div class="insights">
         <div class="ins good"><span class="k">Strongest</span><span class="v" id="resStrong">—</span></div>
         <div class="ins bad"><span class="k">Tricky</span><span class="v" id="resTricky">—</span></div>
       </div>
       <div class="review" id="resReview"></div>
+
       <div class="sharewrap">
         <div class="sharehead">Share your run <span>press and hold to copy</span></div>
-        <textarea id="shareBox" readonly rows="6" aria-label="Share text"></textarea>
+        <textarea id="shareBox" readonly rows="8" aria-label="Share text"></textarea>
         <div style="display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:6px">
           <span class="selnote" id="selNote" aria-live="polite"></span>
-          <button class="linkbtn" id="btnSelect">select all</button>
+          <button class="linkbtn" id="btnSelect" type="button">select all</button>
         </div>
       </div>
-      <div class="actions" style="padding-top:2px">
-        <button class="btn revenge hide" id="btnRematch"><span class="ico">⚔️</span><span id="rematchLabel">Rematch Tricky</span><span class="k" id="rematchCount"></span></button>
-        <button class="btn primary" id="btnAgain"><span class="ico">▶</span><span>Play again</span></button>
+
+      <div class="actions">
+        <button class="btn revenge hide" id="btnRematch" type="button"><span id="rematchLabel">Rematch Tricky</span><span class="k" id="rematchCount"></span></button>
+        <button class="btn primary center" id="btnAgain" type="button"><span>Play again</span></button>
         <div class="row2">
-          <button class="btn ghost center" id="btnCard">Save card</button>
-          <button class="btn ghost center" id="btnChartResult">Chart</button>
+          <button class="btn ghost center" id="btnCard" type="button">Save card</button>
+          <button class="btn ghost center" id="btnChartResult" type="button">Chart</button>
         </div>
-        <button class="btn ghost center" id="btnHome">Home</button>
+        <button class="btn ghost center" id="btnHome" type="button">Home</button>
       </div>
     </div>
   </section>
 
   <!-- ── chart ── -->
   <section class="screen chart" id="scrChart" aria-label="Hangul chart">
-    <div class="charttop">
-      <button class="backbtn" id="btnChartTop" type="button">← Back</button>
-      <span class="charttoplabel">Hangul chart</span>
-    </div>
-    <h2>How a block is made</h2>
-    <p class="lead">Korean is written in blocks. Each block stacks a first sound (<b>initial</b>), a vowel, and sometimes a final sound (<b>batchim</b>): ㅎ h + ㅏ a + ㄴ n = 한 <b>han</b>. Learn the letters here, then build them in the game.</p>
-    <p class="speakhint" id="speakHint">Tap any letter to hear it in Korean.</p>
-    <div class="tabs">
-      <button class="tab on" id="tabL">Consonants 19</button>
-      <button class="tab" id="tabV">Vowels 21</button>
-      <button class="tab" id="tabT">Batchim 27</button>
-    </div>
-    <div class="chartList" id="listL"></div>
-    <div class="chartList hide" id="listV"></div>
-    <div class="chartList hide" id="listT"></div>
-    <div class="actions" style="padding-top:4px">
-      <button class="btn ghost center" id="btnChartHome">Back</button>
+    <div class="chartwrap">
+      <div class="charttop">
+        <button class="backbtn" id="btnChartTop" type="button">← Back</button>
+        <span class="charttoplabel">Hangul chart</span>
+      </div>
+      <h2>How a block is made</h2>
+      <p class="lead">Korean is written in blocks. Each block stacks a first sound (<b>initial</b>), a vowel, and sometimes a final sound (<b>batchim</b>): ㅎ h + ㅏ a + ㄴ n = 한 <b>han</b>. Learn the letters here, then build them in the game.</p>
+      <p class="speakhint" id="speakHint">Tap any row to hear its example word in Korean.</p>
+      <div class="tabs" role="tablist">
+        <button class="tab on" id="tabL" type="button">Consonants 19</button>
+        <button class="tab" id="tabV" type="button">Vowels 21</button>
+        <button class="tab" id="tabT" type="button">Batchim 27</button>
+      </div>
+      <div class="chartList" id="listL"></div>
+      <div class="chartList hide" id="listV"></div>
+      <div class="chartList hide" id="listT"></div>
+      <div class="actions" style="padding-top:18px">
+        <button class="btn ghost center" id="btnChartHome" type="button">Back to the start</button>
+      </div>
     </div>
   </section>
+</main>
 
-  <footer>
-    <div><b>NATJA 낱자</b> · free · no sign-up · no ads. Your score stays in this browser.</div>
-    <div class="foot">
-      <span>Made by <b>CHANII DEV</b></span>
-      <button class="linkbtn" id="btnReset">reset my progress</button>
+<footer class="sitefoot">
+  <div class="wrap footgrid">
+    <div>
+      <b>낱자 NATJA</b> — read Korean in sixty seconds.<br>
+      Free, no sign-up, no ads. Your score stays in this browser.
     </div>
-  </footer>
-</div>
+    <div class="footright">
+      <span>Made by <b>CHANII DEV</b></span>
+      <button class="linkbtn" id="btnReset" type="button">reset my progress</button>
+    </div>
+  </div>
+</footer>
+
 
 <script>
 // ==CORE-START==
@@ -912,7 +1033,33 @@ var WORD_ROWS = [
   ['이븐','ibeun','even, evenly','K-Drama'],
   ['보류','boryu','a hold, a deferred call','K-Drama'],
   ['속았','sokat','worked hard (Jeju dialect)','K-Drama'],
-  ['생존','saengjon','survival','K-Drama']
+  ['생존','saengjon','survival','K-Drama'],
+  /* ── v7 K-Food pack: what you order, share and eat in Korea ── */
+  ['떡볶이','tteokbokki','spicy rice cakes','K-Food'],
+  ['치맥','chimaek','fried chicken and beer','K-Food'],
+  ['빙수','bingsu','shaved-ice dessert','K-Food'],
+  ['맛집','matjip','a place with great food','K-Food'],
+  ['포장','pojang','takeout, to wrap up','K-Food'],
+  ['배달','baedal','delivery','K-Food'],
+  ['반찬','banchan','side dishes','K-Food'],
+  ['매운맛','maeunmat','a spicy kick','K-Food'],
+  ['국물','gukmul','broth, soup','K-Food'],
+  ['볶음밥','bokkeumbap','fried rice','K-Food'],
+  ['군만두','gunmandu','pan-fried dumplings','K-Food'],
+  ['김치','gimchi','fermented cabbage','K-Food'],
+  /* ── v7 Travel pack: getting around a Korean city ── */
+  ['환승','hwanseung','a transfer','Travel'],
+  ['출구','chulgu','exit','Travel'],
+  ['편의점','pyeonuijeom','convenience store','Travel'],
+  ['영수증','yeongsujeung','receipt','Travel'],
+  ['화장실','hwajangsil','restroom','Travel'],
+  ['예약','yeyak','a reservation','Travel'],
+  ['체크인','chekeuin','check-in','Travel'],
+  ['정류장','jeongnyujang','bus stop','Travel'],
+  ['할인','harin','a discount','Travel'],
+  ['여권','yeogwon','passport','Travel'],
+  ['지도','jido','map','Travel'],
+  ['표','pyo','ticket','Travel']
 ];
 
 var WORDS = [];
@@ -941,7 +1088,9 @@ var SYL_WORD = {};
 var PACKS = [
   {id:'mix', name:'All mix', short:'Mix'},
   {id:'kpop', name:'K-Pop pack', short:'K-Pop'},
-  {id:'kdrama', name:'K-Drama pack', short:'K-Drama'}
+  {id:'kdrama', name:'K-Drama pack', short:'K-Drama'},
+  {id:'kfood', name:'K-Food pack', short:'K-Food'},
+  {id:'travel', name:'Travel pack', short:'Travel'}
 ];
 var PACK_WORDS = {
   mix:null,
@@ -949,7 +1098,11 @@ var PACK_WORDS = {
         '노래','노래방','무대','응원','대박','화이팅','아이돌','앨범','춤','음악'],
   kdrama:['설렘','운명','진심','비밀','미안해','가지마','보고싶어','고백','재회','반전','약속','심쿵','짝사랑',
           '첫사랑','눈물','사랑','사랑해','드라마','영화','배우','미안','라면',
-          '꽃','깐부','이븐','보류','속았','생존']
+          '꽃','깐부','이븐','보류','속았','생존'],
+  kfood:['떡볶이','치맥','빙수','맛집','포장','배달','반찬','매운맛','국물','볶음밥','군만두','김치',
+         '라면','김밥','삼겹살','불고기','비빔밥','치킨','떡','소주','맥주','빵','과자','커피'],
+  travel:['환승','출구','편의점','영수증','화장실','예약','체크인','정류장','할인','여권','지도','표',
+          '지하철','공항','여행','서울','부산','한국','가방','사진','커피','물','시간']
 };
 function packOf(id){
   for (var i = 0; i < PACKS.length; i++) if (PACKS[i].id === id) return PACKS[i];
@@ -992,7 +1145,17 @@ var SCENES = [
   {id:'even', pack:'kdrama', before:'정말 ', answer:'이븐', after:'하게 익었네요', en:'It is really cooked evenly through.'},
   {id:'hold', pack:'kdrama', before:'이건 ', answer:'보류', after:'하겠습니다', en:'I am holding my call on this one.'},
   {id:'hardwork', pack:'kdrama', before:'폭싹 ', answer:'속았', after:'수다', en:'You have really worked hard (Jeju dialect).'},
-  {id:'survive', pack:'kdrama', before:'무조건 ', answer:'생존', after:'해야 해요', en:'We have to survive, no matter what.'}
+  {id:'survive', pack:'kdrama', before:'무조건 ', answer:'생존', after:'해야 해요', en:'We have to survive, no matter what.'},
+  /* v7 — K-Food lines: ordering, sharing, eating */
+  {id:'greatfood', pack:'kfood', before:'이 집 진짜 ', answer:'맛집', after:'이에요', en:'This place is a real find.'},
+  {id:'togo', pack:'kfood', before:'이 ', answer:'떡볶이', after:' 포장해 주세요', en:'Please pack up this tteokbokki to go.'},
+  {id:'dinner', pack:'kfood', before:'오늘 저녁은 ', answer:'삼겹살', after:' 어때요?', en:'How about pork belly for dinner tonight?'},
+  {id:'rainy', pack:'kfood', before:'비 오는 날엔 ', answer:'치맥', after:'이지', en:'Chicken and beer on a rainy day, of course.'},
+  /* v7 — Travel lines: signs, tickets and subway moves */
+  {id:'whichexit', pack:'travel', before:'몇 번 ', answer:'출구', after:'로 나가요?', en:'Which exit do we take?'},
+  {id:'receipt', pack:'travel', before:'계산하고 ', answer:'영수증', after:' 주세요', en:'I have paid — please give me the receipt.'},
+  {id:'transfer', pack:'travel', before:'여기서 ', answer:'환승', after:'해야 해요', en:'We have to transfer here.'},
+  {id:'booked', pack:'travel', before:'미리 ', answer:'예약', after:'했어요', en:'I booked it in advance.'}
 ];
 function lineOf(sc){ return sc.before + sc.answer + sc.after; }
 function scenePool(pack){
@@ -1095,6 +1258,7 @@ function makeBuilderQuestion(rng, index){
 
 /* ── daily questions: real K-words ────────────────────────────── */
 var DAILY_COUNT = 10;
+var SOUND_COUNT = 10;
 
 function syllableOptions(rng, answer){
   /* distractors that differ in one letter and are told apart by their romanization too */
@@ -1204,6 +1368,52 @@ function dailyPlan(rng, pack){
   return {words:words, scene:sc};
 }
 
+/* ── Sound Catch: hear a Korean word, then pick it out ──────────
+   The clip is the question, so the answer word is the one played. Four
+   Hangul words are offered; the romanization toggle hides their reading. */
+function soundPlan(rng, pack){
+  var pool = shuffle(rng, packWordIndexes(pack || 'mix'));
+  var words = [], i;
+  for (i = 0; i < pool.length && words.length < SOUND_COUNT; i++) words.push(pool[i]);
+  for (i = 0; i < WORDS.length && words.length < SOUND_COUNT; i++){
+    if (words.indexOf(i) < 0) words.push(i);
+  }
+  return {words:words, pool:packWordIndexes(pack || 'mix')};
+}
+
+function makeSoundPick(rng, index, w, pool){
+  /* every option has the same number of blocks as the answer, so the row of
+     blanks shows the length without telling which of the four it is */
+  var picks = [w.ko], guard = 0, want = w.ko.length, same = [], i;
+  if (pool && pool.length){
+    for (i = 0; i < pool.length; i++){
+      var pw = WORDS[pool[i]];
+      if (pw.ko.length === want && same.indexOf(pw.ko) < 0) same.push(pw.ko);
+    }
+  }
+  while (picks.length < 4 && same.length && guard++ < 400){
+    var c0 = same[Math.floor(rng() * same.length)];
+    if (picks.indexOf(c0) < 0) picks.push(c0);
+  }
+  while (picks.length < 4 && guard++ < 400){
+    var c = (pool && pool.length)
+      ? WORDS[pool[Math.floor(rng() * pool.length)]]
+      : WORDS[Math.floor(rng() * WORDS.length)];
+    if (picks.indexOf(c.ko) < 0) picks.push(c.ko);
+  }
+  while (picks.length < 4 && guard++ < 900){
+    var c2 = WORDS[Math.floor(rng() * WORDS.length)];
+    if (picks.indexOf(c2.ko) < 0) picks.push(c2.ko);
+  }
+  return {
+    kind:'soundPick', index:index, word:w.ko, syls:w.ko.split(''), en:w.en, tag:w.tag, fullRom:w.rom,
+    listen:w.ko, answer:w.ko, answerRoman:w.rom,
+    options:shuffle(rng, picks), optClass:'word', cat:CT.WD, review:w.ko,
+    reward:{ ko:w.ko, rom:w.rom, en:w.en },
+    explain:w.ko + ' [' + w.rom + '] = ' + w.en
+  };
+}
+
 /* the 10th daily question: finish a K-drama / K-pop line */
 function makeSceneQuestion(rng, index, sc){
   var picks = [sc.answer], guard = 0;
@@ -1303,6 +1513,79 @@ function rematchItems(s){
   return out.slice(0, REMATCH_MAX);
 }
 
+/* ── stage stamps: five milestones kept on the device ────────────
+   natja.en.stamps holds {"done":{id:1},"at":{id:"2026-12-16"},"packs":["mix"]}.
+   The home screen draws one row of five; nothing here is sent anywhere. */
+var STAMPS = [
+  {id:'first', n:1, label:'First Block',   detail:'Finish a Block Builder run'},
+  {id:'daily', n:2, label:'Daily Clear',   detail:'Clear all ten of a daily run'},
+  {id:'sound', n:3, label:'Sound Catcher', detail:'Clear a Sound Catch run'},
+  {id:'boss',  n:4, label:'K-Scene Boss',  detail:'Answer a boss K-scene line'},
+  {id:'pack',  n:5, label:'Pack Explorer', detail:'Play the daily in three packs'}
+];
+var PACK_EXPLORER_AT = 3;
+
+function stampBlank(){ return {done:{}, at:{}, packs:[]}; }
+function stampStateFrom(raw){
+  var o = raw, out = stampBlank(), k, i;
+  if (typeof raw === 'string'){ try{ o = JSON.parse(raw); }catch(e){ o = null; } }
+  if (!o || typeof o !== 'object') return out;
+  if (o.done && typeof o.done === 'object') for (k in o.done) if (o.done[k]) out.done[k] = 1;
+  if (o.at && typeof o.at === 'object') for (k in o.at) if (typeof o.at[k] === 'string') out.at[k] = o.at[k];
+  if (Object.prototype.toString.call(o.packs) === '[object Array]'){
+    for (i = 0; i < o.packs.length; i++){
+      if (typeof o.packs[i] === 'string' && out.packs.indexOf(o.packs[i]) < 0) out.packs.push(o.packs[i]);
+    }
+  }
+  return out;
+}
+function stampDef(id){
+  for (var i = 0; i < STAMPS.length; i++) if (STAMPS[i].id === id) return STAMPS[i];
+  return null;
+}
+function stampDone(st, id){ return !!stampStateFrom(st).done[id]; }
+function awardStamp(st, id, dayKey){
+  var s = stampStateFrom(st);
+  if (!stampDef(id)) return s;
+  if (!s.done[id]){ s.done[id] = 1; s.at[id] = dayKey || ''; }
+  return s;
+}
+function visitPack(st, packId, dayKey){
+  var s = stampStateFrom(st), id = packOf(packId).id;
+  if (s.packs.indexOf(id) < 0) s.packs.push(id);
+  if (s.packs.length >= PACK_EXPLORER_AT) s = awardStamp(s, 'pack', dayKey);
+  return s;
+}
+function stampRows(st){
+  var s = stampStateFrom(st), out = [], i, d;
+  for (i = 0; i < STAMPS.length; i++){
+    d = STAMPS[i];
+    out.push({ id:d.id, n:d.n, label:d.label, detail:d.detail, done:!!s.done[d.id], at:s.at[d.id] || '' });
+  }
+  return out;
+}
+function stampCount(st){
+  var s = stampStateFrom(st), n = 0, i;
+  for (i = 0; i < STAMPS.length; i++) if (s.done[STAMPS[i].id]) n++;
+  return n;
+}
+function stampAfterAnswer(st, q, ok, dayKey){
+  var s = stampStateFrom(st);
+  if (ok && q && q.kind === 'bossScene') s = awardStamp(s, 'boss', dayKey);
+  return s;
+}
+function stampAfterRun(st, s, dayKey){
+  var out = stampStateFrom(st);
+  if (!s) return out;
+  if (s.mode === 'rush' && s.correct > 0) out = awardStamp(out, 'first', dayKey);
+  if (s.mode === 'daily'){
+    out = visitPack(out, s.pack || 'mix', dayKey);
+    if (s.correct >= DAILY_COUNT) out = awardStamp(out, 'daily', dayKey);
+  }
+  if (s.mode === 'sound' && s.total && s.correct >= s.total) out = awardStamp(out, 'sound', dayKey);
+  return out;
+}
+
 /* ── session ─────────────────────────────────────────────────── */
 var RUSH_SECONDS = 60;
 
@@ -1314,15 +1597,16 @@ function timeLimitOf(mode){
 
 function createSession(mode, seed, opts){
   var o = opts || {};
-  var daily = mode === 'daily', rematch = mode === 'rematch';
+  var daily = mode === 'daily', rematch = mode === 'rematch', sound = mode === 'sound';
   var s = {
-    mode:mode, total:daily ? DAILY_COUNT : null, limit:timeLimitOf(mode),
+    mode:mode, total:(daily ? DAILY_COUNT : (sound ? SOUND_COUNT : null)), limit:timeLimitOf(mode),
     pack:o.pack || 'mix',
     rng:mulberry32(seed === undefined ? dateSeed() : seed),
     index:0, correct:0, wrong:0, score:0, combo:0, maxCombo:0, fever:1, bonus:0, timeBonus:0,
     byCat:{}, missItems:{}, marks:[], q:null, done:false, plan:null
   };
   if (daily) s.plan = dailyPlan(s.rng, s.pack);
+  if (sound) s.plan = soundPlan(s.rng, s.pack);
   if (rematch){
     s.plan = (o.items || []).slice(0, REMATCH_MAX);
     s.total = s.plan.length;
@@ -1336,6 +1620,8 @@ function nextQuestion(s){
       : makeWordQuestion(s.rng, s.index, s.plan.words[s.index]);
   } else if (s.mode === 'rematch'){
     s.q = makeRematchQuestion(s.rng, s.index, s.plan[s.index]);
+  } else if (s.mode === 'sound'){
+    s.q = makeSoundPick(s.rng, s.index, WORDS[s.plan.words[s.index]], s.plan.pool);
   } else {
     s.q = makeBuilderQuestion(s.rng, s.index);
   }
@@ -1408,6 +1694,7 @@ var RANKS = [
 var RANK_MIN = {
   rush:[0, 200, 450, 750, 1100],
   daily:[0, 50, 90, 130, 170],      /* ten questions top out at 190 points */
+  sound:[0, 50, 90, 130, 170],      /* same ten-question ceiling */
   rematch:[0, 30, 60, 100, 130]
 };
 
@@ -1471,7 +1758,8 @@ function accuracyOf(s){
 }
 function modeTitle(s){
   if (s.mode === 'daily') return 'Daily 10 K-Words' + (s.pack && s.pack !== 'mix' ? ' · ' + packOf(s.pack).short : '');
-  if (s.mode === 'rematch') return '⚔️ Rematch Tricky';
+  if (s.mode === 'sound') return 'Sound Catch' + (s.pack && s.pack !== 'mix' ? ' · ' + packOf(s.pack).short : '');
+  if (s.mode === 'rematch') return 'Rematch Tricky';
   return '60s Block Builder';
 }
 function shareText(s){
@@ -1739,7 +2027,39 @@ var VOICE_CLIPS = {
   "정말 이븐하게 익었네요":["scenes",29.17,31.03],
   "이건 보류하겠습니다":["scenes",31.53,33.60],
   "폭싹 속았수다":["scenes",34.10,35.77],
-  "무조건 생존해야 해요":["scenes",36.27,37.81]
+  "무조건 생존해야 해요":["scenes",36.27,37.81],
+  "떡볶이":["kpack-4",0.28,1.06],
+  "치맥":["kpack-4",1.56,2.13],
+  "빙수":["kpack-4",2.63,3.38],
+  "맛집":["kpack-4",3.88,4.55],
+  "포장":["kpack-4",5.05,5.74],
+  "배달":["kpack-4",6.24,6.82],
+  "반찬":["kpack-4",7.32,8.00],
+  "매운맛":["kpack-4",8.50,9.24],
+  "국물":["kpack-4",9.74,10.34],
+  "볶음밥":["kpack-4",10.84,11.48],
+  "군만두":["kpack-4",11.98,12.79],
+  "김치":["kpack-4",13.29,14.04],
+  "환승":["kpack-5",0.28,1.08],
+  "출구":["kpack-5",1.58,2.34],
+  "편의점":["kpack-5",2.84,3.52],
+  "영수증":["kpack-5",4.02,4.83],
+  "화장실":["kpack-5",5.33,6.14],
+  "예약":["kpack-5",6.64,7.22],
+  "체크인":["kpack-5",7.72,8.46],
+  "정류장":["kpack-5",8.96,9.80],
+  "할인":["kpack-5",10.30,10.88],
+  "여권":["kpack-5",11.38,12.12],
+  "지도":["kpack-5",12.62,13.25],
+  "표":["kpack-5",13.75,14.23],
+  "이 집 진짜 맛집이에요":["scenes",38.31,40.08],
+  "이 떡볶이 포장해 주세요":["scenes",40.58,42.51],
+  "오늘 저녁은 삼겹살 어때요?":["scenes",43.01,44.72],
+  "비 오는 날엔 치맥이지":["scenes",45.22,47.78],
+  "계산하고 영수증 주세요":["scenes",50.03,51.95],
+  "여기서 환승해야 해요":["scenes",52.45,53.84],
+  "미리 예약했어요":["scenes",54.34,55.70],
+  "몇 번 출구로 나가요?":["scenes",48.28,49.53]
 };
 
 /* ------------------------------------------------------------------
@@ -1776,7 +2096,7 @@ var VOICE_CLIPS = {
   var K = {
     best:'natja.en.best', days:'natja.en.days', mute:'natja.en.mute',
     hint:'natja.en.hint', pack:'natja.en.pack', badge:'natja.en.badge',
-    daily:'natja.en.daily.'
+    stamps:'natja.en.stamps', daily:'natja.en.daily.'
   };
   function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
   function set(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
@@ -1799,31 +2119,65 @@ var VOICE_CLIPS = {
   function todayResult(){
     try{ return JSON.parse(get(K.daily + todayKey) || 'null'); }catch(e){ return null; }
   }
+  function loadStamps(){ return stampStateFrom(get(K.stamps)); }
+  function saveStamps(n){ set(K.stamps, JSON.stringify(n)); return n; }
+  function packButton(id){
+    if (id === 'mix') return $('packMix');
+    if (id === 'kpop') return $('packKpop');
+    if (id === 'kdrama') return $('packKdrama');
+    if (id === 'kfood') return $('packKfood');
+    if (id === 'travel') return $('packTravel');
+    return null;
+  }
   function renderHome(){
     best = parseInt(get(K.best) || '0', 10) || 0;
     $('bestLine').innerHTML = best
       ? ('Best run <b>' + fmt(best) + ' pts</b>')
-      : 'No score yet — 60 seconds is all it takes.';
+      : 'No score yet — sixty seconds is all it takes.';
     var days = loadDays(), st = streakFrom(days, todayKey);
     $('streakLine').innerHTML = st > 1
-      ? ('<span class="fire">🔥</span> ' + st + '-day K-word streak')
-      : (days.length ? 'Come back tomorrow to keep the streak.' : 'Daily 10 K-Words refreshes at midnight (KST).');
+      ? ('<b>' + st + '-day</b> K-word streak')
+      : (days.length ? 'Come back tomorrow to keep the streak.' : 'The daily set refreshes at midnight, Korea time.');
     var t = todayResult();
     $('dailyLabel').textContent = 'Daily 10 K-Words · ' + packOf(pack).short +
       (t ? ' · ' + (t.correct !== undefined ? t.correct + '/10' : fmt(t.score) + ' pts') : '');
-    $('hudBest').textContent = best ? 'best ' + fmt(best) : '';
+    $('hudBest').textContent = best ? 'best ' + fmt(best) + ' pts' : '';
     var badge = get(K.badge);
     $('badgeLine').innerHTML = badge
-      ? ('⚔️ Revenge badge · ' + badge)
+      ? ('<b>Revenge badge</b> · all tricky items cleared on ' + badge)
       : '';
     renderPack();
+    renderStamps();
   }
   function renderPack(){
-    $('packMix').className = 'pack' + (pack === 'mix' ? ' on' : '');
-    $('packKpop').className = 'pack' + (pack === 'kpop' ? ' on' : '');
-    $('packKdrama').className = 'pack' + (pack === 'kdrama' ? ' on' : '');
-    $('packRow').className = 'packrow' + (pack === 'kpop' ? ' theme-pink' : '');
+    for (var i = 0; i < PACKS.length; i++){
+      var id = PACKS[i].id, b = packButton(id);
+      if (!b) continue;
+      b.className = 'pack' + (pack === id ? ' on' : '');
+      var n = packWordIndexes(id).length;
+      if (b.children && b.children[1]) b.children[1].textContent = n + ' words';
+    }
+    $('packRow').setAttribute('aria-label', 'Word pack for the daily run and Sound Catch');
     $('btnDaily').setAttribute('aria-label', 'Daily 10 K-Words, ' + packOf(pack).name);
+  }
+  function renderStamps(){
+    var box = $('stampBar');
+    if (!box || !box.children) return null;
+    clear(box);
+    var rows = stampRows(loadStamps()), done = 0, i;
+    for (i = 0; i < rows.length; i++){
+      var r = rows[i];
+      if (r.done) done++;
+      var d = mk('div', 'stamp' + (r.done ? ' done' : ''));
+      d.dataset.stamp = r.id;
+      d.setAttribute('aria-label', r.label + ' — ' + (r.done ? 'collected ' + (r.at || '') : r.detail));
+      d.appendChild(mk('div', 'seal', r.done ? '✓' : String(r.n)));
+      d.appendChild(mk('b', null, r.label));
+      d.appendChild(mk('small', null, r.done ? (r.at || 'collected') : r.detail));
+      box.appendChild(d);
+    }
+    $('stampCount').textContent = done + ' of ' + rows.length + ' collected';
+    return rows;
   }
   function setPack(id){
     pack = packOf(id).id;
@@ -1846,7 +2200,7 @@ var VOICE_CLIPS = {
     bonusTimer = setTimeout(function(){ el.className = 'chip bonus hide'; bonusTimer = null; }, 1500);
   }
   function renderSound(){
-    $('soundIcon').textContent = mute ? '🔇' : '🔊';
+    $('soundIcon').className = 'dot' + (mute ? ' off' : '');
     $('soundLabel').textContent = mute ? 'Muted' : 'Sound';
     $('btnSound').setAttribute('aria-pressed', String(!mute));
   }
@@ -1993,12 +2347,12 @@ var VOICE_CLIPS = {
     hb.dataset.word = key || '';
     hb.classList.toggle('off', !key);
     if (key){
-      hb.textContent = '🔊 ' + (label || 'hear it');
+      hb.textContent = label || 'Play';
       warm(key);
     }
   }
   function hearLabel(key){
-    return key && key.length > 1 ? 'hear it' : 'hear ' + key;
+    return key && key.length > 1 ? 'Play again' : 'Play the sound';
   }
   function exampleFor(ch, kind){
     var arr = kind === 'V' ? V : (kind === 'T' ? T : (kind === 'L' ? L : null));
@@ -2012,8 +2366,8 @@ var VOICE_CLIPS = {
   function addSpk(el, key){
     el.classList.add('has-spk');
     el.setAttribute('role', 'button');
-    el.setAttribute('aria-label', 'Hear ' + key);
-    el.appendChild(mk('span', 'spk', '🔊'));
+    el.setAttribute('aria-label', 'Play the sound of ' + key);
+    el.appendChild(mk('span', 'spk', '♪'));
     el.addEventListener('click', function(ev){
       if (ev && ev.stopPropagation) ev.stopPropagation();
       sayWord(key);
@@ -2034,6 +2388,7 @@ var VOICE_CLIPS = {
     } else {
       S = createSession(mode, seed, {pack:pack});
     }
+    if (mode === 'daily'){ saveStamps(visitPack(loadStamps(), pack, todayKey)); renderStamps(); }
     S.dayKey = todayKey;
     lastMode = mode; ended = false; locked = false;
     startedAt = performance.now(); pausedAt = 0; pausedTotal = 0;
@@ -2043,9 +2398,14 @@ var VOICE_CLIPS = {
     $('hudCombo').classList.remove('on');
     renderFever();
     showBonus(0);
-    $('modeChip').textContent = mode === 'daily' ? 'DAILY' : (mode === 'rematch' ? 'REMATCH' : '60s');
+    $('playMode').textContent = mode === 'daily' ? 'Daily 10 K-Words'
+      : (mode === 'sound' ? 'Sound Catch'
+      : (mode === 'rematch' ? 'Rematch Tricky' : 'Block Builder'));
+    $('modeChip').textContent = mode === 'daily' ? 'DAILY'
+      : (mode === 'sound' ? 'SOUND' : (mode === 'rematch' ? 'REMATCH' : '60s'));
     $('qCount').textContent = mode === 'daily' ? '1 / ' + DAILY_COUNT
-      : (mode === 'rematch' ? '1 / ' + S.total : 'Q1');
+      : (mode === 'sound' ? '1 / ' + SOUND_COUNT
+      : (mode === 'rematch' ? '1 / ' + S.total : 'Q1'));
     $('timeBar').style.display = limit ? '' : 'none';
     $('timeBar').classList.remove('low');
     $('timeFill').style.width = '100%';
@@ -2077,12 +2437,14 @@ var VOICE_CLIPS = {
     advTimer = setTimeout(function(){ advTimer = null; advance(); }, ms);
   }
 
-  function tileJamo(ch, rom, cls, kind){
+  /* hideIf: the syllable this question is asking for — its own example must not
+     be played before the answer, or the tile would hand the answer over. */
+  function tileJamo(ch, rom, cls, kind, hideIf){
     var t = mk('div', 'tile' + (cls ? ' ' + cls : ''));
     t.appendChild(mk('b', null, ch));
     if (rom !== undefined) t.appendChild(mk('small', 'rom', rom));
     var ex = exampleFor(ch, kind);
-    if (ex && VOICE_CLIPS[ex]) addSpk(t, ex);
+    if (ex && VOICE_CLIPS[ex] && ex !== hideIf) addSpk(t, ex);
     return t;
   }
   function tileSyl(ch, rom, cls, tap){
@@ -2108,16 +2470,18 @@ var VOICE_CLIPS = {
     clear(box);
     var fb = $('feedback'), rw = $('reward');
     fb.classList.remove('on', 'bad');
-    clear($('fbText'));
+    $('fbText').textContent = '';
     rw.style.display = 'none';
     clear(rw);
     $('nextWrap').classList.add('hide');
     $('qCount').textContent = S.total ? (Math.min(S.index + 1, S.total) + ' / ' + S.total) : ('Q' + (S.index + 1));
 
     /* 🔊 답을 고르기 전에는 정답을 알려 주는 소리를 내지 않는다.
-       Block Builder 분해 문제는 묻는 글자가 들어 있는 블록만 미리 들려준다. */
+       Block Builder 분해 문제는 묻는 글자가 들어 있는 블록만 미리 들려준다.
+       Sound Catch 는 소리 자체가 문제라서 처음부터 들려준다. */
     var hk = (q.kind === 'decompose' && VOICE_CLIPS[q.ch]) ? q.ch : '';
-    setHear(hk, hearLabel(hk));
+    if (S.mode === 'sound' && VOICE_CLIPS[q.answer]) hk = q.answer;
+    setHear(hk, S.mode === 'sound' ? 'Play the word' : hearLabel(hk));
     box.dataset.speak = (S.mode !== 'daily' && q.ch && VOICE_CLIPS[q.ch]) ? q.ch : '';
     box.classList.toggle('can-hear', !!box.dataset.speak);
     /* 답을 누를 때 소리가 바로 나도록, 이 문제에서 나올 음성 파일을 미리 받아 둔다 (재생은 하지 않는다) */
@@ -2131,10 +2495,11 @@ var VOICE_CLIPS = {
       pm.innerHTML = 'Build the block';
       ps.textContent = 'tap the block they make';
       for (var i = 0; i < 3; i++){
+        if (i === 2 && !q.parts.ti) break;          /* a block without a batchim has two letters */
         if (i > 0) box.appendChild(plus());
-        if (i === 0) box.appendChild(tileJamo(L[q.parts.li], L_ROM[q.parts.li] === '' ? 'silent' : L_ROM[q.parts.li], '', 'L'));
-        else if (i === 1) box.appendChild(tileJamo(V[q.parts.vi], V_ROM[q.parts.vi], '', 'V'));
-        else if (q.parts.ti) box.appendChild(tileJamo(T[q.parts.ti], T_ROM[q.parts.ti], '', 'T'));
+        if (i === 0) box.appendChild(tileJamo(L[q.parts.li], L_ROM[q.parts.li] === '' ? 'silent' : L_ROM[q.parts.li], '', 'L', q.answer));
+        else if (i === 1) box.appendChild(tileJamo(V[q.parts.vi], V_ROM[q.parts.vi], '', 'V', q.answer));
+        else if (q.parts.ti) box.appendChild(tileJamo(T[q.parts.ti], T_ROM[q.parts.ti], '', 'T', q.answer));
       }
       box.appendChild(eq());
       box.appendChild(tileBlank('huge'));
@@ -2177,12 +2542,12 @@ var VOICE_CLIPS = {
     } else if (q.kind === 'rematchSyl'){
       pm.innerHTML = 'Rebuild the block you <em>missed</em>';
       ps.textContent = 'tap the block these letters make';
-      box.appendChild(tileJamo(L[q.parts.li], L_ROM[q.parts.li] === '' ? 'silent' : L_ROM[q.parts.li], '', 'L'));
+      box.appendChild(tileJamo(L[q.parts.li], L_ROM[q.parts.li] === '' ? 'silent' : L_ROM[q.parts.li], '', 'L', q.answer));
       box.appendChild(plus());
-      box.appendChild(tileJamo(V[q.parts.vi], V_ROM[q.parts.vi], '', 'V'));
+      box.appendChild(tileJamo(V[q.parts.vi], V_ROM[q.parts.vi], '', 'V', q.answer));
       if (q.parts.ti){
         box.appendChild(plus());
-        box.appendChild(tileJamo(T[q.parts.ti], T_ROM[q.parts.ti], '', 'T'));
+        box.appendChild(tileJamo(T[q.parts.ti], T_ROM[q.parts.ti], '', 'T', q.answer));
       }
       box.appendChild(eq());
       box.appendChild(tileBlank('huge'));
@@ -2200,6 +2565,10 @@ var VOICE_CLIPS = {
       if (q.scene.before) box.appendChild(mk('span', 'sceneword', q.scene.before.trim()));
       box.appendChild(tileBlank());
       if (q.scene.after) box.appendChild(mk('span', 'sceneword', q.scene.after.trim()));
+    } else if (q.kind === 'soundPick'){
+      pm.innerHTML = 'Which word do you <em>hear</em>?';
+      ps.textContent = 'Listen, then tap the word you heard';
+      for (var sp = 0; sp < q.syls.length; sp++) box.appendChild(tileBlank());
     } else {
       pm.innerHTML = 'Which word means <em>“' + q.en + '”</em>';
       ps.textContent = 'tap the matching K-word';
@@ -2224,6 +2593,11 @@ var VOICE_CLIPS = {
         grid.appendChild(btn);
       })(q.options[n], n);
     }
+
+    /* Sound Catch: the clip is the question, so it plays as the question lands */
+    if (S.mode === 'sound' && VOICE_CLIPS[q.answer]){
+      try{ playClip(q.answer); }catch(e){}
+    }
   }
 
   function choose(val, btn){
@@ -2234,6 +2608,10 @@ var VOICE_CLIPS = {
     var q = S.q;
     var res = submit(S, val);
     lastOk = res.ok;
+    if (res.ok && q.kind === 'bossScene'){
+      saveStamps(stampAfterAnswer(loadStamps(), q, true, todayKey));
+      renderStamps();
+    }
     var buttons = $('options').children, i;
     for (i = 0; i < buttons.length; i++){
       var b = buttons[i];
@@ -2321,12 +2699,14 @@ var VOICE_CLIPS = {
     var rk = rankFor(S.score, S.mode);
     $('resMode').textContent = S.mode === 'daily'
       ? ('DAILY 10 K-WORDS · ' + packOf(S.pack).short.toUpperCase())
-      : (S.mode === 'rematch' ? '⚔️ REMATCH TRICKY' : '60S BLOCK BUILDER');
+      : (S.mode === 'sound' ? ('SOUND CATCH · ' + packOf(S.pack).short.toUpperCase())
+      : (S.mode === 'rematch' ? 'REMATCH TRICKY' : '60S BLOCK BUILDER'));
     $('resScore').textContent = fmt(S.score);
     $('resLine').textContent = S.correct + ' right · ' + S.wrong + ' missed · ' + accuracyOf(S) + '%' +
       (S.maxCombo > 1 ? ' · best combo ' + S.maxCombo : '');
     $('resStrong').textContent = ins.strongest ? labelOf(ins.strongest) : '—';
-    $('resTricky').textContent = ins.tricky ? labelOf(ins.tricky) : 'none 🎉';
+    $('resTricky').textContent = ins.tricky ? labelOf(ins.tricky) : 'none';
+    $('resTricky').className = 'v' + (ins.tricky ? '' : ' none');
     $('resReview').innerHTML = ins.review.length
       ? ('Letters to review: <b>' + ins.review.join('  ') + '</b>')
       : '';
@@ -2341,15 +2721,15 @@ var VOICE_CLIPS = {
     if (S.mode === 'rematch'){
       var total = S.total || 0, cleared = S.correct;
       var perfect = total > 0 && cleared === total;
-      $('resGrade').textContent = perfect ? '⚔️ Revenge' : 'Rematch';
+      $('resGrade').textContent = perfect ? 'Revenge' : 'Rematch';
       $('resGrade').className = 'resGrade' + (perfect ? ' gold' : '');
       $('resTop').textContent = cleared + ' / ' + total + ' tricky items cleared';
       $('resGoal').className = 'rankGoal hide';
       $('rankLadder').className = 'rankLadder hide';
       $('resBadge').className = perfect ? 'badge' : 'badge hide';
       $('resBadge').textContent = perfect
-        ? ('⚔️ Revenge complete — all ' + total + ' tricky items cleared. Badge saved for ' + todayKey + '.')
-        : ('⚔️ ' + cleared + ' / ' + total + ' cleared — the rest stay on your review list.');
+        ? ('Revenge complete — all ' + total + ' tricky items cleared. Badge saved for ' + todayKey + '.')
+        : (cleared + ' / ' + total + ' cleared — the rest stay on your review list.');
       if (perfect) set(K.badge, todayKey);
     } else {
       $('resGrade').textContent = rk.name;
@@ -2366,7 +2746,19 @@ var VOICE_CLIPS = {
     lastTricky = items;
     $('btnRematch').className = 'btn revenge' + (items.length ? '' : ' hide');
     $('rematchLabel').textContent = 'Rematch Tricky';
-    $('rematchCount').textContent = items.length ? ('⚔️ ' + items.length + ' to clear') : '';
+    $('rematchCount').textContent = items.length ? (items.length + ' to clear') : '';
+
+    /* stage stamps: one row on the home screen, saved on this device */
+    var stBefore = loadStamps();
+    var stAfter = stampAfterRun(stBefore, S, todayKey);
+    saveStamps(stAfter);
+    var rowsAfter = stampRows(stAfter), fresh = [], si;
+    for (si = 0; si < rowsAfter.length; si++){
+      if (rowsAfter[si].done && !stampDone(stBefore, rowsAfter[si].id)) fresh.push(rowsAfter[si].label);
+    }
+    renderStamps();
+    $('resStamps').textContent = 'Stamps ' + stampCount(stAfter) + ' of ' + rowsAfter.length +
+      (fresh.length ? ' · new: ' + fresh.join(', ') : '');
 
     renderGrid();
     $('shareBox').value = shareText(S);
@@ -2418,68 +2810,66 @@ var VOICE_CLIPS = {
     var c = document.createElement('canvas');
     c.width = W; c.height = H;
     var x = c.getContext('2d');
-    var bg = x.createLinearGradient(0, 0, W, H);
-    bg.addColorStop(0, '#0a1522');
-    bg.addColorStop(.55, '#080c14');
-    bg.addColorStop(1, '#101a16');
-    x.fillStyle = bg; x.fillRect(0, 0, W, H);
-    x.fillStyle = 'rgba(94,242,198,0.10)';
-    x.beginPath(); x.arc(W * .86, H * .06, 340, 0, Math.PI * 2); x.fill();
-    x.fillStyle = 'rgba(255,111,156,0.08)';
-    x.beginPath(); x.arc(W * .06, H * .96, 300, 0, Math.PI * 2); x.fill();
+    x.fillStyle = '#f6f4ef'; x.fillRect(0, 0, W, H);
+    x.fillStyle = '#ffffff'; x.fillRect(60, 60, W - 120, H - 120);
+    x.strokeStyle = '#e2dfd7'; x.lineWidth = 2; x.strokeRect(60, 60, W - 120, H - 120);
 
     var dfont = '"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
-    function text(str, px, weight, color, tx, ty, align){
+    var sfont = '"Hahmlet",Georgia,"Times New Roman",serif';
+    function text(str, px, weight, color, tx, ty, font, align){
       x.fillStyle = color;
-      x.font = weight + ' ' + px + 'px ' + dfont;
+      x.font = weight + ' ' + px + 'px ' + (font || dfont);
       x.textAlign = align || 'left';
       x.textBaseline = 'alphabetic';
       x.fillText(str, tx, ty);
     }
+    function rule(y){ x.fillStyle = '#e2dfd7'; x.fillRect(110, y, W - 220, 2); }
+
     var ins = insightFor(S);
     var g = gradeFor(S.score, S.mode);
 
-    roundRect(x, 80, 88, 56, 56, 14);
-    x.fillStyle = '#5ef2c6'; x.fill();
-    text('낱', 34, '900', '#04170f', 108, 130, 'center');
-    text('NATJA', 30, '800', '#9fb0c6', 152, 126);
-    text(S.mode === 'daily' ? 'DAILY 10 K-WORDS' : '60S BLOCK BUILDER', 26, '700', '#7b8da4', 80, 214);
+    text('낱자 NATJA', 30, '700', '#141413', 110, 152, sfont);
+    text('READ KOREAN IN 60 SECONDS', 20, '700', '#6b6a65', W - 110, 150, dfont, 'right');
+    rule(182);
 
-    text(g.name, 68, '900', g.gold ? '#ffd166' : '#f2f7fd', 80, 300);
-    text('TOP ~' + g.topPercent + '% · ESTIMATE', 26, '800', '#7b8da4', 80, 346);
-    text(fmt(S.score), 186, '900', '#ffffff', 74, 470);
-    x.font = '900 186px ' + dfont;
+    var modeName = S.mode === 'daily' ? 'DAILY 10 K-WORDS'
+      : (S.mode === 'sound' ? 'SOUND CATCH'
+      : (S.mode === 'rematch' ? 'REMATCH TRICKY' : '60S BLOCK BUILDER'));
+    text(modeName, 20, '700', '#6b6a65', 110, 232);
+    text(g.name, 68, '700', '#141413', 110, 322, sfont);
+    text('TOP ~' + g.topPercent + '% · ESTIMATE', 20, '700', '#6b6a65', 110, 360);
+
+    text(fmt(S.score), 176, '700', '#141413', 106, 520, sfont);
+    x.font = '700 176px ' + sfont;
     var w = x.measureText(fmt(S.score)).width;
-    text('PTS', 40, '800', '#7b8da4', 90 + w, 470);
-
-    x.fillStyle = 'rgba(255,255,255,0.07)';
-    x.fillRect(80, 520, W - 160, 2);
+    text('PTS', 30, '700', '#6b6a65', 126 + w, 520);
+    rule(570);
 
     /* emoji-free square grid */
-    var per = 5, size = 56, gap = 12;
+    var per = 5, size = 54, gap = 12;
     var rows = Math.ceil(S.marks.length / per) || 1;
     for (var i = 0; i < S.marks.length; i++){
-      var cx = 80 + (i % per) * (size + gap);
-      var cy = 586 + Math.floor(i / per) * (size + gap);
-      roundRect(x, cx, cy, size, size, 12);
-      x.fillStyle = S.marks[i] ? '#5ef2c6' : '#ff7a7a';
-      x.fill();
+      var cx = 110 + (i % per) * (size + gap);
+      var cy = 624 + Math.floor(i / per) * (size + gap);
+      x.fillStyle = S.marks[i] ? '#15803d' : '#c83e2b';
+      x.fillRect(cx, cy, size, size);
     }
-    var afterGrid = 586 + rows * (size + gap) + 66;
+    var afterGrid = 624 + rows * (size + gap) + 56;
 
     text(S.correct + ' right · ' + S.wrong + ' missed · ' + accuracyOf(S) + '%' +
-         (S.maxCombo > 1 ? ' · best combo ' + S.maxCombo : ''), 34, '700', '#c3d2e3', 80, afterGrid);
-    var y = afterGrid + 78;
-    text('STRONGEST', 24, '800', '#6f8296', 80, y);
-    text(ins.strongest ? labelOf(ins.strongest) : '—', 40, '800', '#5ef2c6', 300, y);
-    y += 62;
-    text('TRICKY', 24, '800', '#6f8296', 80, y);
-    text(ins.tricky ? labelOf(ins.tricky) : 'nothing 🎉', 40, '800', '#ffd166', 300, y);
+         (S.maxCombo > 1 ? ' · best combo ' + S.maxCombo : ''), 28, '600', '#3b3a35', 110, afterGrid);
+    var y = afterGrid + 74;
+    text('STRONGEST', 20, '700', '#6b6a65', 110, y);
+    text(ins.strongest ? labelOf(ins.strongest) : '—', 34, '700', '#15803d', 110, y + 44);
+    y += 112;
+    text('TRICKY', 20, '700', '#6b6a65', 110, y);
+    text(ins.tricky ? labelOf(ins.tricky) : 'nothing', 34, '700', '#c83e2b', 110, y + 44);
 
-    text('Read Korean in 60 seconds  ·  낱자 NATJA', 30, '700', '#7b8da4', 80, H - 108);
-    text('made by CHANII DEV', 30, '800', '#5ef2c6', 80, H - 60);
-    text('TODAY\'S K-LINE', 22, '800', '#6f8296', 80, H - 236);
-    text(kLineFor(S), 40, '800', '#ffd9e4', 80, H - 190);
+    rule(H - 250);
+    text("TODAY'S K-LINE", 18, '700', '#6b6a65', 110, H - 200);
+    text(kLineFor(S), 34, '600', '#141413', 110, H - 158, dfont);
+    text('Read Korean in 60 seconds — NATJA', 22, '500', '#6b6a65', 110, H - 104);
+    text('made by CHANII DEV', 22, '700', '#141413', W - 110, H - 104, dfont, 'right');
     return c;
   }
   function saveCard(){
@@ -2535,7 +2925,7 @@ var VOICE_CLIPS = {
         if (r.ex.en) em.appendChild(document.createTextNode('  ' + r.ex.en));
         ct.appendChild(em);
         btn.appendChild(ct);
-        btn.appendChild(mk('span', 'spk', '🔊'));
+        btn.appendChild(mk('span', 'spk', 'play'));
         btn.addEventListener('click', function(){ sayWord(r.ex.word); });
         warm(r.ex.word);
         box.appendChild(btn);
@@ -2575,7 +2965,7 @@ var VOICE_CLIPS = {
     var days = loadDays(), i;
     for (i = 0; i < days.length; i++) del(K.daily + days[i]);
     del(K.daily + todayKey);
-    del(K.days); del(K.best); del(K.badge);
+    del(K.days); del(K.best); del(K.badge); del(K.stamps);
     del('natja.best'); del('natja.mute');
     for (i = 0; i < 8; i++) del(K.daily + shiftKey(todayKey, -i));
     for (i = 0; i < 31; i++){                 /* scores left by the earlier Korean-only build */
@@ -2591,9 +2981,21 @@ var VOICE_CLIPS = {
   /* ── events ── */
   $('btnArcade').addEventListener('click', function(){ startGame('rush'); });
   $('btnDaily').addEventListener('click', function(){ startGame('daily'); });
+  $('btnModeArcade').addEventListener('click', function(){ startGame('rush'); });
+  $('btnModeDaily').addEventListener('click', function(){ startGame('daily'); });
+  $('btnModeSound').addEventListener('click', function(){ startGame('sound'); });
+  $('navArcade').addEventListener('click', function(){ startGame('rush'); });
+  $('navDaily').addEventListener('click', function(){ startGame('daily'); });
+  $('navSound').addEventListener('click', function(){ startGame('sound'); });
+  $('navChart').addEventListener('click', openChart);
+  $('btnBrand').addEventListener('click', function(){
+    stopTimer(); resumeClock(); ended = true; renderHome(); show('home');
+  });
   $('packMix').addEventListener('click', function(){ setPack('mix'); });
   $('packKpop').addEventListener('click', function(){ setPack('kpop'); });
   $('packKdrama').addEventListener('click', function(){ setPack('kdrama'); });
+  $('packKfood').addEventListener('click', function(){ setPack('kfood'); });
+  $('packTravel').addEventListener('click', function(){ setPack('travel'); });
   $('btnRematch').addEventListener('click', function(){
     if (lastTricky.length) startGame('rematch', lastTricky);
   });
