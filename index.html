@@ -1382,7 +1382,19 @@ function soundPlan(rng, pack){
 }
 
 function makeSoundPick(rng, index, w, pool){
-  var picks = [w.ko], guard = 0;
+  /* every option has the same number of blocks as the answer, so the row of
+     blanks shows the length without telling which of the four it is */
+  var picks = [w.ko], guard = 0, want = w.ko.length, same = [], i;
+  if (pool && pool.length){
+    for (i = 0; i < pool.length; i++){
+      var pw = WORDS[pool[i]];
+      if (pw.ko.length === want && same.indexOf(pw.ko) < 0) same.push(pw.ko);
+    }
+  }
+  while (picks.length < 4 && same.length && guard++ < 400){
+    var c0 = same[Math.floor(rng() * same.length)];
+    if (picks.indexOf(c0) < 0) picks.push(c0);
+  }
   while (picks.length < 4 && guard++ < 400){
     var c = (pool && pool.length)
       ? WORDS[pool[Math.floor(rng() * pool.length)]]
