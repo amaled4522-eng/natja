@@ -905,7 +905,14 @@ var WORD_ROWS = [
   ['반전','banjeon','plot twist','K-Drama'],
   ['약속','yaksok','promise','K-Drama'],
   ['심쿵','simkung','heart flutter','K-Drama'],
-  ['짝사랑','jjaksarang','one-sided love','K-Drama']
+  ['짝사랑','jjaksarang','one-sided love','K-Drama'],
+  /* ── words that ride along with the boss K-scene lines (v6) ── */
+  ['꽃','kkot','flower','K-Drama'],
+  ['깐부','kkanbu','partner, childhood buddy','K-Drama'],
+  ['이븐','ibeun','even, evenly','K-Drama'],
+  ['보류','boryu','a hold, a deferred call','K-Drama'],
+  ['속았','sokat','worked hard (Jeju dialect)','K-Drama'],
+  ['생존','saengjon','survival','K-Drama']
 ];
 
 var WORDS = [];
@@ -941,7 +948,8 @@ var PACK_WORDS = {
   kpop:['최애','직캠','떼창','응원봉','컴백','앙코르','센터','덕질','입덕','역주행','엔딩','음원','갓생','포토카드',
         '노래','노래방','무대','응원','대박','화이팅','아이돌','앨범','춤','음악'],
   kdrama:['설렘','운명','진심','비밀','미안해','가지마','보고싶어','고백','재회','반전','약속','심쿵','짝사랑',
-          '첫사랑','눈물','사랑','사랑해','드라마','영화','배우','미안','라면']
+          '첫사랑','눈물','사랑','사랑해','드라마','영화','배우','미안','라면',
+          '꽃','깐부','이븐','보류','속았','생존']
 };
 function packOf(id){
   for (var i = 0; i < PACKS.length; i++) if (PACKS[i].id === id) return PACKS[i];
@@ -977,7 +985,14 @@ var SCENES = [
   {id:'flutter', pack:'kdrama', before:'내 ', answer:'심쿵', after:' 포인트야', en:'That is my heart-flutter point.'},
   {id:'confess', pack:'kdrama', before:'드디어 ', answer:'고백', after:'할 거야', en:'I am finally going to confess.'},
   {id:'climb', pack:'kpop', before:'이 노래 ', answer:'역주행', after:' 중이야', en:'This song is climbing back up the charts.'},
-  {id:'encore', pack:'kpop', before:'우리 ', answer:'앙코르', after:' 무대도 봐야지', en:'We have to see the encore stage too.'}
+  {id:'encore', pack:'kpop', before:'우리 ', answer:'앙코르', after:' 무대도 봐야지', en:'We have to see the encore stage too.'},
+  /* v6 — lines the top Korean series made famous (no titles or names on screen) */
+  {id:'hibiscus', pack:'kdrama', before:'무궁화 ', answer:'꽃', after:'이 피었습니다', en:'The hibiscus has bloomed (a playground chant).'},
+  {id:'buddy', pack:'kdrama', before:'우리는 ', answer:'깐부', after:'잖아', en:'We are partners, right?'},
+  {id:'even', pack:'kdrama', before:'정말 ', answer:'이븐', after:'하게 익었네요', en:'It is really cooked evenly through.'},
+  {id:'hold', pack:'kdrama', before:'이건 ', answer:'보류', after:'하겠습니다', en:'I am holding my call on this one.'},
+  {id:'hardwork', pack:'kdrama', before:'폭싹 ', answer:'속았', after:'수다', en:'You have really worked hard (Jeju dialect).'},
+  {id:'survive', pack:'kdrama', before:'무조건 ', answer:'생존', after:'해야 해요', en:'We have to survive, no matter what.'}
 ];
 function lineOf(sc){ return sc.before + sc.answer + sc.after; }
 function scenePool(pack){
@@ -1574,7 +1589,7 @@ var VOICE_CLIPS = {
   "있다":["chart-t3",1.19,1.95],
   "강":["chart-t3",2.45,3.07],
   "낮":["chart-t3",3.57,4.08],
-  "꽃":["chart-t3",4.58,4.97],
+  "꽃":["kpack-3",0.28,0.68],
   "부엌":["chart-t3",5.47,6.02],
   "밭":["chart-t3",6.52,6.96],
   "앞":["chart-t3",7.46,7.86],
@@ -1713,7 +1728,18 @@ var VOICE_CLIPS = {
   "내 심쿵 포인트야":["scenes",14.70,16.07],
   "드디어 고백할 거야":["scenes",16.57,18.37],
   "이 노래 역주행 중이야":["scenes",18.87,20.30],
-  "우리 앙코르 무대도 봐야지":["scenes",20.80,22.81]
+  "우리 앙코르 무대도 봐야지":["scenes",20.80,22.81],
+  "깐부":["kpack-3",1.18,2.05],
+  "이븐":["kpack-3",2.55,3.26],
+  "보류":["kpack-3",3.76,4.52],
+  "속았":["kpack-3",5.02,5.71],
+  "생존":["kpack-3",6.21,7.14],
+  "무궁화 꽃이 피었습니다":["scenes",23.31,26.10],
+  "우리는 깐부잖아":["scenes",26.60,28.67],
+  "정말 이븐하게 익었네요":["scenes",29.17,31.03],
+  "이건 보류하겠습니다":["scenes",31.53,33.60],
+  "폭싹 속았수다":["scenes",34.10,35.77],
+  "무조건 생존해야 해요":["scenes",36.27,37.81]
 };
 
 /* ------------------------------------------------------------------
