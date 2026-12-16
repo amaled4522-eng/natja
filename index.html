@@ -208,10 +208,10 @@
   .pack.on small{color:rgba(255,255,255,.66)}
 
   /* stamps */
-  .stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+  .stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:860px}
   .stamp{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
   .stamp .seal{
-    width:44px;height:44px;border-radius:50%;border:1px dashed var(--line-2);
+    width:48px;height:48px;border-radius:50%;border:1px dashed var(--line-2);
     background:var(--card);display:flex;align-items:center;justify-content:center;
     font-family:var(--serif);font-size:15px;font-weight:700;color:var(--sub);
   }
@@ -387,6 +387,7 @@
   .ins .v{display:block;font-size:13px;font-weight:700;margin-top:3px;line-height:1.35}
   .ins.good .v{color:var(--green)}
   .ins.bad .v{color:var(--red)}
+  .ins .v.none{color:var(--sub);font-weight:600}
   .review{font-size:12px;color:var(--sub);font-weight:500;line-height:1.6;text-align:center}
   .review b{color:var(--ink);font-weight:700}
   .sharewrap{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px}
@@ -631,13 +632,13 @@
           <div class="resGrade" id="resGrade">Trainee</div>
           <div class="resScore"><span id="resScore">0</span><small>PTS</small></div>
           <div class="resLine" id="resLine"></div>
+          <div class="grid" id="shareGrid" style="margin-top:12px"></div>
           <div class="resTop" id="resTop"></div>
           <div class="rankLadder" id="rankLadder"></div>
           <div class="rankGoal" id="resGoal"></div>
           <div class="badge hide" id="resBadge"></div>
           <div class="resStamps" id="resStamps"></div>
         </div>
-        <div class="grid" id="shareGrid" style="margin-top:14px"></div>
       </div>
 
       <div class="insights">
@@ -648,7 +649,7 @@
 
       <div class="sharewrap">
         <div class="sharehead">Share your run <span>press and hold to copy</span></div>
-        <textarea id="shareBox" readonly rows="6" aria-label="Share text"></textarea>
+        <textarea id="shareBox" readonly rows="8" aria-label="Share text"></textarea>
         <div style="display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:6px">
           <span class="selnote" id="selNote" aria-live="polite"></span>
           <button class="linkbtn" id="btnSelect" type="button">select all</button>
@@ -2457,7 +2458,7 @@ var VOICE_CLIPS = {
     clear(box);
     var fb = $('feedback'), rw = $('reward');
     fb.classList.remove('on', 'bad');
-    clear($('fbText'));
+    $('fbText').textContent = '';
     rw.style.display = 'none';
     clear(rw);
     $('nextWrap').classList.add('hide');
@@ -2693,6 +2694,7 @@ var VOICE_CLIPS = {
       (S.maxCombo > 1 ? ' · best combo ' + S.maxCombo : '');
     $('resStrong').textContent = ins.strongest ? labelOf(ins.strongest) : '—';
     $('resTricky').textContent = ins.tricky ? labelOf(ins.tricky) : 'none';
+    $('resTricky').className = 'v' + (ins.tricky ? '' : ' none');
     $('resReview').innerHTML = ins.review.length
       ? ('Letters to review: <b>' + ins.review.join('  ') + '</b>')
       : '';
