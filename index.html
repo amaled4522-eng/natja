@@ -2863,7 +2863,7 @@ var VOICE_CLIPS = {
     text(ins.strongest ? labelOf(ins.strongest) : '—', 34, '700', '#15803d', 110, y + 44);
     y += 112;
     text('TRICKY', 20, '700', '#6b6a65', 110, y);
-    text(ins.tricky ? labelOf(ins.tricky) : 'nothing', 34, '700', '#c83e2b', 110, y + 44);
+    text(ins.tricky ? labelOf(ins.tricky) : 'nothing', 34, '700', ins.tricky ? '#c83e2b' : '#6b6a65', 110, y + 44);
 
     rule(H - 250);
     text("TODAY'S K-LINE", 18, '700', '#6b6a65', 110, H - 200);
