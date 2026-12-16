@@ -273,7 +273,7 @@
   }
   .tile.has-spk{cursor:pointer}
   .tile.has-spk:active{transform:scale(.98)}
-  .tile .spk{position:absolute;right:5px;top:3px;font-size:9px;line-height:1;color:var(--sub)}
+  .tile .spk{position:absolute;right:7px;top:6px;font-size:9.5px;line-height:1;color:var(--sub)}
   .tile b{font-size:27px;font-weight:700;line-height:1}
   .tile small{font-size:10px;color:var(--sub);font-weight:600;margin-top:3px;letter-spacing:.02em}
   .tile.huge{min-width:92px;height:100px;border-radius:12px;background:var(--card);border-color:var(--ink)}
@@ -305,7 +305,7 @@
   .hear:active{transform:translateY(1px)}
   .hear.off{display:none}
 
-  .reply{min-height:74px;padding-top:12px;display:flex;flex-direction:column;gap:6px}
+  .reply{width:100%;min-height:54px;margin-top:2px;padding-top:10px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
   .feedback{
     font-size:12.5px;font-weight:500;color:var(--sub);line-height:1.5;text-align:center;
     opacity:0;transition:opacity .16s;display:flex;flex-direction:column;align-items:center;gap:6px;
@@ -457,7 +457,7 @@
   :focus-visible{outline:2px solid var(--indigo);outline-offset:2px;border-radius:8px}
   body.nohint .rom{display:none}
 
-  @media (max-width:560px){ .reply{min-height:62px;padding-top:10px} }
+  @media (max-width:560px){ .reply{min-height:48px;padding-top:8px} }
   @media (max-height:700px){
     .workspace{min-height:190px;padding:16px 14px}
     .tile.huge{min-width:84px;height:88px}
@@ -603,15 +603,14 @@
         <div class="promptSub" id="promptSub"></div>
         <div class="tiles" id="tiles"></div>
         <div class="hearslot"><button class="hear off" id="btnHear" type="button">Play</button></div>
-      </div>
-
-      <div class="reply">
-        <div class="feedback" id="feedback" role="status" aria-live="polite">
-          <div id="fbText"></div>
-          <div class="reward" id="reward" style="display:none"></div>
-        </div>
-        <div class="nextwrap hide" id="nextWrap">
-          <button class="btn ghost center" id="btnNext" type="button" style="min-height:34px;font-size:12.5px;padding:0 20px">Next question</button>
+        <div class="reply">
+          <div class="feedback" id="feedback" role="status" aria-live="polite">
+            <div id="fbText"></div>
+            <div class="reward" id="reward" style="display:none"></div>
+          </div>
+          <div class="nextwrap hide" id="nextWrap">
+            <button class="btn ghost center" id="btnNext" type="button" style="min-height:32px;font-size:12.5px;padding:0 18px">Next question</button>
+          </div>
         </div>
       </div>
 
