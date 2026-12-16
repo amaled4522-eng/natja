@@ -1,12 +1,15 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><title>preview</title></head>
-<body style="margin:0;background:#d8d5cd;display:flex;gap:24px;padding:18px;font:12px/1.4 sans-serif;color:#444">
+<body style="margin:0;background:#d8d5cd;display:flex;justify-content:flex-start;padding:16px;font:12px/1.4 sans-serif;color:#444">
 <div>
-  <div style="margin-bottom:6px">390 × 844 (phone)</div>
-  <iframe src="index.html" width="390" height="844" style="border:0;background:#f6f4ef;display:block"></iframe>
+  <div id="label" style="margin-bottom:6px"></div>
+  <iframe id="f" src="index.html" style="border:0;background:#f6f4ef;display:block"></iframe>
 </div>
-<div>
-  <div style="margin-bottom:6px">768 × 844 (tablet)</div>
-  <iframe src="index.html" width="768" height="844" style="border:0;background:#f6f4ef;display:block"></iframe>
-</div>
+<script>
+var q = new URLSearchParams(location.search);
+var w = q.get('w') || '390', h = q.get('h') || '844';
+var f = document.getElementById('f');
+f.width = w; f.height = h;
+document.getElementById('label').textContent = w + ' × ' + h;
+</script>
 </body></html>
