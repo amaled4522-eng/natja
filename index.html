@@ -156,7 +156,7 @@
     appearance:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;
     min-height:46px;padding:0 18px;border-radius:10px;
     border:1px solid var(--line-2);background:var(--card);color:var(--ink);
-    font-size:14.5px;font-weight:650;letter-spacing:-.01em;text-align:left;
+    font-size:14.5px;font-weight:650;letter-spacing:-.01em;text-align:left;justify-content:flex-start;
     transition:background .12s ease,border-color .12s ease,transform .06s ease;
   }
   .btn:active{transform:translateY(1px)}
@@ -287,7 +287,7 @@
   .tile.ask{border-color:var(--indigo)}
   .op,.eq{color:var(--sub);font-size:16px;padding:0 1px}
   .sylgroup{display:flex;align-items:center;gap:4px;padding:5px;border-radius:10px;border:1px dashed var(--line-2);background:var(--paper)}
-  .poses{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
+  .poses{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;flex-basis:100%}
   .poses span{font-size:10px;font-weight:700;color:var(--sub);border:1px dashed var(--line-2);border-radius:6px;padding:2px 7px;letter-spacing:.03em}
   .poses span.on{color:var(--indigo);border-style:solid;border-color:var(--indigo);background:var(--indigo-soft)}
   .sceneword{
@@ -344,7 +344,7 @@
   .opt.jamo .ov{font-size:30px}
   .opt.word .ov{font-size:19px;line-height:1.2;word-break:keep-all}
   .opt .rom{font-size:10.5px;font-weight:600;color:var(--sub);letter-spacing:.02em}
-  .opt .num{position:absolute;left:8px;top:5px;font-size:9.5px;font-weight:700;color:var(--line-2)}
+  .opt .num{position:absolute;left:8px;top:5px;font-size:9.5px;font-weight:700;color:rgba(107,106,101,.55)}
   .opt.right{border-color:var(--green);background:var(--green-soft)}
   .opt.right .rom{color:var(--green)}
   .opt.wrong{border-color:var(--red);background:var(--red-soft)}
@@ -457,6 +457,7 @@
   :focus-visible{outline:2px solid var(--indigo);outline-offset:2px;border-radius:8px}
   body.nohint .rom{display:none}
 
+  @media (max-width:560px){ .reply{min-height:62px;padding-top:10px} }
   @media (max-height:700px){
     .workspace{min-height:190px;padding:16px 14px}
     .tile.huge{min-width:84px;height:88px}
@@ -657,7 +658,7 @@
 
       <div class="actions">
         <button class="btn revenge hide" id="btnRematch" type="button"><span id="rematchLabel">Rematch Tricky</span><span class="k" id="rematchCount"></span></button>
-        <button class="btn primary" id="btnAgain" type="button"><span>Play again</span></button>
+        <button class="btn primary center" id="btnAgain" type="button"><span>Play again</span></button>
         <div class="row2">
           <button class="btn ghost center" id="btnCard" type="button">Save card</button>
           <button class="btn ghost center" id="btnChartResult" type="button">Chart</button>
@@ -2482,6 +2483,7 @@ var VOICE_CLIPS = {
       pm.innerHTML = 'Build the block';
       ps.textContent = 'tap the block they make';
       for (var i = 0; i < 3; i++){
+        if (i === 2 && !q.parts.ti) break;          /* a block without a batchim has two letters */
         if (i > 0) box.appendChild(plus());
         if (i === 0) box.appendChild(tileJamo(L[q.parts.li], L_ROM[q.parts.li] === '' ? 'silent' : L_ROM[q.parts.li], '', 'L', q.answer));
         else if (i === 1) box.appendChild(tileJamo(V[q.parts.vi], V_ROM[q.parts.vi], '', 'V', q.answer));
