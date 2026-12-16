@@ -1,0 +1,2659 @@
+<!doctype html>
+<html lang="en" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>낱자 NATJA — Read Korean in 60 seconds</title>
+<meta name="description" content="A free 60-second Hangul arcade. Build Korean blocks from letters (ㄱ g + ㅏ a = 가), learn real K-words like 라면 ramyeon and 대박 daebak, and see your strongest and trickiest letters. No sign-up, no ads.">
+<meta name="theme-color" content="#070a11">
+<meta property="og:title" content="낱자 NATJA — Read Korean in 60 seconds">
+<meta property="og:description" content="Tap letters, build blocks, read real K-words. A free 60-second Hangul arcade for beginners.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235ef2c6'/%3E%3Ctext x='32' y='46' font-size='36' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23070a11'%3E%E1%84%82%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    color-scheme:dark;
+    --bg:#070a11;
+    --panel:#121926;
+    --panel2:#182233;
+    --line:rgba(255,255,255,.10);
+    --ink:#eef4fb;
+    --sub:#8b9ab0;
+    --mint:#5ef2c6;
+    --mint2:#25b18a;
+    --pink:#ff6f9c;
+    --gold:#ffd166;
+    --bad:#ff7a7a;
+    --r:18px;
+    --tap:58px;
+    --font:"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",sans-serif;
+    --disp:"Jua","Black Han Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:
+      radial-gradient(900px 520px at 50% -8%, #14304a 0%, transparent 62%),
+      radial-gradient(700px 460px at 92% 106%, #3a1830 0%, transparent 60%),
+      radial-gradient(600px 420px at 4% 96%, #10302a 0%, transparent 62%),
+      var(--bg);
+    color:var(--ink);
+    font-family:var(--font);
+    min-height:100vh;
+    min-height:100dvh;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  .app{
+    width:100%;
+    max-width:540px;
+    margin:0 auto;
+    min-height:100vh;
+    min-height:100dvh;
+    display:flex;
+    flex-direction:column;
+    padding:calc(10px + env(safe-area-inset-top)) 16px calc(12px + env(safe-area-inset-bottom));
+  }
+  /* ── top bar ── */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;min-height:34px}
+  .brand{display:flex;align-items:center;gap:9px;min-width:0}
+  .mark{
+    width:30px;height:30px;border-radius:9px;flex:0 0 auto;
+    background:linear-gradient(180deg,#8ff5cd,#39c99d);
+    color:#04140f;font-weight:900;font-size:17px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 18px -8px rgba(94,242,198,.9);
+    font-family:var(--disp);
+  }
+  .brand b{font-size:15px;font-weight:800;letter-spacing:.14em}
+  .brand small{display:block;font-size:10.5px;color:var(--sub);font-weight:700;letter-spacing:.1em;margin-top:1px}
+  .iconbtn{
+    appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.04);
+    color:var(--sub);border-radius:11px;height:34px;padding:0 11px;
+    font-size:12px;font-weight:700;font-family:inherit;cursor:pointer;
+    display:flex;align-items:center;gap:6px;
+  }
+  .iconbtn:active{transform:scale(.97)}
+
+  .screen{display:none;flex:1;flex-direction:column;min-height:0}
+  .screen.on{display:flex;animation:fade .24s ease both}
+  @keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+
+  /* ── home ── */
+  .hero{margin:8px 0 4px;text-align:center}
+  .demo{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;margin:10px 0 16px}
+  .demo .mini{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    width:52px;height:58px;border-radius:14px;
+    background:linear-gradient(180deg,#1b2637,#141c29);
+    border:1px solid var(--line);
+    box-shadow:inset 0 -3px 0 rgba(0,0,0,.45), 0 8px 18px -14px #000;
+    font-size:27px;font-weight:800;line-height:1;
+  }
+  .demo .mini small{font-size:10px;color:var(--sub);font-weight:700;margin-top:5px;letter-spacing:.02em}
+  .demo .arrow{color:var(--sub);font-size:17px;padding:0 1px}
+  .demo .made{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    width:62px;height:68px;border-radius:16px;
+    background:linear-gradient(180deg,rgba(94,242,198,.20),rgba(94,242,198,.06));
+    border:1px solid rgba(94,242,198,.55);color:#dcfff3;
+    font-size:32px;font-weight:900;line-height:1;
+    box-shadow:0 12px 30px -16px rgba(94,242,198,.9);
+  }
+  .demo .made small{font-size:10.5px;color:var(--mint);font-weight:800;margin-top:5px}
+  .wordmark{
+    font-family:var(--disp);
+    font-size:clamp(40px,13vw,54px);line-height:1;margin:0;letter-spacing:.01em;
+    background:linear-gradient(180deg,#ffffff 25%,#9ff0d3 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .wordmark span{
+    display:block;margin-top:7px;font-size:13px;letter-spacing:.42em;
+    color:var(--sub);-webkit-text-fill-color:var(--sub);font-family:var(--font);font-weight:800;
+  }
+  .tagline{margin:12px 0 0;color:var(--sub);font-size:14px;line-height:1.55}
+  .tagline b{color:var(--ink);font-weight:800}
+
+  .actions{display:flex;flex-direction:column;gap:9px;margin-top:auto;padding-top:20px}
+  .btn{
+    appearance:none;font-family:inherit;cursor:pointer;text-align:left;
+    min-height:var(--tap);border-radius:var(--r);
+    border:1px solid var(--line);background:var(--panel);color:var(--ink);
+    font-size:16.5px;font-weight:800;letter-spacing:-.01em;
+    display:flex;align-items:center;gap:11px;padding:0 16px;
+    transition:transform .07s ease, background .15s ease, border-color .15s ease;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn .ico{
+    width:30px;height:30px;flex:0 0 auto;border-radius:9px;
+    background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;
+    font-size:14px;font-weight:800;color:var(--sub);
+  }
+  .btn .k{margin-left:auto;font-size:11.5px;font-weight:800;color:var(--sub);letter-spacing:.04em}
+  .btn.primary{
+    background:linear-gradient(180deg,#8ff5cd,#3fce9d);
+    color:#04170f;border-color:transparent;
+    box-shadow:0 14px 34px -16px rgba(94,242,198,.85), inset 0 -3px 0 rgba(0,0,0,.18);
+  }
+  .btn.primary .ico{background:rgba(4,23,15,.14);color:#04170f}
+  .btn.primary .k{color:rgba(4,23,15,.6)}
+  .btn.ghost{background:rgba(255,255,255,.03)}
+  .btn.center{justify-content:center;text-align:center}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .meta{margin-top:2px;text-align:center;color:var(--sub);font-size:12px;min-height:16px;line-height:1.5}
+  .meta b{color:var(--gold)}
+  .meta .fire{color:var(--pink)}
+
+  /* ── play ── */
+  .hud{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:2px 0 7px}
+  .score{font-variant-numeric:tabular-nums;font-weight:900;font-size:30px;letter-spacing:-.02em;line-height:1}
+  .combo{font-size:11.5px;font-weight:800;color:var(--gold);opacity:.35;margin-top:5px;letter-spacing:.04em}
+  .combo.on{opacity:1}
+  .hudR{display:flex;gap:6px;align-items:center}
+  .quitbtn{width:34px;padding:0;justify-content:center;font-size:13px;color:var(--sub)}
+  .chip{
+    font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--sub);
+    border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:rgba(255,255,255,.03);
+    font-variant-numeric:tabular-nums;
+  }
+  .bar{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+  .bar > i{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,var(--mint),#8cc6ff);transition:width .1s linear}
+  .bar.low > i{background:linear-gradient(90deg,var(--bad),var(--gold))}
+  .timerow{display:flex;justify-content:space-between;align-items:center;color:var(--sub);font-size:11px;font-weight:700;margin:6px 2px 0;font-variant-numeric:tabular-nums}
+  .timerow .hintbtn{
+    appearance:none;background:none;border:none;padding:0;color:var(--sub);font:inherit;cursor:pointer;
+    text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(139,154,176,.4);
+  }
+
+  .stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:relative;padding:8px 0 2px;min-height:0}
+  /* the hear button keeps its slot, so showing it never moves the tiles */
+  .hearslot{min-height:38px;display:flex;align-items:center;justify-content:center}
+  /* feedback + Next own a fixed band, so the options below never jump */
+  .reply{flex:0 0 auto;min-height:106px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;padding-top:6px}
+  .promptMain{text-align:center;font-size:14.5px;font-weight:800;line-height:1.4;letter-spacing:-.01em}
+  .promptMain em{font-style:normal;color:var(--mint)}
+  .promptSub{text-align:center;color:var(--sub);font-size:12px;font-weight:700;line-height:1.45;margin-top:-4px}
+  .promptSub b{color:#cbd8e8}
+
+  .tiles{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;row-gap:8px}
+  .tiles.can-hear{cursor:pointer}
+  .tiles.can-hear .tile:not(.has-spk):active{transform:scale(.98)}
+  .tile{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    min-width:60px;height:66px;padding:0 10px;border-radius:15px;
+    background:linear-gradient(180deg,#1c2738,#131a26);
+    border:1px solid var(--line);
+    box-shadow:inset 0 -3px 0 rgba(0,0,0,.4), 0 10px 22px -18px #000;
+    position:relative;
+  }
+  .tile.has-spk{cursor:pointer}
+  .tile.has-spk:active{transform:scale(.97)}
+  .tile .spk{position:absolute;right:5px;top:4px;font-size:9.5px;line-height:1;opacity:.62}
+  .tile b{font-size:29px;font-weight:900;line-height:1}
+  .tile small{font-size:10.5px;color:var(--sub);font-weight:700;margin-top:4px;letter-spacing:.02em}
+  .tile.huge{min-width:104px;height:112px;border-radius:20px;background:linear-gradient(180deg,#22313f,#141d29);border-color:rgba(255,255,255,.14)}
+  .tile.huge b{font-size:54px}
+  .tile.huge small{font-size:12px;color:var(--mint)}
+  .tile.blank{border-style:dashed;border-color:rgba(255,209,102,.5);background:rgba(255,209,102,.06);color:rgba(255,209,102,.85)}
+  .tile.blank b{color:rgba(255,209,102,.9);font-size:26px}
+  .tile.mini{min-width:40px;height:50px;padding:0 7px;border-radius:11px}
+  .tile.mini b{font-size:22px}
+  .tile.mini small{font-size:9px;margin-top:3px}
+  .tile.ask{border-color:rgba(94,242,198,.7);box-shadow:inset 0 -3px 0 rgba(0,0,0,.4), 0 0 0 3px rgba(94,242,198,.12)}
+  .op{color:var(--sub);font-size:19px;font-weight:700;padding:0 2px}
+  .eq{color:var(--sub);font-size:19px;font-weight:700;padding:0 1px}
+  .sylgroup{
+    display:flex;align-items:center;gap:5px;padding:6px;border-radius:16px;
+    border:1px dashed rgba(94,242,198,.45);background:rgba(94,242,198,.05);
+  }
+  .poses{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+  .poses span{
+    font-size:10.5px;font-weight:800;color:var(--sub);letter-spacing:.03em;
+    border:1px dashed rgba(255,255,255,.16);border-radius:8px;padding:3px 8px;
+  }
+  .poses span.on{color:var(--mint);border-color:rgba(94,242,198,.5);border-style:solid;background:rgba(94,242,198,.08)}
+
+  .feedback{max-width:100%;text-align:center;min-height:18px;font-size:12.5px;font-weight:700;color:var(--sub);line-height:1.45;opacity:0;transition:opacity .16s;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+  .feedback.on{opacity:1}
+  .feedback.bad{color:#ffb9b9}
+  .feedback b{color:var(--gold)}
+  .reward{
+    margin-top:5px;display:flex;flex-direction:row;align-items:baseline;justify-content:center;gap:7px;flex-wrap:wrap;
+    padding:5px 12px;border-radius:12px;
+    background:linear-gradient(180deg,rgba(94,242,198,.14),rgba(94,242,198,.04));
+    border:1px solid rgba(94,242,198,.38);
+    animation:pop .22s ease both;
+  }
+  .reward .rwKo{font-size:19px;font-weight:900;color:#dcfff3;letter-spacing:.02em;line-height:1.2}
+  .reward .rwRom{font-size:11.5px;font-weight:800;color:var(--mint);letter-spacing:.04em;line-height:1.2}
+  .reward .rwEn{font-size:11px;color:#b9c7d8;font-weight:700;line-height:1.2}
+  @keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+  .shake{animation:shake .24s ease}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+  .options{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding-top:8px}
+  .opt{
+    appearance:none;font-family:inherit;cursor:pointer;
+    min-height:clamp(64px,16vw,80px);
+    border-radius:16px;border:1px solid var(--line);
+    background:linear-gradient(180deg,#18212f,#121926);color:var(--ink);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    box-shadow:inset 0 -3px 0 rgba(0,0,0,.38);
+    transition:transform .07s ease, background .12s ease, border-color .12s ease;
+    position:relative;padding:6px 8px;
+  }
+  .opt .ov{font-size:clamp(26px,8vw,32px);font-weight:900;line-height:1.05;letter-spacing:-.01em}
+  .opt.jamo .ov{font-size:clamp(30px,9vw,36px)}
+  .opt.word .ov{font-size:clamp(18px,5.4vw,24px);line-height:1.15;word-break:keep-all}
+  .opt .rom{font-size:10.5px;font-weight:800;color:var(--sub);letter-spacing:.03em}
+  .opt .num{position:absolute;left:9px;top:7px;font-size:10px;font-weight:800;color:rgba(139,154,176,.75)}
+  .opt:active{transform:scale(.98)}
+  .opt.right{background:rgba(94,242,198,.16);border-color:var(--mint);color:#eafff6}
+  .opt.right .rom{color:#9df3d5}
+  .opt.wrong{background:rgba(255,122,122,.16);border-color:var(--bad);color:#ffecec}
+  .opt.dim{opacity:.38}
+  .opt:disabled{cursor:default}
+  .playfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:9px}
+  .linkbtn{
+    appearance:none;background:none;border:none;padding:4px 0;cursor:pointer;
+    color:var(--sub);font:inherit;font-size:11.5px;font-weight:700;
+    text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(139,154,176,.35);
+  }
+  .linkbtn.danger{color:#ff9d9d;text-decoration-color:rgba(255,157,157,.5)}
+  .nextwrap{padding-top:0;min-height:36px;display:flex;align-items:center}
+  .nextwrap.hide{visibility:hidden;pointer-events:none}
+
+  /* ── result ── */
+  .result{display:flex;flex-direction:column;gap:13px;padding:4px 0 0}
+  .resHead{text-align:center}
+  .resMode{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--sub)}
+  .resGrade{font-family:var(--disp);font-size:clamp(30px,9vw,38px);letter-spacing:-.01em;margin:7px 0 0}
+  .resGrade.gold{color:var(--gold)}
+  .resScore{font-size:clamp(44px,14vw,58px);font-weight:900;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1.05}
+  .resScore small{font-size:13px;color:var(--sub);font-weight:800;margin-left:5px;letter-spacing:.04em}
+  .resLine{color:var(--sub);font-size:12px;font-weight:700;margin-top:2px}
+  .grid{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;padding:2px 0}
+  .sq{width:15px;height:15px;border-radius:4px;background:rgba(255,255,255,.1)}
+  .sq.ok{background:var(--mint)}
+  .sq.miss{background:var(--bad)}
+  .insights{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .ins{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+  .ins .k{display:block;font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--sub);text-transform:uppercase}
+  .ins .v{display:block;font-size:13.5px;font-weight:800;margin-top:3px;line-height:1.35}
+  .ins.good .v{color:var(--mint)}
+  .ins.bad .v{color:var(--gold)}
+  .review{font-size:12px;color:var(--sub);font-weight:700;line-height:1.6;text-align:center}
+  .review b{color:var(--pink);font-size:14px;letter-spacing:.06em}
+  .sharewrap{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:11px 12px}
+  .sharehead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:800;color:var(--sub);letter-spacing:.06em;margin-bottom:7px}
+  .sharehead span{font-size:10.5px;font-weight:700;letter-spacing:0;color:rgba(139,154,176,.8)}
+  #shareBox{
+    width:100%;resize:none;border:1px dashed rgba(255,255,255,.16);border-radius:11px;
+    background:rgba(0,0,0,.25);color:#cfdbea;font-family:var(--font);
+    font-size:12px;line-height:1.55;padding:9px 10px;
+  }
+
+  .selnote{font-size:11px;font-weight:800;color:var(--mint);opacity:0;transition:opacity .15s}
+  .selnote.on{opacity:1}
+  #btnSelect.copied{color:var(--mint);text-decoration-color:rgba(94,242,198,.6)}
+
+  /* ── chart ── */
+  .charttop{
+    display:flex;align-items:center;gap:10px;
+    position:sticky;top:calc(env(safe-area-inset-top) - 4px);z-index:3;margin:0 -2px 6px;padding:6px 2px;
+    background:linear-gradient(180deg,var(--bg) 78%,rgba(7,10,17,0));
+  }
+  .backbtn{
+    appearance:none;font-family:inherit;cursor:pointer;
+    display:inline-flex;align-items:center;gap:5px;
+    min-height:34px;padding:0 12px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(255,255,255,.05);
+    color:var(--ink);font-size:12.5px;font-weight:800;
+  }
+  .backbtn:active{transform:scale(.97)}
+  .charttoplabel{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--sub);text-transform:uppercase}
+  .chart h2{font-size:18px;margin:6px 0 8px;letter-spacing:-.02em}
+  .chart .lead{color:var(--sub);font-size:13px;line-height:1.7;margin:0 0 12px}
+  .chart .lead b{color:var(--ink)}
+  .tabs{display:flex;gap:6px;margin-bottom:10px;position:sticky;top:calc(env(safe-area-inset-top) + 42px);padding:4px 0;background:linear-gradient(180deg,var(--bg) 78%,rgba(7,10,17,0));z-index:2}
+  .tab{
+    appearance:none;flex:1;cursor:pointer;font-family:inherit;
+    border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--sub);
+    border-radius:11px;min-height:38px;font-size:11.5px;font-weight:800;letter-spacing:.02em;
+  }
+  .tab.on{background:rgba(94,242,198,.14);border-color:rgba(94,242,198,.55);color:#c9ffee}
+  .chartList{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
+  .chartList.hide{display:none}
+  .crow{
+    appearance:none;cursor:pointer;font-family:inherit;text-align:left;width:100%;
+    display:grid;grid-template-columns:48px 1fr 18px;gap:10px;align-items:center;
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:9px 11px;color:var(--ink);
+  }
+  .crow:active{background:var(--panel2)}
+  .cj{
+    width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(180deg,#1d2838,#141c28);border:1px solid var(--line);
+    font-size:22px;font-weight:900;
+  }
+  .cm b{font-size:13px;font-weight:800;color:var(--mint);letter-spacing:.03em}
+  .cm small{display:block;font-size:10.5px;color:var(--sub);font-weight:700;margin-top:1px}
+  .ct{grid-column:2;font-size:11.5px;color:#b6c4d6;font-weight:600;line-height:1.45}
+  .ct em{display:block;font-style:normal;color:var(--sub);font-size:11px;margin-top:2px}
+  .ct em b{color:#dce8f6;font-weight:800}
+
+  footer{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);color:var(--sub);font-size:11px;line-height:1.65}
+  footer b{color:#c2cfdf;font-weight:700}
+  footer .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  :focus-visible{outline:2px solid var(--mint);outline-offset:2px;border-radius:10px}
+  body.nohint .rom{display:none}
+  .speakhint{color:var(--sub);font-size:11px;font-weight:700;margin:0 0 8px}
+
+  /* ── Korean voice (audio sprite) ── */
+  .hear{
+    appearance:none;font-family:inherit;cursor:pointer;
+    display:inline-flex;align-items:center;gap:6px;
+    min-height:36px;padding:0 14px;border-radius:999px;
+    border:1px solid rgba(94,242,198,.5);background:rgba(94,242,198,.11);
+    color:#d3fff1;font-size:12.5px;font-weight:800;letter-spacing:.02em;
+  }
+  .hear:active{transform:scale(.97);background:rgba(94,242,198,.2)}
+  .hear.off{display:none}
+  .crow .spk{font-size:12px;opacity:.75;justify-self:end}
+
+  /* ── word packs (K-Pop / K-Drama) ── */
+  .packlabel{font-size:10px;font-weight:800;letter-spacing:.09em;color:rgba(139,154,176,.85);text-transform:uppercase;margin:1px 2px -3px}
+  .packrow{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:2px}
+  .pack{
+    appearance:none;font-family:inherit;cursor:pointer;
+    border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--sub);
+    border-radius:12px;min-height:40px;padding:0 6px;
+    font-size:12px;font-weight:800;letter-spacing:.02em;
+  }
+  .pack.on{background:rgba(94,242,198,.14);border-color:rgba(94,242,198,.55);color:#c9ffee}
+  .pack:active{transform:scale(.98)}
+  .packrow.theme-pink .pack.on{background:rgba(255,111,156,.16);border-color:rgba(255,111,156,.6);color:#ffe1ea}
+
+  /* ── fever / time bonus ── */
+  .chip.bonus{color:var(--gold);border-color:rgba(255,209,102,.6);background:rgba(255,209,102,.14)}
+  .chip.hide{display:none}
+  .combo.fever{color:var(--pink);font-size:12.5px;letter-spacing:.1em;margin-top:3px}
+  .combo.fever.super{color:var(--gold)}
+
+  /* ── debut rank ── */
+  .resTop{color:var(--sub);font-size:11.5px;font-weight:800;margin-top:4px;letter-spacing:.02em}
+  .rankLadder{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:9px}
+  .rankLadder.hide{display:none}
+  .rankLadder i{display:flex;flex-direction:column;align-items:center;gap:4px;font-style:normal;font-size:8.5px;font-weight:800;letter-spacing:.01em;color:rgba(139,154,176,.7);text-align:center;line-height:1.15}
+  .rankLadder .rbar{display:block;width:100%;height:5px;border-radius:99px;background:rgba(255,255,255,.1)}
+  .rankLadder i.done .rbar{background:rgba(94,242,198,.45)}
+  .rankLadder i.now{color:var(--mint)}
+  .rankLadder i.now .rbar{background:var(--mint);box-shadow:0 0 12px rgba(94,242,198,.7)}
+  .rankGoal{margin-top:9px;display:inline-block;padding:7px 12px;border-radius:12px;border:1px solid rgba(255,209,102,.45);background:rgba(255,209,102,.09);color:#ffe9b6;font-size:12.5px;font-weight:800;letter-spacing:.01em}
+  .rankGoal.hide{display:none}
+  .badge{margin-top:8px;font-size:12.5px;font-weight:800;color:var(--gold);line-height:1.45}
+  .badge.hide{display:none}
+
+  /* ── rematch ── */
+  .btn.revenge{background:linear-gradient(180deg,rgba(255,111,156,.22),rgba(255,111,156,.07));border-color:rgba(255,111,156,.55);color:#ffdbe6}
+  .btn.revenge .ico{background:rgba(255,111,156,.16);color:#ffdbe6}
+  .btn.revenge .k{color:rgba(255,219,230,.7)}
+  .btn.hide{display:none}
+  .sceneword{
+    font-size:16px;font-weight:800;line-height:1.25;padding:9px 11px;border-radius:13px;
+    background:rgba(255,255,255,.04);border:1px solid var(--line);max-width:100%;text-align:center;
+  }
+  .sceneEm{color:var(--pink)}
+
+  @media (min-width:760px){
+    .app{max-width:760px;padding-left:24px;padding-right:24px}
+    .options{grid-template-columns:repeat(4,1fr)}
+    .chartList{display:grid;grid-template-columns:1fr 1fr;align-items:start}
+    .chartList.hide{display:none}
+    .hero{margin-top:24px}
+  }
+  /* short screens: give the question the room back */
+  @media (max-height:700px){
+    .reply{min-height:88px}
+    .hearslot{min-height:32px}
+    .stage{gap:8px;padding:4px 0 0}
+    .tile.huge{min-width:92px;height:96px}
+    .tile.huge b{font-size:46px}
+    .reward{padding:3px 10px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">낱</span>
+      <span><b>NATJA</b><small>READ KOREAN</small></span>
+    </div>
+    <button class="iconbtn" id="btnSound" aria-pressed="true" title="Sound on / off"><span id="soundIcon">🔊</span><span id="soundLabel">Sound</span></button>
+  </div>
+
+  <!-- ── home ── -->
+  <section class="screen on" id="scrHome" aria-label="Start screen">
+    <div class="hero">
+      <div class="demo" aria-hidden="true">
+        <span class="mini">ㅎ<small>h</small></span>
+        <span class="op">+</span>
+        <span class="mini">ㅏ<small>a</small></span>
+        <span class="op">+</span>
+        <span class="mini">ㄴ<small>n</small></span>
+        <span class="arrow">→</span>
+        <span class="made">한<small>han</small></span>
+      </div>
+      <h1 class="wordmark">NATJA<span>낱자</span></h1>
+      <p class="tagline">Read Korean in <b>60 seconds</b>.<br>Tap letters, build blocks, learn real K-words.</p>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" id="btnArcade"><span class="ico">▶</span><span>Block Builder</span><span class="k">60s</span></button>
+      <button class="btn" id="btnDaily"><span class="ico">✦</span><span id="dailyLabel">Daily 10 K-Words</span></button>
+      <div class="packlabel">Daily word pack</div>
+      <div class="packrow" id="packRow" role="group" aria-label="K-word pack for the daily run">
+        <button class="pack on" id="packMix" type="button">All mix</button>
+        <button class="pack" id="packKpop" type="button">K-Pop 🎤</button>
+        <button class="pack" id="packKdrama" type="button">K-Drama 🎬</button>
+      </div>
+      <button class="btn ghost" id="btnChart"><span class="ico">가</span><span>Hangul chart</span><span class="k">19 · 21 · 27</span></button>
+      <div class="meta" id="bestLine"></div>
+      <div class="meta" id="streakLine"></div>
+      <div class="meta" id="badgeLine"></div>
+    </div>
+  </section>
+
+  <!-- ── play ── -->
+  <section class="screen" id="scrPlay" aria-label="Game screen">
+    <div class="hud">
+      <div>
+        <div class="score" id="hudScore">0</div>
+        <div class="combo" id="hudCombo">COMBO 0</div>
+        <div class="combo fever" id="hudFever"></div>
+      </div>
+      <div class="hudR">
+        <span class="chip bonus hide" id="hudBonus">+1.5s</span>
+        <span class="chip" id="modeChip">60s</span>
+        <span class="chip" id="qCount">Q1</span>
+        <button class="iconbtn quitbtn" id="btnQuitTop" type="button" aria-label="Quit the game">✕</button>
+      </div>
+    </div>
+    <div class="bar" id="timeBar"><i id="timeFill"></i></div>
+    <div class="timerow">
+      <span id="timeLeft">60.0s</span>
+      <button class="hintbtn" id="btnHint">romanization on</button>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="promptMain" id="promptMain"></div>
+      <div class="promptSub" id="promptSub"></div>
+      <div class="tiles" id="tiles"></div>
+      <div class="hearslot"><button class="hear off" id="btnHear" type="button">🔊 hear it</button></div>
+    </div>
+
+    <!-- 피드백·다음 버튼은 자기 자리를 미리 차지해, 답을 고를 때 아래 보기가 밀리지 않는다 -->
+    <div class="reply">
+      <div class="feedback" id="feedback" role="status" aria-live="polite">
+        <div id="fbText"></div>
+        <div class="reward" id="reward" style="display:none"></div>
+      </div>
+      <div class="nextwrap hide" id="nextWrap">
+        <button class="btn ghost center" id="btnNext" style="min-height:36px;font-size:12.5px">Next</button>
+      </div>
+    </div>
+
+    <div class="options" id="options"></div>
+    <div class="playfoot">
+      <button class="linkbtn" id="btnQuitPlay">Quit</button>
+      <span class="linkbtn" style="text-decoration:none;opacity:.7" id="hudBest"></span>
+    </div>
+  </section>
+
+  <!-- ── result ── -->
+  <section class="screen" id="scrResult" aria-label="Result screen">
+    <div class="result">
+      <div class="resHead">
+        <div class="resMode" id="resMode">60S BLOCK BUILDER</div>
+        <div class="resGrade" id="resGrade">Hangul Rookie</div>
+        <div class="resScore"><span id="resScore">0</span><small>PTS</small></div>
+        <div class="resLine" id="resLine"></div>
+        <div class="resTop" id="resTop"></div>
+        <div class="rankLadder" id="rankLadder"></div>
+        <div class="rankGoal" id="resGoal"></div>
+        <div class="badge hide" id="resBadge"></div>
+      </div>
+      <div class="grid" id="shareGrid"></div>
+      <div class="insights">
+        <div class="ins good"><span class="k">Strongest</span><span class="v" id="resStrong">—</span></div>
+        <div class="ins bad"><span class="k">Tricky</span><span class="v" id="resTricky">—</span></div>
+      </div>
+      <div class="review" id="resReview"></div>
+      <div class="sharewrap">
+        <div class="sharehead">Share your run <span>press and hold to copy</span></div>
+        <textarea id="shareBox" readonly rows="6" aria-label="Share text"></textarea>
+        <div style="display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:6px">
+          <span class="selnote" id="selNote" aria-live="polite"></span>
+          <button class="linkbtn" id="btnSelect">select all</button>
+        </div>
+      </div>
+      <div class="actions" style="padding-top:2px">
+        <button class="btn revenge hide" id="btnRematch"><span class="ico">⚔️</span><span id="rematchLabel">Rematch Tricky</span><span class="k" id="rematchCount"></span></button>
+        <button class="btn primary" id="btnAgain"><span class="ico">▶</span><span>Play again</span></button>
+        <div class="row2">
+          <button class="btn ghost center" id="btnCard">Save card</button>
+          <button class="btn ghost center" id="btnChartResult">Chart</button>
+        </div>
+        <button class="btn ghost center" id="btnHome">Home</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── chart ── -->
+  <section class="screen chart" id="scrChart" aria-label="Hangul chart">
+    <div class="charttop">
+      <button class="backbtn" id="btnChartTop" type="button">← Back</button>
+      <span class="charttoplabel">Hangul chart</span>
+    </div>
+    <h2>How a block is made</h2>
+    <p class="lead">Korean is written in blocks. Each block stacks a first sound (<b>initial</b>), a vowel, and sometimes a final sound (<b>batchim</b>): ㅎ h + ㅏ a + ㄴ n = 한 <b>han</b>. Learn the letters here, then build them in the game.</p>
+    <p class="speakhint" id="speakHint">Tap any letter to hear it in Korean.</p>
+    <div class="tabs">
+      <button class="tab on" id="tabL">Consonants 19</button>
+      <button class="tab" id="tabV">Vowels 21</button>
+      <button class="tab" id="tabT">Batchim 27</button>
+    </div>
+    <div class="chartList" id="listL"></div>
+    <div class="chartList hide" id="listV"></div>
+    <div class="chartList hide" id="listT"></div>
+    <div class="actions" style="padding-top:4px">
+      <button class="btn ghost center" id="btnChartHome">Back</button>
+    </div>
+  </section>
+
+  <footer>
+    <div><b>NATJA 낱자</b> · free · no sign-up · no ads. Your score stays in this browser.</div>
+    <div class="foot">
+      <span>Made by <b>CHANII DEV</b></span>
+      <button class="linkbtn" id="btnReset">reset my progress</button>
+    </div>
+  </footer>
+</div>
+
+<script>
+// ==CORE-START==
+/* ------------------------------------------------------------------
+   NATJA core — pure logic, no DOM.
+   A Hangul block = 0xAC00 + (initial*21 + vowel)*28 + final
+   ------------------------------------------------------------------ */
+var SYL_BASE = 0xAC00, SYL_LAST = 0xD7A3;
+
+var L = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+var V = ['ㅏ','ㅐ','ㅑ','ㅒ','ㅓ','ㅔ','ㅕ','ㅖ','ㅗ','ㅘ','ㅙ','ㅚ','ㅛ','ㅜ','ㅝ','ㅞ','ㅟ','ㅠ','ㅡ','ㅢ','ㅣ'];
+var T = ['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+
+var L_ROM = ['g','kk','n','d','tt','r','m','b','pp','s','ss','','j','jj','ch','k','t','p','h'];
+var V_ROM = ['a','ae','ya','yae','eo','e','yeo','ye','o','wa','wae','oe','yo','u','wo','we','wi','yu','eu','ui','i'];
+var T_ROM = ['','k','k','ks','n','nj','nh','t','l','lk','lm','lb','ls','lt','lp','lh','m','p','ps','t','t','ng','t','t','k','t','p','t'];
+
+var L_KN     = ['기역','쌍기역','니은','디귿','쌍디귿','리을','미음','비읍','쌍비읍','시옷','쌍시옷','이응','지읒','쌍지읒','치읓','키읔','티읕','피읖','히읗'];
+var L_KN_ROM = ['giyeok','ssanggiyeok','nieun','digeut','ssangdigeut','rieul','mieum','bieup','ssangbieup','siot','ssangsiot','ieung','jieut','ssangjieut','chieut','kieuk','tieut','pieup','hieut'];
+var V_KN     = ['아','애','야','얘','어','에','여','예','오','와','왜','외','요','우','워','웨','위','유','으','의','이'];
+var T_KN     = ['','기역','쌍기역','기역시옷','니은','니은지읒','니은히읗','디귿','리을','리을기역','리을미음','리을비읍','리을시옷','리을티읕','리을피읖','리을히읗','미음','비읍','비읍시옷','시옷','쌍시옷','이응','지읒','치읓','키읔','티읕','피읖','히읗'];
+
+var L_TIP = [
+  'g as in go','tense kk — say g with a hard push','n as in no','d as in do',
+  'tense tt — a sharp, tight d','one tongue tap, between r and l','m as in me','b as in boy',
+  'tense pp — press the lips, then pop','s as in sun','tense ss — a sharper hiss',
+  'silent before a vowel; ng at the end','j as in jam','tense jj — a sharp, tight j',
+  'ch as in cheese, with a puff of air','k as in kid, with a puff of air',
+  't as in top, with a puff of air','p as in park, with a puff of air','h as in hi'
+];
+var V_TIP = [
+  'a as in father, short','ae as in bed','ya as in yard','yae — like yeah',
+  'eo as in son (uh)','e as in bed','yeo as in young','ye as in yes',
+  'o as in go, lips rounded','wa as in water','wae as in wag','oe — like weh',
+  'yo as in yoga','u as in food, lips rounded','wo as in wonder','we as in wet',
+  'wi as in week','yu as in you','eu — lips flat: oo without rounding','ui — eu then a quick i',
+  'i as in see'
+];
+var T_TIP = [
+  'no final sound','k as in book','k, tensed','ks — two letters, one sound (k)',
+  'n as in sun','nj — sounds like n','nh — sounds like n','t as in bit',
+  'l as in ball','lk — sounds like k (dak)','lm — sounds like m','lb — sounds like p',
+  'ls — sounds like l','lt — sounds like l','lp — sounds like p','lh — sounds like l',
+  'm as in swim','p as in cap','ps — sounds like p (gap)','t as in bit','t, tensed',
+  'ng as in song','t as in bit','t as in bit','k as in book','t as in bit','p as in cap','t as in bit'
+];
+/* one example word per batchim (index matches T) */
+var T_EX = [
+  {word:'나', rom:'na', en:'me'},
+  {word:'국', rom:'guk', en:'soup'},
+  {word:'깎다', rom:'kkakda', en:'to peel'},
+  {word:'몫', rom:'mok', en:'share'},
+  {word:'산', rom:'san', en:'mountain'},
+  {word:'앉다', rom:'anda', en:'to sit'},
+  {word:'많다', rom:'manta', en:'to be many'},
+  {word:'곧', rom:'got', en:'soon'},
+  {word:'물', rom:'mul', en:'water'},
+  {word:'닭', rom:'dak', en:'chicken'},
+  {word:'삶', rom:'sam', en:'life'},
+  {word:'밟다', rom:'bapda', en:'to step on'},
+  {word:'곬', rom:'gol', en:'single track'},
+  {word:'핥다', rom:'halda', en:'to lick'},
+  {word:'읊다', rom:'eupda', en:'to recite'},
+  {word:'싫다', rom:'silta', en:'to dislike'},
+  {word:'밤', rom:'bam', en:'night'},
+  {word:'밥', rom:'bap', en:'rice'},
+  {word:'값', rom:'gap', en:'price'},
+  {word:'옷', rom:'ot', en:'clothes'},
+  {word:'있다', rom:'itda', en:'to have'},
+  {word:'강', rom:'gang', en:'river'},
+  {word:'낮', rom:'nat', en:'daytime'},
+  {word:'꽃', rom:'kkot', en:'flower'},
+  {word:'부엌', rom:'bueok', en:'kitchen'},
+  {word:'밭', rom:'bat', en:'field'},
+  {word:'앞', rom:'ap', en:'front'},
+  {word:'좋다', rom:'jota', en:'to be good'}
+];
+
+/* syllable math */
+function compose(li, vi, ti){ return String.fromCharCode(SYL_BASE + (li * 21 + vi) * 28 + ti); }
+function isSyllable(ch){ var c = ch.charCodeAt(0); return c >= SYL_BASE && c <= SYL_LAST; }
+function decompose(ch){
+  if (!isSyllable(ch)) return null;
+  var n = ch.charCodeAt(0) - SYL_BASE;
+  return { li: Math.floor(n / 588), vi: Math.floor((n % 588) / 28), ti: n % 28 };
+}
+function romanSyllable(li, vi, ti){ return L_ROM[li] + V_ROM[vi] + T_ROM[ti]; }
+function romanOf(ch){ var d = decompose(ch); return d ? romanSyllable(d.li, d.vi, d.ti) : ch; }
+function romanText(s){
+  var out = '';
+  for (var i = 0; i < s.length; i++) out += romanOf(s[i]);
+  return out;
+}
+function jamoRoman(ch, cls){
+  var arr = cls === 'V' ? V : (cls === 'T' ? T : L);
+  var rom = cls === 'V' ? V_ROM : (cls === 'T' ? T_ROM : L_ROM);
+  var i = arr.indexOf(ch);
+  return i >= 0 ? (rom[i] === '' ? 'silent' : rom[i]) : ch;
+}
+function partsText(li, vi, ti){
+  var s = L[li] + ' ' + V[vi];
+  if (ti) s += ' ' + T[ti];
+  return s;
+}
+
+/* letter classes */
+var TENSE_L = [1,4,8,10,13];
+var TENSE_T = [2,20];
+var T_COMPOUND = [3,5,6,9,10,11,12,13,14,15,18];   /* double batchim, 11 */
+var V_COMPOUND = [9,10,11,14,15,16,19];            /* compound vowels, 7 */
+
+var CT = {
+  BL:'Basic consonants', BV:'Basic vowels', TL:'Double consonants',
+  CV:'Compound vowels', BT:'Batchim (finals)', DT:'Double batchim',
+  WD:'K-word reading', KS:'Boss K-scene'
+};
+
+function syllableCat(li, vi, ti){
+  if (T_COMPOUND.indexOf(ti) >= 0) return CT.DT;
+  if (V_COMPOUND.indexOf(vi) >= 0) return CT.CV;
+  if (TENSE_L.indexOf(li) >= 0 || TENSE_T.indexOf(ti) >= 0) return CT.TL;
+  if (ti) return CT.BT;
+  return CT.BV;
+}
+function jamoCat(cls, li, vi, ti){
+  if (cls === 'T') return T_COMPOUND.indexOf(ti) >= 0 ? CT.DT : CT.BT;
+  if (cls === 'V') return V_COMPOUND.indexOf(vi) >= 0 ? CT.CV : CT.BV;
+  return TENSE_L.indexOf(li) >= 0 ? CT.TL : CT.BL;
+}
+
+/* difficulty tiers: basic blocks → batchim → double batchim & compound vowels */
+var POOL_L0 = [0,2,3,5,6,7,9,11,12,18];
+var POOL_V0 = [0,4,8,13,18,20];
+var POOL_T0 = [0];
+var POOL_L1 = POOL_L0.concat([1,4,8,10,13,14,15,16,17]);
+var POOL_V1 = POOL_V0.concat([1,2,5,6,12,17]);
+var POOL_T1 = [0,0,1,4,7,8,16,17,19,21,22,24,25,26,27];
+var POOL_L2 = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18];
+var POOL_V2 = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];
+var POOL_T2 = [0,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27];
+
+function tierOf(index){ return index < 6 ? 0 : (index < 14 ? 1 : 2); }
+function poolsFor(index){
+  var t = tierOf(index);
+  if (t === 0) return {L:POOL_L0, V:POOL_V0, T:POOL_T0};
+  if (t === 1) return {L:POOL_L1, V:POOL_V1, T:POOL_T1};
+  return {L:POOL_L2, V:POOL_V2, T:POOL_T2};
+}
+
+/* ── Block Builder blocks — every entry is a block with an mp3 clip ──
+   The arcade used to ask across all 11,172 syllables, and almost none of them
+   had a voice, so tapping an answer was silent. These sets are the blocks a
+   beginner actually meets, and each one is in VOICE_CLIPS (audio/bb-*.mp3 and
+   the chart/k-word sprites), so an answer is always heard.
+   Tier 1 basics → Tier 2 batchim & tense → Tier 3 double batchim & compound vowels. */
+var BB_TIERS = [
+  ['가','나','다','라','마','바','사','아','자','차','카','타','파','하',
+   '거','고','구','기','너','노','도','두','미','모','시','소'],
+  ['국','산','곧','밤','밥','옷','강','낮','꽃','밭','앞','물',
+   '눈','방','손','말','발','집','책',
+   '까','따','빠','싸','짜'],
+  ['닭','삶','값','몫','곬','앉','많',
+   '와','왜','외','워','웨','위','의','과','회','계','귀','봐','뭐']
+];
+function bbPool(index){ return BB_TIERS[tierOf(index)]; }
+
+/* deterministic randomness */
+function mulberry32(seed){
+  var a = seed >>> 0;
+  return function(){
+    a = (a + 0x6D2B79F5) >>> 0;
+    var t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function pick(rng, arr){ return arr[Math.floor(rng() * arr.length)]; }
+function pickOther(rng, arr, avoid){
+  if (arr.length < 2) return arr[0];
+  var v = arr[Math.floor(rng() * arr.length)], guard = 0;
+  while (v === avoid && guard++ < 40) v = arr[Math.floor(rng() * arr.length)];
+  return v;
+}
+function shuffle(rng, arr){
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--){
+    var j = Math.floor(rng() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function dateKeyKST(date){
+  var d = date || new Date();
+  var kst = new Date(d.getTime() + 9 * 3600 * 1000);
+  return kst.getUTCFullYear() + '-' + pad2(kst.getUTCMonth() + 1) + '-' + pad2(kst.getUTCDate());
+}
+function shiftKey(key, delta){
+  var p = key.split('-');
+  var t = Date.UTC(+p[0], +p[1] - 1, +p[2]) + delta * 86400000;
+  var d = new Date(t);
+  return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+}
+function dateSeed(dateKey){
+  var k = dateKey || dateKeyKST();
+  var seed = 2166136261;
+  for (var i = 0; i < k.length; i++){ seed ^= k.charCodeAt(i); seed = Math.imul(seed, 16777619); }
+  return seed >>> 0;
+}
+function streakFrom(days, todayKey){
+  var set = {}, i;
+  for (i = 0; i < days.length; i++) set[days[i]] = 1;
+  var key = set[todayKey] ? todayKey : shiftKey(todayKey, -1);
+  var n = 0;
+  while (set[key] && n < 4000){ n++; key = shiftKey(key, -1); }
+  return n;
+}
+
+/* ── word bank: real K-culture / everyday words ───────────────── */
+var WORD_ROWS = [
+  ['라면','ramyeon','instant noodles','Food'],
+  ['김밥','gimbap','seaweed rice roll','Food'],
+  ['불고기','bulgogi','marinated beef','Food'],
+  ['비빔밥','bibimbap','mixed rice bowl','Food'],
+  ['삼겹살','samgyeopsal','pork belly','Food'],
+  ['치킨','chikin','fried chicken','Food'],
+  ['소주','soju','clear liquor','Food'],
+  ['맥주','maekju','beer','Food'],
+  ['커피','keopi','coffee','Food'],
+  ['떡','tteok','rice cake','Food'],
+  ['라떼','ratte','latte','Food'],
+  ['사과','sagwa','apple','Food'],
+  ['바나나','banana','banana','Food'],
+  ['우유','uyu','milk','Food'],
+  ['빵','ppang','bread','Food'],
+  ['과자','gwaja','snack','Food'],
+  ['물','mul','water','Everyday'],
+  ['밥','bap','rice, a meal','Everyday'],
+  ['노래','norae','song','K-culture'],
+  ['노래방','noraebang','karaoke room','K-culture'],
+  ['드라마','deurama','TV drama','K-culture'],
+  ['영화','yeonghwa','movie','K-culture'],
+  ['배우','baeu','actor','K-culture'],
+  ['무대','mudae','stage','K-culture'],
+  ['응원','eungwon','cheering','K-culture'],
+  ['대박','daebak','jackpot! awesome','K-culture'],
+  ['화이팅','hwaiting','you can do it!','K-culture'],
+  ['아이돌','aidol','idol','K-culture'],
+  ['앨범','aelbeom','album','K-culture'],
+  ['춤','chum','dance','K-culture'],
+  ['음악','eumak','music','K-culture'],
+  ['사랑해','saranghae','I love you','K-culture'],
+  ['최고','choego','the best','Everyday'],
+  ['사랑','sarang','love','Everyday'],
+  ['첫사랑','cheotsarang','first love','Everyday'],
+  ['눈물','nunmul','tears','Everyday'],
+  ['행복','haengbok','happiness','Everyday'],
+  ['꿈','kkum','dream','Everyday'],
+  ['별','byeol','star','Everyday'],
+  ['친구','chingu','friend','Everyday'],
+  ['사람','saram','person','Everyday'],
+  ['학교','hakgyo','school','Everyday'],
+  ['회사','hoesa','company','Everyday'],
+  ['오늘','oneul','today','Everyday'],
+  ['내일','naeil','tomorrow','Everyday'],
+  ['아침','achim','morning','Everyday'],
+  ['밤','bam','night','Everyday'],
+  ['시간','sigan','time','Everyday'],
+  ['하늘','haneul','sky','Everyday'],
+  ['바다','bada','sea','Everyday'],
+  ['고양이','goyangi','cat','Everyday'],
+  ['강아지','gangaji','dog','Everyday'],
+  ['여행','yeohaeng','travel','Everyday'],
+  ['감사','gamsa','thanks','Everyday'],
+  ['안녕','annyeong','hi / bye','Everyday'],
+  ['미안','mian','sorry','Everyday'],
+  ['진짜','jinjja','really?','Everyday'],
+  ['완전','wanjeon','totally','Everyday'],
+  ['봄','bom','spring','Everyday'],
+  ['여름','yeoreum','summer','Everyday'],
+  ['가을','gaeul','autumn','Everyday'],
+  ['겨울','gyeoul','winter','Everyday'],
+  ['사진','sajin','photo','Everyday'],
+  ['가방','gabang','bag','Everyday'],
+  ['고마워','gomawo','thanks (casual)','Everyday'],
+  ['서울','seoul','Seoul','Place'],
+  ['부산','busan','Busan','Place'],
+  ['한국','hanguk','Korea','Place'],
+  ['한글','hangeul','the Korean alphabet','Place'],
+  ['지하철','jihacheol','subway','Place'],
+  ['공항','gonghang','airport','Place'],
+  /* ── K-Pop pack: fandom words, no artist names ── */
+  ['최애','choeae','bias, favorite member','K-pop'],
+  ['직캠','jikcam','fancam','K-pop'],
+  ['떼창','ttechang','crowd sing-along','K-pop'],
+  ['응원봉','eungwonbong','light stick','K-pop'],
+  ['컴백','keombaek','comeback','K-pop'],
+  ['앙코르','angkoreu','encore','K-pop'],
+  ['센터','senteo','center position','K-pop'],
+  ['덕질','deokjil','fangirling','K-pop'],
+  ['입덕','ipdeok','getting into a fandom','K-pop'],
+  ['역주행','yeokjuhaeng','climbing back up the charts','K-pop'],
+  ['엔딩','ending','ending fairy','K-pop'],
+  ['음원','eumwon','digital track','K-pop'],
+  ['갓생','gatsaeng','productive, good life','K-pop'],
+  ['포토카드','potokadeu','photocard','K-pop'],
+  /* ── K-Drama pack: lines and feelings of a drama ── */
+  ['설렘','seollem','flutter, excitement','K-Drama'],
+  ['운명','unmyeong','destiny','K-Drama'],
+  ['진심','jinsim','true feelings','K-Drama'],
+  ['비밀','bimil','secret','K-Drama'],
+  ['미안해','mianhae','I am sorry','K-Drama'],
+  ['가지마','gajima','do not go','K-Drama'],
+  ['보고싶어','bogosipeo','I miss you','K-Drama'],
+  ['고백','gobaek','confession','K-Drama'],
+  ['재회','jaehoe','reunion','K-Drama'],
+  ['반전','banjeon','plot twist','K-Drama'],
+  ['약속','yaksok','promise','K-Drama'],
+  ['심쿵','simkung','heart flutter','K-Drama'],
+  ['짝사랑','jjaksarang','one-sided love','K-Drama']
+];
+
+var WORDS = [];
+(function(){
+  for (var i = 0; i < WORD_ROWS.length; i++){
+    var r = WORD_ROWS[i];
+    WORDS.push({ ko:r[0], want:r[1], rom:romanText(r[0]), en:r[2], tag:r[3] });
+  }
+})();
+
+/* first word that contains a syllable — used for "seen in" rewards */
+var SYL_WORD = {};
+(function(){
+  for (var i = 0; i < WORDS.length; i++){
+    var w = WORDS[i];
+    for (var j = 0; j < w.ko.length; j++){
+      if (!SYL_WORD[w.ko.charAt(j)]) SYL_WORD[w.ko.charAt(j)] = { ko:w.ko, en:w.en, rom:w.rom };
+    }
+  }
+})();
+
+/* ── K-word packs: all mix / K-Pop / K-Drama ─────────────────────
+   A pack is a named pool the daily run draws from. The K-Pop and K-Drama
+   packs add their own words (fandom and drama lines) on top of the words the
+   app already had, and every word in a pool has an mp3 clip. */
+var PACKS = [
+  {id:'mix', name:'All mix', short:'Mix'},
+  {id:'kpop', name:'K-Pop pack', short:'K-Pop'},
+  {id:'kdrama', name:'K-Drama pack', short:'K-Drama'}
+];
+var PACK_WORDS = {
+  mix:null,
+  kpop:['최애','직캠','떼창','응원봉','컴백','앙코르','센터','덕질','입덕','역주행','엔딩','음원','갓생','포토카드',
+        '노래','노래방','무대','응원','대박','화이팅','아이돌','앨범','춤','음악'],
+  kdrama:['설렘','운명','진심','비밀','미안해','가지마','보고싶어','고백','재회','반전','약속','심쿵','짝사랑',
+          '첫사랑','눈물','사랑','사랑해','드라마','영화','배우','미안','라면']
+};
+function packOf(id){
+  for (var i = 0; i < PACKS.length; i++) if (PACKS[i].id === id) return PACKS[i];
+  return PACKS[0];
+}
+function wordIndexOf(ko){
+  for (var i = 0; i < WORDS.length; i++) if (WORDS[i].ko === ko) return i;
+  return -1;
+}
+function packWordIndexes(pack){
+  var out = [], i;
+  if (!PACK_WORDS[pack]){
+    for (i = 0; i < WORDS.length; i++) out.push(i);
+    return out;
+  }
+  for (i = 0; i < PACK_WORDS[pack].length; i++){
+    var wi = wordIndexOf(PACK_WORDS[pack][i]);
+    if (wi >= 0 && out.indexOf(wi) < 0) out.push(wi);
+  }
+  return out;
+}
+
+/* ── boss K-scene: a drama/song line with one word missing ───────
+   The 10th daily question is one of these, rotating by day. Answering it
+   plays the whole finished line in Korean (audio/scenes.mp3). */
+var SCENES = [
+  {id:'ramyeon', pack:'kdrama', before:'우리 ', answer:'라면', after:' 먹고 갈래?', en:'Shall we go eat ramyeon?'},
+  {id:'bias', pack:'kpop', before:'네가 내 ', answer:'최애', after:'이야', en:'You are my bias.'},
+  {id:'donotgo', pack:'kdrama', before:'제발 ', answer:'가지마', after:'', en:'Please, do not go.'},
+  {id:'fate', pack:'kdrama', before:'이게 바로 ', answer:'운명', after:'인가 봐', en:'This must be fate.'},
+  {id:'comeback', pack:'kpop', before:'오늘 ', answer:'컴백', after:'했어!', en:'They made a comeback today!'},
+  {id:'singalong', pack:'kpop', before:'다 같이 ', answer:'떼창', after:' 가자!', en:'Let us all sing along!'},
+  {id:'flutter', pack:'kdrama', before:'내 ', answer:'심쿵', after:' 포인트야', en:'That is my heart-flutter point.'},
+  {id:'confess', pack:'kdrama', before:'드디어 ', answer:'고백', after:'할 거야', en:'I am finally going to confess.'},
+  {id:'climb', pack:'kpop', before:'이 노래 ', answer:'역주행', after:' 중이야', en:'This song is climbing back up the charts.'},
+  {id:'encore', pack:'kpop', before:'우리 ', answer:'앙코르', after:' 무대도 봐야지', en:'We have to see the encore stage too.'}
+];
+function lineOf(sc){ return sc.before + sc.answer + sc.after; }
+function scenePool(pack){
+  var out = [], i;
+  for (i = 0; i < SCENES.length; i++) if (!pack || pack === 'mix' || SCENES[i].pack === pack) out.push(i);
+  return out;
+}
+function sceneForDayKey(dayKey, pack){
+  var pool = scenePool(pack);
+  return SCENES[pool[dateSeed(dayKey || dateKeyKST()) % pool.length]];
+}
+function kLineFor(s){
+  if (s && s.plan && typeof s.plan.scene === 'number') return lineOf(SCENES[s.plan.scene]);
+  return lineOf(sceneForDayKey((s && s.dayKey) || dateKeyKST(), 'mix'));
+}
+function exampleWordFor(ch, cls){
+  var arr = cls === 'V' ? V : (cls === 'T' ? T : L);
+  var i = arr.indexOf(ch);
+  if (i < 0) return '';
+  if (cls === 'T') return (T_EX[i] && T_EX[i].word) || '';
+  if (cls === 'V') return compose(11, i, 0);
+  return compose(i, 0, 0);
+}
+function jamoClassOf(ch){
+  if (L.indexOf(ch) >= 0) return 'L';
+  if (V.indexOf(ch) >= 0) return 'V';
+  if (T.indexOf(ch) >= 0) return 'T';
+  return '';
+}
+
+/* ── builder questions (60s arcade) ───────────────────────────── */
+function makeCompose(rng, index){
+  var p = poolsFor(index);
+  var block = decompose(pick(rng, bbPool(index)));   /* every pool block has a voice clip */
+  var li = block.li, vi = block.vi, ti = block.ti;
+  var answer = compose(li, vi, ti);
+  var answerRom = romanSyllable(li, vi, ti);
+  var set = [answer], roms = [answerRom], guard = 0;
+  while (set.length < 4 && guard++ < 400){
+    var which = Math.floor(rng() * 3), nl = li, nv = vi, nt = ti;
+    if (which === 0) nl = pickOther(rng, p.L, li);
+    else if (which === 1) nv = pickOther(rng, p.V, vi);
+    else nt = pickOther(rng, p.T, ti);
+    var s = compose(nl, nv, nt), sr = romanSyllable(nl, nv, nt);
+    if (set.indexOf(s) < 0 && roms.indexOf(sr) < 0){ set.push(s); roms.push(sr); }
+  }
+  var fl = 0;
+  while (set.length < 4 && fl < 19 * 21 * 28){
+    var nl2 = fl % 19, nv2 = Math.floor(fl / 19) % 21, nt2 = Math.floor(fl / 399) % 28;
+    var c2 = compose(nl2, nv2, nt2), r2 = romanSyllable(nl2, nv2, nt2);
+    if (set.indexOf(c2) < 0 && roms.indexOf(r2) < 0){ set.push(c2); roms.push(r2); }
+    fl++;
+  }
+  return {
+    kind:'compose', index:index, tier:tierOf(index), parts:{li:li, vi:vi, ti:ti},
+    answer:answer, answerRoman:romanSyllable(li, vi, ti),
+    options:shuffle(rng, set), optClass:'syl',
+    cat:syllableCat(li, vi, ti), review:answer,
+    explain:answer + ' [' + romanSyllable(li, vi, ti) + '] = ' + partsText(li, vi, ti)
+  };
+}
+
+function makeDecompose(rng, index){
+  var p = poolsFor(index);
+  var block = decompose(pick(rng, bbPool(index)));   /* the block itself is what gets played */
+  var li = block.li, vi = block.vi, ti = block.ti;
+  var ch = compose(li, vi, ti);
+  var ask = pick(rng, ti ? ['L','V','T','T'] : ['L','V']);
+  var cls = ask, arr = ask === 'L' ? L : (ask === 'V' ? V : T);
+  var idx = ask === 'L' ? li : (ask === 'V' ? vi : ti);
+  var poolIdx = ask === 'L' ? p.L : (ask === 'V' ? p.V : p.T);
+  var correct = arr[idx];
+  var cands = [], i;
+  for (i = 0; i < poolIdx.length; i++) cands.push(arr[poolIdx[i]]);
+  var options = [correct], guard = 0;
+  while (options.length < 4 && guard++ < 200){
+    var c = cands[Math.floor(rng() * cands.length)];
+    if (options.indexOf(c) < 0) options.push(c);
+  }
+  for (i = 0; i < arr.length && options.length < 4; i++){
+    if (options.indexOf(arr[i]) < 0) options.push(arr[i]);
+  }
+  var posName = ask === 'L' ? 'first sound (initial)' : (ask === 'V' ? 'vowel (middle)' : 'final sound (batchim)');
+  return {
+    kind:'decompose', index:index, tier:tierOf(index), ch:ch, parts:{li:li, vi:vi, ti:ti},
+    roman:romanSyllable(li, vi, ti),
+    ask:ask, askClass:cls, askPos:posName,
+    answer:correct, answerRoman:jamoRoman(correct, cls),
+    options:shuffle(rng, options), optClass:'jamo',
+    cat:jamoCat(cls, li, vi, ti), review:correct,
+    explain:ch + ' [' + romanSyllable(li, vi, ti) + '] = ' + partsText(li, vi, ti) +
+            '  → ' + correct + ' = ' + jamoRoman(correct, cls)
+  };
+}
+
+function makeBuilderQuestion(rng, index){
+  if (index === 0) return makeCompose(rng, index);
+  return (index % 2 === 1) ? makeCompose(rng, index) : makeDecompose(rng, index);
+}
+
+/* ── daily questions: real K-words ────────────────────────────── */
+var DAILY_COUNT = 10;
+
+function syllableOptions(rng, answer){
+  /* distractors that differ in one letter and are told apart by their romanization too */
+  var d = decompose(answer);
+  var answerRom = romanSyllable(d.li, d.vi, d.ti);
+  var out = [answer], roms = [answerRom], guard = 0;
+  while (out.length < 4 && guard++ < 600){
+    var which = Math.floor(rng() * 3), nl = d.li, nv = d.vi, nt = d.ti;
+    if (which === 0) nl = Math.floor(rng() * 19);
+    else if (which === 1) nv = Math.floor(rng() * 21);
+    else nt = Math.floor(rng() * 28);
+    var s = compose(nl, nv, nt), r = romanSyllable(nl, nv, nt);
+    if (out.indexOf(s) < 0 && roms.indexOf(r) < 0){ out.push(s); roms.push(r); }
+  }
+  return shuffle(rng, out);
+}
+function jamoOptions(rng, answer, cls){
+  var arr = cls === 'L' ? L : (cls === 'V' ? V : T);
+  var out = [answer], guard = 0;
+  while (out.length < 4 && guard++ < 300){
+    var c = arr[Math.floor(rng() * arr.length)];
+    if (out.indexOf(c) < 0) out.push(c);
+  }
+  return shuffle(rng, out);
+}
+
+function makeWordMiss(rng, index, w){
+  var syls = w.ko.split('');
+  var hide = Math.floor(rng() * syls.length);
+  var answer = syls[hide], d = decompose(answer);
+  var roms = [], i, shown = [];
+  for (i = 0; i < syls.length; i++){
+    roms.push(romanOf(syls[i]));
+    shown.push(i === hide ? '___' : syls[i]);
+  }
+  return {
+    kind:'wordMiss', index:index, word:w.ko, syls:syls, roms:roms, fullRom:w.rom,
+    en:w.en, tag:w.tag, hideIndex:hide,
+    answer:answer, answerRoman:romanOf(answer),
+    options:syllableOptions(rng, answer), optClass:'syl',
+    cat:syllableCat(d.li, d.vi, d.ti), review:answer,
+    reward:{ ko:w.ko, rom:w.rom, en:w.en },
+    explain:shown.join(' ') + '  →  ' + w.ko + ' [' + w.rom + '] = ' + w.en
+  };
+}
+
+function makeWordGap(rng, index, w){
+  var syls = w.ko.split('');
+  var at = Math.floor(rng() * syls.length);
+  var d = decompose(syls[at]);
+  var cls = pick(rng, d.ti ? ['V','V','L','T'] : ['V','V','L']);
+  var jamo = cls === 'L' ? L[d.li] : (cls === 'V' ? V[d.vi] : T[d.ti]);
+  return {
+    kind:'wordGap', index:index, word:w.ko, syls:syls, en:w.en, tag:w.tag, fullRom:w.rom,
+    target:at, targetParts:{li:d.li, vi:d.vi, ti:d.ti}, askClass:cls,
+    answer:jamo, answerRoman:jamoRoman(jamo, cls),
+    options:jamoOptions(rng, jamo, cls), optClass:'jamo',
+    cat:jamoCat(cls, d.li, d.vi, d.ti), review:jamo,
+    reward:{ ko:w.ko, rom:w.rom, en:w.en },
+    explain:w.ko + ' [' + w.rom + '] = ' + w.en + '  →  ' + jamo + ' = ' + jamoRoman(jamo, cls)
+  };
+}
+
+function makeWordMeaning(rng, index, w){
+  var picks = [w], guard = 0, i;
+  while (picks.length < 4 && guard++ < 300){
+    var c = WORDS[Math.floor(rng() * WORDS.length)];
+    var dup = false;
+    for (i = 0; i < picks.length; i++) if (picks[i].ko === c.ko) dup = true;
+    if (!dup) picks.push(c);
+  }
+  var values = [], j;
+  for (j = 0; j < picks.length; j++) values.push(picks[j].ko);
+  return {
+    kind:'wordMeaning', index:index, word:w.ko, syls:w.ko.split(''), en:w.en, tag:w.tag, fullRom:w.rom,
+    answer:w.ko, answerRoman:w.rom,
+    options:shuffle(rng, values), optClass:'word',
+    cat:CT.WD, review:w.ko,
+    reward:{ ko:w.ko, rom:w.rom, en:w.en },
+    explain:w.ko + ' [' + w.rom + '] = ' + w.en
+  };
+}
+
+function makeWordQuestion(rng, index, wi){
+  var w = WORDS[wi];
+  var kind = index % 3;
+  if (w.ko.length < 2) kind = 1;            /* a one-block word has no syllable to hide */
+  if (kind === 0) return makeWordMiss(rng, index, w);
+  if (kind === 1) return makeWordGap(rng, index, w);
+  return makeWordMeaning(rng, index, w);
+}
+
+function dailyPlan(rng, pack){
+  var pool = shuffle(rng, packWordIndexes(pack || 'mix'));
+  var scenes = scenePool(pack || 'mix');
+  var sc = scenes[Math.floor(rng() * scenes.length)];   /* the day's boss line, in this pack */
+  var sceneWord = SCENES[sc].answer;
+  var words = [], i;
+  for (i = 0; i < pool.length && words.length < DAILY_COUNT - 1; i++){
+    if (WORDS[pool[i]].ko === sceneWord) continue;
+    words.push(pool[i]);
+  }
+  /* a pack shorter than a run: fill from the whole word bank */
+  for (i = 0; i < WORDS.length && words.length < DAILY_COUNT - 1; i++){
+    if (WORDS[i].ko !== sceneWord && words.indexOf(i) < 0) words.push(i);
+  }
+  return {words:words, scene:sc};
+}
+
+/* the 10th daily question: finish a K-drama / K-pop line */
+function makeSceneQuestion(rng, index, sc){
+  var picks = [sc.answer], guard = 0;
+  while (picks.length < 4 && guard++ < 300){
+    var w = WORDS[Math.floor(rng() * WORDS.length)];
+    if (picks.indexOf(w.ko) < 0) picks.push(w.ko);
+  }
+  return {
+    kind:'bossScene', index:index, scene:sc, word:sc.answer, line:lineOf(sc),
+    en:sc.en, answer:sc.answer, answerRoman:romanText(sc.answer),
+    options:shuffle(rng, picks), optClass:'word', cat:CT.KS, review:sc.answer,
+    reward:{ ko:sc.answer, rom:romanText(sc.answer), en:sc.en },
+    explain:lineOf(sc) + ' = ' + sc.en
+  };
+}
+
+/* ── rematch: only what this run got wrong, 30 seconds ─────────── */
+var REMATCH_SECONDS = 30;
+var REMATCH_MAX = 8;
+
+function makeRematchSyl(rng, index, ch){
+  var d = decompose(ch);
+  var answerRom = romanSyllable(d.li, d.vi, d.ti);
+  var pool = BB_TIERS[0].concat(BB_TIERS[1], BB_TIERS[2]);
+  var cands = [], i;
+  for (i = 0; i < pool.length; i++){
+    var dd = decompose(pool[i]);
+    if (!dd || pool[i] === ch) continue;
+    var diff = (dd.li !== d.li ? 1 : 0) + (dd.vi !== d.vi ? 1 : 0) + (dd.ti !== d.ti ? 1 : 0);
+    if (diff <= 1) cands.push(pool[i]);
+  }
+  var p = poolsFor(index);
+  var set = [ch], roms = [answerRom], guard = 0;
+  while (set.length < 4 && cands.length && guard++ < 200){
+    var c = cands[Math.floor(rng() * cands.length)];
+    if (set.indexOf(c) < 0 && roms.indexOf(romanOf(c)) < 0){ set.push(c); roms.push(romanOf(c)); }
+  }
+  guard = 0;
+  while (set.length < 4 && guard++ < 400){
+    var which = Math.floor(rng() * 3), nl = d.li, nv = d.vi, nt = d.ti;
+    if (which === 0) nl = pickOther(rng, p.L, d.li);
+    else if (which === 1) nv = pickOther(rng, p.V, d.vi);
+    else nt = pickOther(rng, p.T, d.ti);
+    var s2 = compose(nl, nv, nt), r2 = romanSyllable(nl, nv, nt);
+    if (set.indexOf(s2) < 0 && roms.indexOf(r2) < 0){ set.push(s2); roms.push(r2); }
+  }
+  var heard = (SYL_WORD[ch] && SYL_WORD[ch].ko) || '';     /* a word it appears in, so it can be heard */
+  return {
+    kind:'rematchSyl', index:index, parts:{li:d.li, vi:d.vi, ti:d.ti},
+    answer:ch, answerRoman:answerRom, listen:heard,
+    options:shuffle(rng, set), optClass:'syl',
+    cat:syllableCat(d.li, d.vi, d.ti), review:ch,
+    explain:ch + ' [' + answerRom + ']' + (heard ? '  (in ' + heard + ')' : '')
+  };
+}
+
+function makeRematchJamo(rng, index, j, cls){
+  var i = cls === 'L' ? L.indexOf(j) : (cls === 'V' ? V.indexOf(j) : T.indexOf(j));
+  var ex = exampleWordFor(j, cls);
+  return {
+    kind:'rematchJamo', index:index, askClass:cls, ch:ex, roman:ex ? romanOf(ex) : '', listen:ex,
+    answer:j, answerRoman:jamoRoman(j, cls),
+    options:jamoOptions(rng, j, cls), optClass:'jamo',
+    cat:jamoCat(cls, i, i, i), review:j,
+    explain:j + ' = ' + jamoRoman(j, cls) + (ex ? '  (' + ex + ' [' + romanOf(ex) + '])' : '')
+  };
+}
+
+function makeRematchWord(rng, index, w){
+  var picks = [w.ko], guard = 0;
+  while (picks.length < 4 && guard++ < 300){
+    var c = WORDS[Math.floor(rng() * WORDS.length)];
+    if (picks.indexOf(c.ko) < 0) picks.push(c.ko);
+  }
+  return {
+    kind:'rematchWord', index:index, word:w.ko, en:w.en, tag:w.tag, fullRom:w.rom,
+    answer:w.ko, answerRoman:w.rom, options:shuffle(rng, picks), optClass:'word',
+    cat:CT.WD, review:w.ko, reward:{ ko:w.ko, rom:w.rom, en:w.en },
+    explain:w.ko + ' [' + w.rom + '] = ' + w.en
+  };
+}
+
+function makeRematchQuestion(rng, index, item){
+  if (!item) return makeBuilderQuestion(rng, index);
+  var wi = wordIndexOf(item);
+  if (wi >= 0) return makeRematchWord(rng, index, WORDS[wi]);
+  if (isSyllable(item)) return makeRematchSyl(rng, index, item);
+  var cls = jamoClassOf(item);
+  if (cls) return makeRematchJamo(rng, index, item, cls);
+  return makeBuilderQuestion(rng, index);          /* anything unexpected: a normal block */
+}
+
+function rematchItems(s){
+  var out = [], k;
+  for (k in s.missItems) out.push(k);
+  out.sort(function(a, b){ return (s.missItems[b] - s.missItems[a]) || (a < b ? -1 : 1); });
+  return out.slice(0, REMATCH_MAX);
+}
+
+/* ── session ─────────────────────────────────────────────────── */
+var RUSH_SECONDS = 60;
+
+function timeLimitOf(mode){
+  if (mode === 'rush') return RUSH_SECONDS;
+  if (mode === 'rematch') return REMATCH_SECONDS;
+  return 0;                                        /* daily has no timer */
+}
+
+function createSession(mode, seed, opts){
+  var o = opts || {};
+  var daily = mode === 'daily', rematch = mode === 'rematch';
+  var s = {
+    mode:mode, total:daily ? DAILY_COUNT : null, limit:timeLimitOf(mode),
+    pack:o.pack || 'mix',
+    rng:mulberry32(seed === undefined ? dateSeed() : seed),
+    index:0, correct:0, wrong:0, score:0, combo:0, maxCombo:0, fever:1, bonus:0, timeBonus:0,
+    byCat:{}, missItems:{}, marks:[], q:null, done:false, plan:null
+  };
+  if (daily) s.plan = dailyPlan(s.rng, s.pack);
+  if (rematch){
+    s.plan = (o.items || []).slice(0, REMATCH_MAX);
+    s.total = s.plan.length;
+  }
+  return s;
+}
+function nextQuestion(s){
+  if (s.mode === 'daily'){
+    s.q = (s.index === DAILY_COUNT - 1)
+      ? makeSceneQuestion(s.rng, s.index, SCENES[s.plan.scene])
+      : makeWordQuestion(s.rng, s.index, s.plan.words[s.index]);
+  } else if (s.mode === 'rematch'){
+    s.q = makeRematchQuestion(s.rng, s.index, s.plan[s.index]);
+  } else {
+    s.q = makeBuilderQuestion(s.rng, s.index);
+  }
+  return s.q;
+}
+function markWrong(s, q){
+  var c = q.cat;
+  if (!s.byCat[c]) s.byCat[c] = {n:0, ok:0};
+  s.byCat[c].n++;
+  if (q.review){ s.missItems[q.review] = (s.missItems[q.review] || 0) + 1; }
+}
+function markOk(s, q){
+  var c = q.cat;
+  if (!s.byCat[c]) s.byCat[c] = {n:0, ok:0};
+  s.byCat[c].n++;
+  s.byCat[c].ok++;
+}
+/* combo fever: 5 in a row doubles every point, 10 in a row triples it.
+   Every fifth combo also hands back 1.5 seconds on the arcade clock. */
+var FEVER_AT = 5, SUPER_AT = 10, FEVER_MULT = 2, SUPER_MULT = 3;
+var TIME_BONUS = 1.5, TIME_BONUS_EVERY = 5;
+
+function feverOf(combo, mode){
+  if (mode !== 'rush') return 1;                    /* the clock runs in the arcade only */
+  if (combo >= SUPER_AT) return SUPER_MULT;
+  if (combo >= FEVER_AT) return FEVER_MULT;
+  return 1;
+}
+
+function submit(s, picked){
+  var q = s.q;
+  var ok = picked === q.answer;
+  s.timeBonus = 0;
+  if (ok){
+    s.correct++;
+    s.combo++;
+    if (s.combo > s.maxCombo) s.maxCombo = s.combo;
+    s.fever = feverOf(s.combo, s.mode);
+    var base = 10 + Math.min(s.combo - 1, 9) * 2;
+    s.score += base * s.fever;
+    if (s.mode === 'rush' && s.combo % TIME_BONUS_EVERY === 0){
+      s.bonus += TIME_BONUS;
+      s.timeBonus = TIME_BONUS;
+    }
+    markOk(s, q);
+  } else {
+    s.wrong++;
+    s.combo = 0;
+    s.fever = 1;                                    /* a miss breaks the combo and the fever */
+    markWrong(s, q);
+  }
+  s.marks.push(ok);
+  s.index++;
+  if (s.total !== null && s.index >= s.total) s.done = true;
+  return { ok:ok, answer:q.answer, answerRoman:q.answerRoman, explain:q.explain,
+           fever:s.fever, timeBonus:s.timeBonus };
+}
+
+/* ── debut rank ladder ─────────────────────────────────────────
+   Trainee → Debut → Main Vocal → Center → Legend. The result screen shows
+   the rank, an estimated top % (from our own score bands, not real players)
+   and the next rank's price in points. */
+var RANKS = [
+  {name:'Trainee',    pct:80},
+  {name:'Debut',      pct:45},
+  {name:'Main Vocal', pct:20},
+  {name:'Center',     pct:8},
+  {name:'Legend',     pct:2}
+];
+var RANK_MIN = {
+  rush:[0, 200, 450, 750, 1100],
+  daily:[0, 50, 90, 130, 170],      /* ten questions top out at 190 points */
+  rematch:[0, 30, 60, 100, 130]
+};
+
+function rankFor(score, mode){
+  var mins = RANK_MIN[mode] || RANK_MIN.rush;
+  var i = 0, k;
+  for (k = 0; k < mins.length; k++) if (score >= mins[k]) i = k;
+  var r = RANKS[i];
+  var next = i < RANKS.length - 1
+    ? { name:RANKS[i + 1].name, need:mins[i + 1] - score, pct:RANKS[i + 1].pct }
+    : null;
+  var hi = (i < RANKS.length - 1 ? mins[i + 1] : mins[i] + 400);
+  var span = hi-mins[i] > 0 ? hi - mins[i] : 1;
+  var p = Math.min(1, Math.max(0, (score - mins[i]) / span));
+  var nextPct = (i < RANKS.length - 1 ? RANKS[i + 1].pct : 1);
+  var topPct = Math.max(1, Math.round(r.pct - (r.pct - nextPct) * p));
+  return {
+    index:i, name:r.name, gold:i >= 3, topPercent:topPct, next:next,
+    goal:next ? ('Next rank (' + next.name + '): +' + next.need + ' pts') : 'Top rank — defend it!'
+  };
+}
+function gradeFor(score, mode){ return rankFor(score, mode); }
+function catStats(s){
+  var out = [], k;
+  for (k in s.byCat){
+    var c = s.byCat[k];
+    out.push({cat:k, n:c.n, ok:c.ok, rate:c.n ? c.ok / c.n : 0});
+  }
+  out.sort(function(a, b){ return (b.rate - a.rate) || (b.n - a.n) || (a.cat < b.cat ? -1 : 1); });
+  return out;
+}
+function insightFor(s){
+  var st = catStats(s), strongest = null, tricky = null, i;
+  for (i = 0; i < st.length; i++){ if (st[i].rate < 1) tricky = st[i]; }
+  for (i = 0; i < st.length; i++){ if (st[i] !== tricky){ strongest = st[i]; break; } }
+  if (strongest && strongest.ok === 0) strongest = null;
+  var review = [], k;
+  for (k in s.missItems) review.push({ item:k, n:s.missItems[k] });
+  review.sort(function(a, b){ return b.n - a.n; });
+  var words = [];
+  for (i = 0; i < review.length && words.length < 6; i++) words.push(review[i].item);
+  return {
+    strongest:strongest ? {cat:strongest.cat, ok:strongest.ok, n:strongest.n} : null,
+    tricky:tricky ? {cat:tricky.cat, ok:tricky.ok, n:tricky.n} : null,
+    perfect:!tricky, review:words
+  };
+}
+function labelOf(c){ return c.cat + ' ' + c.ok + '/' + c.n; }
+function emojiGrid(s){
+  var rows = [], line = '', n = 0;
+  for (var i = 0; i < s.marks.length; i++){
+    line += s.marks[i] ? '🟩' : '🟥';
+    if (++n === 5){ rows.push(line); line = ''; n = 0; }
+  }
+  if (line) rows.push(line);
+  return rows.join('\n');
+}
+function accuracyOf(s){
+  var t = s.correct + s.wrong;
+  return t ? Math.round(s.correct / t * 100) : 0;
+}
+function modeTitle(s){
+  if (s.mode === 'daily') return 'Daily 10 K-Words' + (s.pack && s.pack !== 'mix' ? ' · ' + packOf(s.pack).short : '');
+  if (s.mode === 'rematch') return '⚔️ Rematch Tricky';
+  return '60s Block Builder';
+}
+function shareText(s){
+  var ins = insightFor(s);
+  var rk = rankFor(s.score, s.mode);
+  var head = '낱자 NATJA · ' + modeTitle(s) + (s.mode === 'daily' && s.dayKey ? ' · ' + s.dayKey : '');
+  var lines = [
+    head,
+    emojiGrid(s),
+    'Rank ' + rk.name + ' · estimated top ~' + rk.topPercent + '%',
+    'Score ' + s.score + ' · ' + s.correct + ' right · ' + accuracyOf(s) + '%' +
+      (s.maxCombo > 1 ? ' · best combo ' + s.maxCombo : ''),
+    'Today\'s K-line: ' + kLineFor(s)
+  ];
+  if (ins.strongest) lines.push('Strongest: ' + labelOf(ins.strongest));
+  if (ins.tricky) lines.push('Tricky: ' + labelOf(ins.tricky));
+  if (ins.perfect && !ins.tricky) lines.push('No weak spot this run.');
+  if (ins.review.length) lines.push('Review: ' + ins.review.join(' '));
+  lines.push('Read Korean in 60 seconds — NATJA');
+  return lines.filter(function(l){ return !!l; }).join('\n');
+}
+
+/* ── chart data ──────────────────────────────────────────────── */
+function chartRows(cls){
+  var out = [], i;
+  if (cls === 'L'){
+    for (i = 0; i < L.length; i++){
+      out.push({
+        jamo:L[i], rom:L_ROM[i] === '' ? 'silent' : L_ROM[i],
+        name:L_KN[i], nameRom:L_KN_ROM[i], tip:L_TIP[i],
+        ex:{ word:compose(i, 0, 0), rom:romanSyllable(i, 0, 0), en:'' }
+      });
+    }
+  } else if (cls === 'V'){
+    for (i = 0; i < V.length; i++){
+      out.push({
+        jamo:V[i], rom:V_ROM[i], name:V_KN[i], nameRom:V_ROM[i], tip:V_TIP[i],
+        ex:{ word:compose(11, i, 0), rom:romanSyllable(11, i, 0), en:'' }
+      });
+    }
+  } else {
+    for (i = 1; i < T.length; i++){
+      out.push({
+        jamo:T[i], rom:T_ROM[i], name:T_KN[i], nameRom:'', tip:T_TIP[i],
+        ex:T_EX[i]
+      });
+    }
+  }
+  return out;
+}
+// ==CORE-END==
+</script>
+
+<script>
+/* 오디오 스프라이트 지도: 단어 → [파일, 시작(초), 끝(초)]. tools/build_audio2.py 가 만든 audio-raw/manifest.json 과 같다. */
+var VOICE_CLIPS = {
+  "가":["chart-c1",0.28,0.87],
+  "까":["chart-c1",1.37,1.90],
+  "나":["chart-c1",2.40,3.01],
+  "다":["chart-c1",3.51,4.06],
+  "따":["chart-c1",4.56,5.05],
+  "라":["chart-c1",5.55,6.15],
+  "마":["chart-c1",6.65,7.25],
+  "바":["chart-c1",7.75,8.28],
+  "빠":["chart-c1",8.78,9.29],
+  "사":["chart-c1",9.79,10.48],
+  "싸":["chart-c2",0.28,0.87],
+  "아":["chart-v1",0.28,0.88],
+  "자":["chart-c2",1.37,1.94],
+  "짜":["chart-c2",2.44,2.94],
+  "차":["chart-c2",3.44,3.99],
+  "카":["chart-c2",4.49,5.00],
+  "타":["chart-c2",5.50,6.00],
+  "파":["chart-c2",6.50,7.01],
+  "하":["chart-c2",7.51,8.05],
+  "애":["chart-v1",1.38,1.98],
+  "야":["chart-v1",2.48,3.07],
+  "얘":["chart-v1",3.57,4.23],
+  "어":["chart-v1",4.73,5.34],
+  "에":["chart-v1",5.84,6.42],
+  "여":["chart-v1",6.92,7.52],
+  "예":["chart-v1",8.02,8.63],
+  "오":["chart-v1",9.13,9.78],
+  "와":["chart-v1",10.28,10.88],
+  "왜":["chart-v1",11.38,12.01],
+  "외":["chart-v2",0.28,0.87],
+  "요":["chart-v2",1.37,1.94],
+  "우":["chart-v2",2.44,2.99],
+  "워":["chart-v2",3.49,4.10],
+  "웨":["chart-v2",4.60,5.20],
+  "위":["chart-v2",5.70,6.26],
+  "유":["chart-v2",6.76,7.29],
+  "으":["chart-v2",7.79,8.33],
+  "의":["chart-v2",8.83,9.37],
+  "이":["chart-v2",9.87,10.32],
+  "국":["chart-t1",0.28,0.69],
+  "깎다":["chart-t1",1.19,1.92],
+  "몫":["chart-t1",2.42,2.83],
+  "산":["chart-t1",3.33,4.01],
+  "앉다":["chart-t1",4.51,5.31],
+  "많다":["chart-t1",5.81,6.59],
+  "곧":["chart-t1",7.09,7.50],
+  "물":["kword-2",7.84,8.54],
+  "닭":["chart-t1",8.00,8.44],
+  "삶":["chart-t2",0.28,0.95],
+  "밟다":["chart-t2",1.45,2.21],
+  "곬":["chart-t2",2.71,3.54],
+  "핥다":["chart-t2",4.04,4.81],
+  "읊다":["chart-t2",5.31,6.09],
+  "싫다":["chart-t2",6.59,7.39],
+  "밤":["kword-6",1.38,2.07],
+  "밥":["kword-2",8.88,9.34],
+  "값":["chart-t2",7.89,8.33],
+  "옷":["chart-t3",0.28,0.69],
+  "있다":["chart-t3",1.19,1.95],
+  "강":["chart-t3",2.45,3.07],
+  "낮":["chart-t3",3.57,4.08],
+  "꽃":["chart-t3",4.58,4.97],
+  "부엌":["chart-t3",5.47,6.02],
+  "밭":["chart-t3",6.52,6.96],
+  "앞":["chart-t3",7.46,7.86],
+  "좋다":["chart-t3",8.36,9.17],
+  "라면":["kword-1",0.20,0.98],
+  "김밥":["kword-1",1.32,2.00],
+  "불고기":["kword-1",2.34,3.27],
+  "비빔밥":["kword-1",3.61,4.44],
+  "삼겹살":["kword-1",4.78,5.74],
+  "치킨":["kword-1",6.08,6.95],
+  "소주":["kword-1",7.29,8.06],
+  "맥주":["kword-1",8.40,9.17],
+  "커피":["kword-1",9.51,10.23],
+  "떡":["kword-2",0.20,0.63],
+  "라떼":["kword-2",0.97,2.10],
+  "사과":["kword-2",2.44,3.18],
+  "바나나":["kword-2",3.52,4.40],
+  "우유":["kword-2",4.74,5.52],
+  "빵":["kword-2",5.86,6.48],
+  "과자":["kword-2",6.82,7.50],
+  "노래":["kword-3",0.20,0.93],
+  "노래방":["kword-3",1.27,2.05],
+  "드라마":["kword-3",2.39,3.11],
+  "영화":["kword-3",3.45,4.23],
+  "배우":["kword-3",4.57,5.34],
+  "무대":["kword-3",5.68,6.43],
+  "응원":["kword-3",6.77,7.45],
+  "대박":["kword-3",7.79,8.69],
+  "화이팅":["kword-3",9.03,9.73],
+  "아이돌":["kword-4",0.20,1.02],
+  "앨범":["kword-4",1.36,2.18],
+  "춤":["kword-4",2.52,3.09],
+  "음악":["kword-4",3.43,4.13],
+  "사랑해":["kword-4",4.47,5.38],
+  "최고":["kword-4",5.72,6.36],
+  "사랑":["kword-4",6.70,7.52],
+  "첫사랑":["kword-4",7.86,8.71],
+  "눈물":["kword-4",9.05,9.95],
+  "행복":["kword-5",0.20,0.87],
+  "꿈":["kword-5",1.21,1.82],
+  "별":["kword-5",2.16,2.86],
+  "친구":["kword-5",3.20,3.86],
+  "사람":["kword-5",4.20,4.92],
+  "학교":["kword-5",5.26,6.01],
+  "회사":["kword-5",6.35,7.34],
+  "오늘":["kword-5",7.68,8.89],
+  "내일":["kword-5",9.23,10.07],
+  "아침":["kword-6",0.20,1.04],
+  "시간":["kword-6",2.41,3.07],
+  "하늘":["kword-6",3.41,4.15],
+  "바다":["kword-6",4.49,5.14],
+  "고양이":["kword-6",5.48,6.32],
+  "강아지":["kword-6",6.66,7.51],
+  "여행":["kword-6",7.85,8.67],
+  "감사":["kword-6",9.01,10.07],
+  "안녕":["kword-7",0.20,1.10],
+  "미안":["kword-7",1.44,2.31],
+  "진짜":["kword-7",2.65,3.72],
+  "완전":["kword-7",4.06,5.26],
+  "봄":["kword-7",5.60,6.25],
+  "여름":["kword-7",6.59,7.24],
+  "가을":["kword-7",7.58,8.36],
+  "겨울":["kword-7",8.70,9.48],
+  "사진":["kword-7",9.82,10.57],
+  "가방":["kword-8",0.20,1.01],
+  "고마워":["kword-8",1.35,2.33],
+  "서울":["kword-8",2.67,3.50],
+  "부산":["kword-8",3.84,4.55],
+  "한국":["kword-8",4.89,5.77],
+  "한글":["kword-8",6.11,6.97],
+  "지하철":["kword-8",7.31,8.24],
+  "공항":["kword-8",8.58,9.39],
+  /* Block Builder 음절 풀 — tools/build_bb_audio.py 가 만든 audio/bb-1..3.mp3 */
+  "거":["bb-1",0.28,0.80],
+  "고":["bb-1",1.30,1.81],
+  "구":["bb-1",2.31,2.85],
+  "기":["bb-1",3.35,3.85],
+  "너":["bb-1",4.35,4.92],
+  "노":["bb-1",5.42,5.96],
+  "도":["bb-1",6.46,6.95],
+  "두":["bb-1",7.45,7.97],
+  "미":["bb-1",8.47,8.98],
+  "모":["bb-2",0.28,0.84],
+  "시":["bb-2",1.34,1.93],
+  "소":["bb-2",2.43,3.00],
+  "눈":["bb-2",3.50,4.11],
+  "방":["bb-2",4.61,5.21],
+  "손":["bb-2",5.71,6.34],
+  "말":["bb-2",6.84,7.46],
+  "발":["bb-2",7.96,8.53],
+  "집":["bb-2",9.03,9.49],
+  "책":["bb-3",0.28,0.74],
+  "앉":["bb-3",1.24,1.84],
+  "많":["bb-3",2.34,2.94],
+  "과":["bb-3",3.44,4.02],
+  "회":["bb-3",4.52,5.02],
+  "계":["bb-3",5.52,6.07],
+  "귀":["bb-3",6.57,7.14],
+  "봐":["bb-3",7.64,8.20],
+  "뭐":["bb-3",8.70,9.27],
+  /* K-Pop · K-Drama 단어팩 — tools/build_p9_audio.py (kpack-1·2) */
+  "최애":["kpack-1",0.28,1.01],
+  "직캠":["kpack-1",1.51,2.28],
+  "떼창":["kpack-1",2.78,3.51],
+  "응원봉":["kpack-1",4.01,4.82],
+  "컴백":["kpack-1",5.32,5.99],
+  "앙코르":["kpack-1",6.49,7.25],
+  "센터":["kpack-1",7.75,8.51],
+  "덕질":["kpack-1",9.01,9.76],
+  "입덕":["kpack-1",10.26,10.92],
+  "역주행":["kpack-1",11.42,12.20],
+  "엔딩":["kpack-1",12.70,13.42],
+  "음원":["kpack-1",13.92,14.49],
+  "갓생":["kpack-1",14.99,15.67],
+  "포토카드":["kpack-1",16.17,17.00],
+  "설렘":["kpack-2",0.28,1.10],
+  "운명":["kpack-2",1.60,2.40],
+  "진심":["kpack-2",2.90,3.71],
+  "비밀":["kpack-2",4.21,4.81],
+  "미안해":["kpack-2",5.31,6.03],
+  "가지마":["kpack-2",6.53,7.31],
+  "보고싶어":["kpack-2",7.81,8.62],
+  "고백":["kpack-2",9.12,9.61],
+  "재회":["kpack-2",10.11,10.75],
+  "반전":["kpack-2",11.25,11.96],
+  "약속":["kpack-2",12.46,13.06],
+  "심쿵":["kpack-2",13.56,14.27],
+  "짝사랑":["kpack-2",14.77,15.47],
+  /* 보스 K-대사 한 줄 — audio/scenes.mp3 (p9, 문장 단위 합성) */
+  "우리 라면 먹고 갈래?":["scenes",0.28,2.80],
+  "네가 내 최애이야":["scenes",3.30,5.58],
+  "제발 가지마":["scenes",6.08,7.77],
+  "이게 바로 운명인가 봐":["scenes",8.27,9.89],
+  "오늘 컴백했어!":["scenes",10.39,11.64],
+  "다 같이 떼창 가자!":["scenes",12.14,14.20],
+  "내 심쿵 포인트야":["scenes",14.70,16.07],
+  "드디어 고백할 거야":["scenes",16.57,18.37],
+  "이 노래 역주행 중이야":["scenes",18.87,20.30],
+  "우리 앙코르 무대도 봐야지":["scenes",20.80,22.81]
+};
+
+/* ------------------------------------------------------------------
+   UI — screens, sounds, speech, canvas card
+   ------------------------------------------------------------------ */
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var scr = { home:$('scrHome'), play:$('scrPlay'), result:$('scrResult'), chart:$('scrChart') };
+  var S = null, timerId = null, startedAt = 0, locked = false, ended = true;
+  var advTimer = null, lastOk = true, pausedAt = 0, pausedTotal = 0, selTimer = null;
+  var best = 0, mute = false, hint = true, todayKey = dateKeyKST();
+  var lastMode = 'rush', actx = null, resetArmed = false, resetTimer = null;
+  var pack = 'mix', lastTricky = [], lastRematchItems = [], bonusTimer = null;
+
+  function show(name){
+    for (var k in scr) scr[k].classList.toggle('on', k === name);
+    stopAudio();
+    try{ window.scrollTo(0, 0); }catch(e){}
+  }
+  function fmt(n){
+    var s = String(n), out = '', c = 0;
+    for (var i = s.length - 1; i >= 0; i--){ out = s.charAt(i) + out; if (++c % 3 === 0 && i > 0) out = ',' + out; }
+    return out;
+  }
+  function mk(tag, cls, text){
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  function clear(el){ while (el.children.length) el.removeChild(el.children[0]); }
+
+  /* ── storage ── */
+  var K = {
+    best:'natja.en.best', days:'natja.en.days', mute:'natja.en.mute',
+    hint:'natja.en.hint', pack:'natja.en.pack', badge:'natja.en.badge',
+    daily:'natja.en.daily.'
+  };
+  function get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function set(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+  function del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+  function loadDays(){
+    try{
+      var a = JSON.parse(get(K.days) || '[]');
+      return Object.prototype.toString.call(a) === '[object Array]' ? a : [];
+    }catch(e){ return []; }
+  }
+  function addDay(k){
+    var a = loadDays();
+    if (a.indexOf(k) < 0){
+      a.push(k); a.sort();
+      if (a.length > 400) a = a.slice(a.length - 400);
+      set(K.days, JSON.stringify(a));
+    }
+    return a;
+  }
+  function todayResult(){
+    try{ return JSON.parse(get(K.daily + todayKey) || 'null'); }catch(e){ return null; }
+  }
+  function renderHome(){
+    best = parseInt(get(K.best) || '0', 10) || 0;
+    $('bestLine').innerHTML = best
+      ? ('Best run <b>' + fmt(best) + ' pts</b>')
+      : 'No score yet — 60 seconds is all it takes.';
+    var days = loadDays(), st = streakFrom(days, todayKey);
+    $('streakLine').innerHTML = st > 1
+      ? ('<span class="fire">🔥</span> ' + st + '-day K-word streak')
+      : (days.length ? 'Come back tomorrow to keep the streak.' : 'Daily 10 K-Words refreshes at midnight (KST).');
+    var t = todayResult();
+    $('dailyLabel').textContent = 'Daily 10 K-Words · ' + packOf(pack).short +
+      (t ? ' · ' + (t.correct !== undefined ? t.correct + '/10' : fmt(t.score) + ' pts') : '');
+    $('hudBest').textContent = best ? 'best ' + fmt(best) : '';
+    var badge = get(K.badge);
+    $('badgeLine').innerHTML = badge
+      ? ('⚔️ Revenge badge · ' + badge)
+      : '';
+    renderPack();
+  }
+  function renderPack(){
+    $('packMix').className = 'pack' + (pack === 'mix' ? ' on' : '');
+    $('packKpop').className = 'pack' + (pack === 'kpop' ? ' on' : '');
+    $('packKdrama').className = 'pack' + (pack === 'kdrama' ? ' on' : '');
+    $('packRow').className = 'packrow' + (pack === 'kpop' ? ' theme-pink' : '');
+    $('btnDaily').setAttribute('aria-label', 'Daily 10 K-Words, ' + packOf(pack).name);
+  }
+  function setPack(id){
+    pack = packOf(id).id;
+    set(K.pack, pack);
+    renderPack();
+    renderHome();
+  }
+  function renderFever(){
+    var f = (S && S.fever) ? S.fever : 1;
+    var el = $('hudFever');
+    el.textContent = f >= SUPER_MULT ? 'SUPER FEVER ×3' : (f >= FEVER_MULT ? 'FEVER ×2' : '');
+    el.className = 'combo fever' + (f >= SUPER_MULT ? ' super' : '');
+  }
+  function showBonus(sec){
+    var el = $('hudBonus');
+    if (!sec){ el.className = 'chip bonus hide'; return; }
+    el.textContent = '+' + sec.toFixed(1) + 's';
+    el.className = 'chip bonus';
+    if (bonusTimer) clearTimeout(bonusTimer);
+    bonusTimer = setTimeout(function(){ el.className = 'chip bonus hide'; bonusTimer = null; }, 1500);
+  }
+  function renderSound(){
+    $('soundIcon').textContent = mute ? '🔇' : '🔊';
+    $('soundLabel').textContent = mute ? 'Muted' : 'Sound';
+    $('btnSound').setAttribute('aria-pressed', String(!mute));
+  }
+  function renderHint(){
+    $('btnHint').textContent = hint ? 'romanization on' : 'romanization off';
+    document.body.classList.toggle('nohint', !hint);
+    document.body.classList.toggle('can-speak', canSpeak());
+  }
+
+  /* ── sound & speech ── */
+  function tone(freq, dur, type, gain){
+    if (mute) return;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;                       /* silent where the device has no AudioContext */
+    try{
+      if (!actx) actx = new AC();
+      if (actx.state === 'suspended' && actx.resume) actx.resume();
+      var o = actx.createOscillator(), g = actx.createGain();
+      o.type = type || 'sine';
+      o.frequency.value = freq;
+      g.gain.value = 0;
+      o.connect(g); g.connect(actx.destination);
+      var t = actx.currentTime;
+      g.gain.linearRampToValueAtTime(gain || .06, t + .01);
+      g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+      o.start(t); o.stop(t + dur + .02);
+    }catch(e){}
+  }
+  function sndRight(){ tone(680, .07, 'triangle', .028); }   /* 짧고 작게 — 곷 목소리를 가리지 않게 */
+  function sndWrong(){ tone(170, .13, 'sawtooth', .022); }
+  function sndEnd(){ tone(520, .12, 'sine', .05); try{ setTimeout(function(){ tone(780, .18, 'sine', .05); }, 120); }catch(e){} }
+  function canSpeak(){
+    return typeof window !== 'undefined' && !!window.speechSynthesis &&
+           typeof window.SpeechSynthesisUtterance === 'function';
+  }
+  function speak(text){
+    if (!canSpeak() || !text) return;
+    try{
+      var u = new window.SpeechSynthesisUtterance(text);
+      u.lang = 'ko-KR'; u.rate = .85;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+    }catch(e){}
+  }
+
+  /* ── Korean voice from mp3 clips ──
+     The app's webview on Android (and iPhone) has no speechSynthesis, so every
+     hearable word is an mp3 in audio/, played as a slice of a longer sprite file:
+     VOICE_CLIPS[key] = [file, start seconds, end seconds]. */
+  var AU = { els:{}, watch:null };
+
+  function auEl(file){
+    if (Object.prototype.hasOwnProperty.call(AU.els, file)) return AU.els[file];
+    var a = null;
+    try{
+      a = document.createElement('audio');
+      a.setAttribute('preload', 'auto');
+      a.setAttribute('playsinline', '');
+      a.setAttribute('webkit-playsinline', '');
+      a.setAttribute('src', 'audio/' + file + '.mp3');
+      a.style.position = 'absolute';
+      a.style.left = '-9999px';
+      a.style.top = '0';
+      a.style.width = '1px';
+      a.style.height = '1px';
+      if (a.load) a.load();
+      if (document.body && document.body.appendChild) document.body.appendChild(a);
+    }catch(e){ a = null; }
+    AU.els[file] = a;
+    return a;
+  }
+  function warm(key){
+    var c = VOICE_CLIPS[key];
+    if (c) auEl(c[0]);
+  }
+  function stopWatch(){
+    if (AU.watch){ clearInterval(AU.watch); AU.watch = null; }
+  }
+  function watchEnd(a, end){
+    stopWatch();
+    if (typeof a.currentTime !== 'number') return;      /* 재생할 수 없는 환경 */
+    AU.watch = setInterval(function(){
+      var t;
+      try{ t = a.currentTime; }catch(e){ stopWatch(); return; }
+      if (typeof t !== 'number'){ stopWatch(); return; }
+      if (t >= end - 0.02){ try{ a.pause(); }catch(e){} stopWatch(); }
+    }, 25);
+  }
+  function stopAudio(){
+    stopWatch();
+    for (var f in AU.els){
+      var a = AU.els[f];
+      try{ if (a && a.pause) a.pause(); }catch(e){}
+    }
+  }
+  function playClip(key){
+    var c = VOICE_CLIPS[key];
+    if (!c) return false;
+    var a = auEl(c[0]);
+    if (!a || !a.play) return false;                   /* 오디오를 못 쓰는 환경 */
+    stopWatch();
+    for (var f in AU.els){                             /* 앞서 나던 소리는 끊는다 */
+      if (AU.els[f] !== a){ try{ if (AU.els[f] && AU.els[f].pause) AU.els[f].pause(); }catch(e){} }
+    }
+    try{ if (a.pause) a.pause(); }catch(e){}
+    var begin = function(){
+      try{ a.currentTime = c[1]; }catch(e){}
+      var p = null;
+      try{ p = a.play(); }catch(e){ return; }
+      if (p && p.catch) p.catch(function(){});
+      watchEnd(a, c[2]);
+    };
+    try{
+      if (typeof a.readyState !== 'number' || a.readyState >= 1){ begin(); return true; }
+    }catch(e){}
+    var fired = false;
+    try{
+      a.addEventListener('canplay', function(){
+        if (fired) return;
+        fired = true;
+        begin();
+      });
+    }catch(e){ return false; }
+    return true;
+  }
+  /* 사용자가 직접 누른 소리 — 음소거와 상관없이 들려준다 */
+  function sayWord(text){
+    if (!text) return;
+    if (VOICE_CLIPS[text] && playClip(text)) return;
+    speak(text);                                       /* 데스크톱 브라우저용 대체 */
+  }
+  /* 답을 고른 순간 들려줄 목소리와, 그 소리가 끝난 뒤 넘어가는 시각 */
+  function clipSeconds(key){
+    var c = key ? VOICE_CLIPS[key] : null;
+    return c ? Math.max(.3, c[2] - c[1]) : 0;
+  }
+  function hearDelay(key, extra){
+    var sec = clipSeconds(key);
+    if (!sec) return 0;
+    return Math.min(3400, Math.round(sec * 1000) + (extra === undefined ? 450 : extra));
+  }
+  function setHear(key, label){
+    var hb = $('btnHear');
+    hb.dataset.word = key || '';
+    hb.classList.toggle('off', !key);
+    if (key){
+      hb.textContent = '🔊 ' + (label || 'hear it');
+      warm(key);
+    }
+  }
+  function hearLabel(key){
+    return key && key.length > 1 ? 'hear it' : 'hear ' + key;
+  }
+  function exampleFor(ch, kind){
+    var arr = kind === 'V' ? V : (kind === 'T' ? T : (kind === 'L' ? L : null));
+    if (!arr) return '';
+    var i = arr.indexOf(ch);
+    if (i < 0) return '';
+    if (kind === 'L') return compose(i, 0, 0);
+    if (kind === 'V') return compose(11, i, 0);
+    return (T_EX[i] && T_EX[i].word) || '';
+  }
+  function addSpk(el, key){
+    el.classList.add('has-spk');
+    el.setAttribute('role', 'button');
+    el.setAttribute('aria-label', 'Hear ' + key);
+    el.appendChild(mk('span', 'spk', '🔊'));
+    el.addEventListener('click', function(ev){
+      if (ev && ev.stopPropagation) ev.stopPropagation();
+      sayWord(key);
+    });
+  }
+  function buzz(ms){
+    try{ if (navigator && navigator.vibrate) navigator.vibrate(ms); }catch(e){}
+  }
+
+  /* ── game flow ── */
+  function startGame(mode, items){
+    var seed = mode === 'daily' ? dateSeed(todayKey) : Math.floor(Math.random() * 4294967296);
+    if (mode === 'rematch'){
+      var list = (items || lastRematchItems || []).slice();
+      if (!list.length) return;
+      lastRematchItems = list;
+      S = createSession('rematch', seed, {items:list});
+    } else {
+      S = createSession(mode, seed, {pack:pack});
+    }
+    S.dayKey = todayKey;
+    lastMode = mode; ended = false; locked = false;
+    startedAt = performance.now(); pausedAt = 0; pausedTotal = 0;
+    var limit = timeLimitOf(mode);
+    $('hudScore').textContent = '0';
+    $('hudCombo').textContent = 'COMBO 0';
+    $('hudCombo').classList.remove('on');
+    renderFever();
+    showBonus(0);
+    $('modeChip').textContent = mode === 'daily' ? 'DAILY' : (mode === 'rematch' ? 'REMATCH' : '60s');
+    $('qCount').textContent = mode === 'daily' ? '1 / ' + DAILY_COUNT
+      : (mode === 'rematch' ? '1 / ' + S.total : 'Q1');
+    $('timeBar').style.display = limit ? '' : 'none';
+    $('timeBar').classList.remove('low');
+    $('timeFill').style.width = '100%';
+    $('timeLeft').textContent = limit ? limit.toFixed(1) + 's' : 'no timer';
+    show('play');
+    renderQuestion();
+    if (limit) startTimer(); else stopTimer();
+  }
+  function startTimer(){
+    stopTimer();
+    var limit = timeLimitOf(S.mode);
+    timerId = setInterval(function(){
+      var cap = limit + (S.bonus || 0);          /* fever combos hand time back */
+      var left = cap - (clockNow() - startedAt - pausedTotal) / 1000;
+      if (left <= 0){ stopTimer(); endGame(); return; }
+      $('timeLeft').textContent = left.toFixed(1) + 's';
+      $('timeFill').style.width = Math.max(0, left / cap * 100) + '%';
+      $('timeBar').classList.toggle('low', left <= 10);
+    }, 80);
+  }
+  function stopTimer(){ if (timerId){ clearInterval(timerId); timerId = null; } }
+  /* 피드백을 읽고 목소리를 듣는 동안에는 60초가 홀러들지 않는다 */
+  function clockNow(){ return pausedAt || performance.now(); }
+  function pauseClock(){ if (!pausedAt) pausedAt = performance.now(); }
+  function resumeClock(){ if (pausedAt){ pausedTotal += performance.now() - pausedAt; pausedAt = 0; } }
+  function clearAdv(){ if (advTimer){ clearTimeout(advTimer); advTimer = null; } }
+  function scheduleAdv(ms){
+    clearAdv();
+    advTimer = setTimeout(function(){ advTimer = null; advance(); }, ms);
+  }
+
+  function tileJamo(ch, rom, cls, kind){
+    var t = mk('div', 'tile' + (cls ? ' ' + cls : ''));
+    t.appendChild(mk('b', null, ch));
+    if (rom !== undefined) t.appendChild(mk('small', 'rom', rom));
+    var ex = exampleFor(ch, kind);
+    if (ex && VOICE_CLIPS[ex]) addSpk(t, ex);
+    return t;
+  }
+  function tileSyl(ch, rom, cls, tap){
+    var t = mk('div', 'tile' + (cls ? ' ' + cls : ''));
+    t.appendChild(mk('b', null, ch));
+    if (rom !== undefined) t.appendChild(mk('small', 'rom', rom));
+    if (tap && VOICE_CLIPS[ch]) addSpk(t, ch);   /* 보이는 블록은 정답을 알려 주지 않는다 */
+    return t;
+  }
+  function tileBlank(cls){
+    var t = mk('div', 'tile blank' + (cls ? ' ' + cls : ''));
+    t.appendChild(mk('b', null, '?'));
+    return t;
+  }
+  function plus(){ return mk('span', 'op', '+'); }
+  function eq(){ return mk('span', 'eq', '='); }
+
+  function renderQuestion(){
+    var q = nextQuestion(S);
+    locked = false;
+    clearAdv();
+    var box = $('tiles');
+    clear(box);
+    var fb = $('feedback'), rw = $('reward');
+    fb.classList.remove('on', 'bad');
+    clear($('fbText'));
+    rw.style.display = 'none';
+    clear(rw);
+    $('nextWrap').classList.add('hide');
+    $('qCount').textContent = S.total ? (Math.min(S.index + 1, S.total) + ' / ' + S.total) : ('Q' + (S.index + 1));
+
+    /* 🔊 답을 고르기 전에는 정답을 알려 주는 소리를 내지 않는다.
+       Block Builder 분해 문제는 묻는 글자가 들어 있는 블록만 미리 들려준다. */
+    var hk = (q.kind === 'decompose' && VOICE_CLIPS[q.ch]) ? q.ch : '';
+    setHear(hk, hearLabel(hk));
+    box.dataset.speak = (S.mode !== 'daily' && q.ch && VOICE_CLIPS[q.ch]) ? q.ch : '';
+    box.classList.toggle('can-hear', !!box.dataset.speak);
+    /* 답을 누를 때 소리가 바로 나도록, 이 문제에서 나올 음성 파일을 미리 받아 둔다 (재생은 하지 않는다) */
+    var pre = [q.word, q.ch, q.answer, q.line, q.listen].concat(q.options || []);
+    for (var pw = 0; pw < pre.length; pw++) if (pre[pw] && VOICE_CLIPS[pre[pw]]) warm(pre[pw]);
+
+    var pm = $('promptMain'), ps = $('promptSub');
+    pm.innerHTML = ''; ps.innerHTML = '';
+
+    if (q.kind === 'compose'){
+      pm.innerHTML = 'Build the block';
+      ps.textContent = 'tap the block they make';
+      for (var i = 0; i < 3; i++){
+        if (i > 0) box.appendChild(plus());
+        if (i === 0) box.appendChild(tileJamo(L[q.parts.li], L_ROM[q.parts.li] === '' ? 'silent' : L_ROM[q.parts.li], '', 'L'));
+        else if (i === 1) box.appendChild(tileJamo(V[q.parts.vi], V_ROM[q.parts.vi], '', 'V'));
+        else if (q.parts.ti) box.appendChild(tileJamo(T[q.parts.ti], T_ROM[q.parts.ti], '', 'T'));
+      }
+      box.appendChild(eq());
+      box.appendChild(tileBlank('huge'));
+    } else if (q.kind === 'decompose'){
+      pm.innerHTML = 'What is the <em>' + (q.ask === 'L' ? 'first sound' : q.ask === 'V' ? 'vowel' : 'final sound') + '</em>?';
+      ps.textContent = q.ch + ' [' + q.roman + ']';
+      var big = tileSyl(q.ch, q.roman, 'huge');
+      if (VOICE_CLIPS[q.ch]) addSpk(big, q.ch);
+      box.appendChild(big);
+      var poses = mk('div', 'poses'), labels = [['initial','L'], ['vowel','V'], ['final','T']];
+      for (var j = 0; j < labels.length; j++){
+        var on = labels[j][1] === q.ask;
+        if (!on && labels[j][1] === 'T' && !q.parts.ti) continue;
+        poses.appendChild(mk('span', on ? 'on' : '', labels[j][0]));
+      }
+      box.appendChild(poses);
+    } else if (q.kind === 'wordMiss'){
+      pm.innerHTML = 'Which block is <em>missing</em>?';
+      ps.textContent = q.en;
+      for (var a = 0; a < q.syls.length; a++){
+        if (a === q.hideIndex) box.appendChild(tileBlank());
+        else box.appendChild(tileSyl(q.syls[a], q.roms[a], '', true));
+      }
+      ps.textContent = q.en + (hint ? ' · ' + q.roms.join(' · ') : '');
+    } else if (q.kind === 'wordGap'){
+      pm.innerHTML = 'Which letter is <em>missing</em>?';
+      ps.textContent = q.word + ' [' + q.fullRom + '] · ' + q.en;
+      for (var b = 0; b < q.syls.length; b++){
+        if (b !== q.target){ box.appendChild(tileSyl(q.syls[b], romanOf(q.syls[b]))); continue; }
+        var grp = mk('div', 'sylgroup');
+        var d = q.targetParts;
+        var seq = [['L', L[d.li]], ['V', V[d.vi]]];
+        if (d.ti) seq.push(['T', T[d.ti]]);
+        for (var c = 0; c < seq.length; c++){
+          if (seq[c][1] === q.answer && seq[c][0] === q.askClass) grp.appendChild(tileBlank('mini'));
+          else grp.appendChild(tileJamo(seq[c][1], jamoRoman(seq[c][1], seq[c][0]), 'mini'));
+        }
+        box.appendChild(grp);
+      }
+    } else if (q.kind === 'rematchSyl'){
+      pm.innerHTML = 'Rebuild the block you <em>missed</em>';
+      ps.textContent = 'tap the block these letters make';
+      box.appendChild(tileJamo(L[q.parts.li], L_ROM[q.parts.li] === '' ? 'silent' : L_ROM[q.parts.li], '', 'L'));
+      box.appendChild(plus());
+      box.appendChild(tileJamo(V[q.parts.vi], V_ROM[q.parts.vi], '', 'V'));
+      if (q.parts.ti){
+        box.appendChild(plus());
+        box.appendChild(tileJamo(T[q.parts.ti], T_ROM[q.parts.ti], '', 'T'));
+      }
+      box.appendChild(eq());
+      box.appendChild(tileBlank('huge'));
+    } else if (q.kind === 'rematchJamo'){
+      pm.innerHTML = 'Which letter sounds like <em>' + q.answerRoman + '</em>?';
+      ps.textContent = q.ch ? (q.ch + ' [' + q.roman + '] — tap it to hear the sound') : 'pick the letter';
+      if (q.ch){
+        var exTile = tileSyl(q.ch, q.roman, 'huge');
+        if (VOICE_CLIPS[q.ch]) addSpk(exTile, q.ch);
+        box.appendChild(exTile);
+      }
+    } else if (q.kind === 'bossScene'){
+      pm.innerHTML = 'Finish the <em>K-scene line</em>';
+      ps.textContent = q.en;
+      if (q.scene.before) box.appendChild(mk('span', 'sceneword', q.scene.before.trim()));
+      box.appendChild(tileBlank());
+      if (q.scene.after) box.appendChild(mk('span', 'sceneword', q.scene.after.trim()));
+    } else {
+      pm.innerHTML = 'Which word means <em>“' + q.en + '”</em>';
+      ps.textContent = 'tap the matching K-word';
+      for (var e = 0; e < q.answer.length; e++) box.appendChild(tileBlank());
+    }
+
+    var grid = $('options');
+    clear(grid);
+    for (var n = 0; n < q.options.length; n++){
+      (function(val, idx){
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt' + (q.optClass === 'jamo' ? ' jamo' : (q.optClass === 'word' ? ' word' : ''));
+        btn.dataset.value = val;
+        btn.setAttribute('aria-label', (idx + 1) + ': ' + (val === '' ? 'none' : val));
+        btn.appendChild(mk('span', 'num', String(idx + 1)));
+        btn.appendChild(mk('span', 'ov', val === '' ? '—' : val));
+        var rom = q.optClass === 'jamo' ? jamoRoman(val, q.askClass || 'L')
+          : (q.optClass === 'word' ? romanText(val) : romanOf(val));
+        btn.appendChild(mk('span', 'rom', rom));
+        btn.addEventListener('click', function(){ choose(val, btn); });
+        grid.appendChild(btn);
+      })(q.options[n], n);
+    }
+  }
+
+  function choose(val, btn){
+    if (!S || ended || S.done) return;
+    if (locked) return;                                /* 이미 채점됨 — 들을 시간을 빼앗지 않는다 */
+    locked = true;
+    pauseClock();                                      /* 읽고 듣는 동안 60초는 멈춘다 */
+    var q = S.q;
+    var res = submit(S, val);
+    lastOk = res.ok;
+    var buttons = $('options').children, i;
+    for (i = 0; i < buttons.length; i++){
+      var b = buttons[i];
+      if (b.dataset.value === q.answer) b.classList.add('right');
+      else if (b === btn) b.classList.add('wrong');
+      else b.classList.add('dim');
+    }
+    $('hudScore').textContent = fmt(S.score);
+    $('hudCombo').textContent = 'COMBO ' + S.combo;
+    $('hudCombo').classList.toggle('on', S.combo >= 3);
+    renderFever();
+    showBonus(res.timeBonus);
+
+    /* 고른 순간의 목소리 — Daily 는 단어, Block Builder 는 고른 블록(없으면 정답 블록),
+       보스 대사는 완성된 대사 전체 */
+    var spoken = '';
+    if (q.kind === 'bossScene') spoken = VOICE_CLIPS[q.line] ? q.line : '';
+    else if (q.word && VOICE_CLIPS[q.word]) spoken = q.word;
+    else if (q.kind === 'decompose' && VOICE_CLIPS[q.ch]) spoken = q.ch;
+    else if (res.ok) spoken = VOICE_CLIPS[q.answer] ? q.answer : '';
+    else if (VOICE_CLIPS[val]) spoken = val;
+    else if (VOICE_CLIPS[q.answer]) spoken = q.answer;
+    if (!spoken && q.listen && VOICE_CLIPS[q.listen]) spoken = q.listen;
+    var wait = hearDelay(spoken);
+
+    var fb = $('feedback'), txt = $('fbText'), rw = $('reward');
+    if (res.ok){
+      sndRight();
+      fb.classList.add('on');
+      txt.innerHTML = q.kind === 'bossScene'
+        ? ('<b>' + q.line + '</b><br>' + q.en)
+        : ('<b>' + q.answer + '</b> = ' + q.answerRoman);
+      if (q.reward){
+        rw.style.display = 'flex';
+        clear(rw);
+        rw.appendChild(mk('span', 'rwKo', q.word));
+        rw.appendChild(mk('span', 'rwRom', q.fullRom));
+        rw.appendChild(mk('span', 'rwEn', q.en));
+        scheduleAdv(Math.max(1700, wait));
+      } else {
+        scheduleAdv(Math.max(1000, wait));             /* 목소리가 끝나고 넘어간다 */
+      }
+    } else {
+      sndWrong();
+      buzz(40);
+      $('tiles').classList.add('shake');
+      setTimeout(function(){ $('tiles').classList.remove('shake'); }, 250);
+      fb.classList.add('on', 'bad');
+      txt.innerHTML = 'It is <b>' + q.answer + '</b> (' + q.answerRoman + ')<br>' + q.explain;
+      scheduleAdv(Math.max(2100, wait));
+    }
+    if (spoken) sayWord(spoken);
+
+    /* 정답을 본 뒤에는 문제의 단어·블록을 눌러도 다시 들을 수 있다 */
+    var after = (q.kind === 'bossScene' && VOICE_CLIPS[q.line]) ? q.line
+      : ((q.word && VOICE_CLIPS[q.word]) ? q.word
+      : ((q.ch && VOICE_CLIPS[q.ch]) ? q.ch
+      : (VOICE_CLIPS[q.answer] ? q.answer
+      : ((q.listen && VOICE_CLIPS[q.listen]) ? q.listen : ''))));
+    setHear(after, hearLabel(after));
+    $('tiles').dataset.speak = after;
+    $('tiles').classList.toggle('can-hear', !!after);
+    $('nextWrap').classList.remove('hide');
+  }
+
+  function advance(){
+    clearAdv();
+    resumeClock();
+    locked = false;
+    $('feedback').classList.remove('on', 'bad');
+    $('nextWrap').classList.add('hide');
+    if (!S || ended || S.done){ endGame(); return; }
+    renderQuestion();
+  }
+
+  function endGame(){
+    if (ended || !S) return;
+    ended = true;
+    stopTimer();
+    resumeClock();
+    clearAdv();
+    S.done = true;
+    sndEnd();
+    var ins = insightFor(S);
+    var rk = rankFor(S.score, S.mode);
+    $('resMode').textContent = S.mode === 'daily'
+      ? ('DAILY 10 K-WORDS · ' + packOf(S.pack).short.toUpperCase())
+      : (S.mode === 'rematch' ? '⚔️ REMATCH TRICKY' : '60S BLOCK BUILDER');
+    $('resScore').textContent = fmt(S.score);
+    $('resLine').textContent = S.correct + ' right · ' + S.wrong + ' missed · ' + accuracyOf(S) + '%' +
+      (S.maxCombo > 1 ? ' · best combo ' + S.maxCombo : '');
+    $('resStrong').textContent = ins.strongest ? labelOf(ins.strongest) : '—';
+    $('resTricky').textContent = ins.tricky ? labelOf(ins.tricky) : 'none 🎉';
+    $('resReview').innerHTML = ins.review.length
+      ? ('Letters to review: <b>' + ins.review.join('  ') + '</b>')
+      : '';
+    if (hint && S.mode === 'daily' && accuracyOf(S) >= 80){
+      var tip = document.createElement('div');
+      tip.style.cssText = 'margin-top:8px;color:#8b9ab0;font-size:11.5px;font-weight:700';
+      tip.textContent = 'Ready for hard mode? Turn romanization off at the bottom of the game screen.';
+      $('resReview').appendChild(tip);
+    }
+
+    /* debut rank, the next rung, and the revenge badge */
+    if (S.mode === 'rematch'){
+      var total = S.total || 0, cleared = S.correct;
+      var perfect = total > 0 && cleared === total;
+      $('resGrade').textContent = perfect ? '⚔️ Revenge' : 'Rematch';
+      $('resGrade').className = 'resGrade' + (perfect ? ' gold' : '');
+      $('resTop').textContent = cleared + ' / ' + total + ' tricky items cleared';
+      $('resGoal').className = 'rankGoal hide';
+      $('rankLadder').className = 'rankLadder hide';
+      $('resBadge').className = perfect ? 'badge' : 'badge hide';
+      $('resBadge').textContent = perfect
+        ? ('⚔️ Revenge complete — all ' + total + ' tricky items cleared. Badge saved for ' + todayKey + '.')
+        : ('⚔️ ' + cleared + ' / ' + total + ' cleared — the rest stay on your review list.');
+      if (perfect) set(K.badge, todayKey);
+    } else {
+      $('resGrade').textContent = rk.name;
+      $('resGrade').className = 'resGrade' + (rk.gold ? ' gold' : '');
+      $('resTop').textContent = 'Top ~' + rk.topPercent + '% — estimated from your score band';
+      $('resGoal').className = 'rankGoal';
+      $('resGoal').textContent = rk.goal;
+      $('rankLadder').className = 'rankLadder';
+      renderLadder(rk.index);
+      $('resBadge').className = 'badge hide';
+    }
+
+    var items = S.mode === 'rematch' ? [] : rematchItems(S);
+    lastTricky = items;
+    $('btnRematch').className = 'btn revenge' + (items.length ? '' : ' hide');
+    $('rematchLabel').textContent = 'Rematch Tricky';
+    $('rematchCount').textContent = items.length ? ('⚔️ ' + items.length + ' to clear') : '';
+
+    renderGrid();
+    $('shareBox').value = shareText(S);
+
+    if (S.mode === 'rush'){
+      if (S.score > best){ best = S.score; set(K.best, String(best)); }
+      renderHome();
+    } else if (S.mode === 'daily'){
+      var prev = todayResult();
+      if (!prev || S.score > prev.score) set(K.daily + todayKey, JSON.stringify({ score:S.score, correct:S.correct, at:Date.now() }));
+      addDay(todayKey);
+      renderHome();
+    }
+    show('result');
+  }
+
+  function renderLadder(idx){
+    var box = $('rankLadder');
+    clear(box);
+    for (var i = 0; i < RANKS.length; i++){
+      var e = mk('i', i < idx ? 'done' : (i === idx ? 'now' : ''));
+      e.appendChild(mk('span', 'rbar'));
+      e.appendChild(mk('small', null, RANKS[i].name));
+      box.appendChild(e);
+    }
+  }
+
+  function renderGrid(){
+    var g = $('shareGrid');
+    clear(g);
+    for (var i = 0; i < S.marks.length; i++){
+      var d = mk('span', 'sq ' + (S.marks[i] ? 'ok' : 'miss'));
+      g.appendChild(d);
+    }
+  }
+
+  /* ── result card (PNG) ── */
+  function roundRect(x, rx, ry, rw, rh, rr){
+    x.beginPath();
+    x.moveTo(rx + rr, ry);
+    x.arcTo(rx + rw, ry, rx + rw, ry + rh, rr);
+    x.arcTo(rx + rw, ry + rh, rx, ry + rh, rr);
+    x.arcTo(rx, ry + rh, rx, ry, rr);
+    x.arcTo(rx, ry, rx + rw, ry, rr);
+    x.closePath();
+  }
+  function drawCard(){
+    var W = 1080, H = 1350;
+    var c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    var x = c.getContext('2d');
+    var bg = x.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#0a1522');
+    bg.addColorStop(.55, '#080c14');
+    bg.addColorStop(1, '#101a16');
+    x.fillStyle = bg; x.fillRect(0, 0, W, H);
+    x.fillStyle = 'rgba(94,242,198,0.10)';
+    x.beginPath(); x.arc(W * .86, H * .06, 340, 0, Math.PI * 2); x.fill();
+    x.fillStyle = 'rgba(255,111,156,0.08)';
+    x.beginPath(); x.arc(W * .06, H * .96, 300, 0, Math.PI * 2); x.fill();
+
+    var dfont = '"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+    function text(str, px, weight, color, tx, ty, align){
+      x.fillStyle = color;
+      x.font = weight + ' ' + px + 'px ' + dfont;
+      x.textAlign = align || 'left';
+      x.textBaseline = 'alphabetic';
+      x.fillText(str, tx, ty);
+    }
+    var ins = insightFor(S);
+    var g = gradeFor(S.score, S.mode);
+
+    roundRect(x, 80, 88, 56, 56, 14);
+    x.fillStyle = '#5ef2c6'; x.fill();
+    text('낱', 34, '900', '#04170f', 108, 130, 'center');
+    text('NATJA', 30, '800', '#9fb0c6', 152, 126);
+    text(S.mode === 'daily' ? 'DAILY 10 K-WORDS' : '60S BLOCK BUILDER', 26, '700', '#7b8da4', 80, 214);
+
+    text(g.name, 68, '900', g.gold ? '#ffd166' : '#f2f7fd', 80, 300);
+    text('TOP ~' + g.topPercent + '% · ESTIMATE', 26, '800', '#7b8da4', 80, 346);
+    text(fmt(S.score), 186, '900', '#ffffff', 74, 470);
+    x.font = '900 186px ' + dfont;
+    var w = x.measureText(fmt(S.score)).width;
+    text('PTS', 40, '800', '#7b8da4', 90 + w, 470);
+
+    x.fillStyle = 'rgba(255,255,255,0.07)';
+    x.fillRect(80, 520, W - 160, 2);
+
+    /* emoji-free square grid */
+    var per = 5, size = 56, gap = 12;
+    var rows = Math.ceil(S.marks.length / per) || 1;
+    for (var i = 0; i < S.marks.length; i++){
+      var cx = 80 + (i % per) * (size + gap);
+      var cy = 586 + Math.floor(i / per) * (size + gap);
+      roundRect(x, cx, cy, size, size, 12);
+      x.fillStyle = S.marks[i] ? '#5ef2c6' : '#ff7a7a';
+      x.fill();
+    }
+    var afterGrid = 586 + rows * (size + gap) + 66;
+
+    text(S.correct + ' right · ' + S.wrong + ' missed · ' + accuracyOf(S) + '%' +
+         (S.maxCombo > 1 ? ' · best combo ' + S.maxCombo : ''), 34, '700', '#c3d2e3', 80, afterGrid);
+    var y = afterGrid + 78;
+    text('STRONGEST', 24, '800', '#6f8296', 80, y);
+    text(ins.strongest ? labelOf(ins.strongest) : '—', 40, '800', '#5ef2c6', 300, y);
+    y += 62;
+    text('TRICKY', 24, '800', '#6f8296', 80, y);
+    text(ins.tricky ? labelOf(ins.tricky) : 'nothing 🎉', 40, '800', '#ffd166', 300, y);
+
+    text('Read Korean in 60 seconds  ·  낱자 NATJA', 30, '700', '#7b8da4', 80, H - 108);
+    text('made by CHANII DEV', 30, '800', '#5ef2c6', 80, H - 60);
+    text('TODAY\'S K-LINE', 22, '800', '#6f8296', 80, H - 236);
+    text(kLineFor(S), 40, '800', '#ffd9e4', 80, H - 190);
+    return c;
+  }
+  function saveCard(){
+    if (!S) return;
+    try{
+      var c = drawCard();
+      var name = 'natja-' + (S.mode === 'daily' ? 'daily-' + todayKey : 'arcade') + '-' + S.score + '.png';
+      if (c.toBlob){
+        c.toBlob(function(blob){
+          try{
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url; a.download = name;
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+            flash('Card saved — share it anywhere.');
+          }catch(e){ flash('Could not save the card here.'); }
+        }, 'image/png');
+        return;
+      }
+      var a2 = document.createElement('a');
+      a2.href = c.toDataURL('image/png'); a2.download = name;
+      document.body.appendChild(a2); a2.click(); a2.remove();
+      flash('Card saved.');
+    }catch(e){ flash('Could not save the card here.'); }
+  }
+  function flash(msg){
+    var el = $('resLine');
+    if (!el) return;
+    el.textContent = msg;
+    setTimeout(function(){ if (S) $('resLine').textContent = S.correct + ' right · ' + S.wrong + ' missed · ' + accuracyOf(S) + '%'; }, 2400);
+  }
+
+  /* ── chart ── */
+  function renderChart(cls){
+    var box = cls === 'L' ? $('listL') : (cls === 'V' ? $('listV') : $('listT'));
+    clear(box);
+    var rows = chartRows(cls);
+    for (var i = 0; i < rows.length; i++){
+      (function(r){
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'crow';
+        btn.appendChild(mk('span', 'cj', r.jamo));
+        var cm = mk('span', 'cm');
+        cm.appendChild(mk('b', null, r.rom));
+        cm.appendChild(mk('small', null, r.name + (r.nameRom && r.nameRom !== r.rom ? ' · ' + r.nameRom : '')));
+        btn.appendChild(cm);
+        var ct = mk('span', 'ct', r.tip);
+        var em = mk('em');
+        var exb = mk('b', null, r.ex.word + '  ' + r.ex.rom);
+        em.appendChild(exb);
+        if (r.ex.en) em.appendChild(document.createTextNode('  ' + r.ex.en));
+        ct.appendChild(em);
+        btn.appendChild(ct);
+        btn.appendChild(mk('span', 'spk', '🔊'));
+        btn.addEventListener('click', function(){ sayWord(r.ex.word); });
+        warm(r.ex.word);
+        box.appendChild(btn);
+      })(rows[i]);
+    }
+  }
+  function openChart(){
+    renderChart('L'); renderChart('V'); renderChart('T');
+    show('chart');
+    tabTo('L');
+  }
+  function tabTo(cls){
+    var map = { L:$('tabL'), V:$('tabV'), T:$('tabT') };
+    var lists = { L:$('listL'), V:$('listV'), T:$('listT') };
+    for (var k in map){
+      map[k].classList.toggle('on', k === cls);
+      lists[k].classList.toggle('hide', k !== cls);
+    }
+  }
+
+  /* ── reset (two taps, no dialogs) ── */
+  function resetProgress(){
+    if (!resetArmed){
+      resetArmed = true;
+      $('btnReset').textContent = 'tap again to erase';
+      $('btnReset').className = 'linkbtn danger';
+      if (resetTimer) clearTimeout(resetTimer);
+      resetTimer = setTimeout(function(){
+        resetArmed = false;
+        $('btnReset').textContent = 'reset my progress';
+        $('btnReset').className = 'linkbtn';
+      }, 3500);
+      return;
+    }
+    resetArmed = false;
+    if (resetTimer) clearTimeout(resetTimer);
+    var days = loadDays(), i;
+    for (i = 0; i < days.length; i++) del(K.daily + days[i]);
+    del(K.daily + todayKey);
+    del(K.days); del(K.best); del(K.badge);
+    del('natja.best'); del('natja.mute');
+    for (i = 0; i < 8; i++) del(K.daily + shiftKey(todayKey, -i));
+    for (i = 0; i < 31; i++){                 /* scores left by the earlier Korean-only build */
+      del('natja.daily.' + shiftKey(todayKey, -i));
+    }
+    best = 0;
+    $('btnReset').textContent = 'progress erased';
+    $('btnReset').className = 'linkbtn';
+    setTimeout(function(){ $('btnReset').textContent = 'reset my progress'; }, 2200);
+    renderHome();
+  }
+
+  /* ── events ── */
+  $('btnArcade').addEventListener('click', function(){ startGame('rush'); });
+  $('btnDaily').addEventListener('click', function(){ startGame('daily'); });
+  $('packMix').addEventListener('click', function(){ setPack('mix'); });
+  $('packKpop').addEventListener('click', function(){ setPack('kpop'); });
+  $('packKdrama').addEventListener('click', function(){ setPack('kdrama'); });
+  $('btnRematch').addEventListener('click', function(){
+    if (lastTricky.length) startGame('rematch', lastTricky);
+  });
+  $('btnChart').addEventListener('click', openChart);
+  $('btnChartResult').addEventListener('click', openChart);
+  $('btnChartHome').addEventListener('click', function(){ show('home'); });
+  $('btnAgain').addEventListener('click', function(){
+    if (lastMode === 'rematch'){
+      if (lastRematchItems.length) startGame('rematch', lastRematchItems);
+      else startGame('rush');
+      return;
+    }
+    startGame(lastMode);
+  });
+  $('btnHome').addEventListener('click', function(){ stopTimer(); renderHome(); show('home'); });
+  $('btnQuitPlay').addEventListener('click', quitPlay);
+  $('btnQuitTop').addEventListener('click', quitPlay);
+  function quitPlay(){ stopTimer(); resumeClock(); ended = true; renderHome(); show('home'); }
+  $('btnChartTop').addEventListener('click', function(){ show('home'); });
+  $('btnNext').addEventListener('click', function(){ advance(); });
+  /* 🔊 다시 누르면 자동 넘김을 뒤로 미뤄 읽고 들을 시간을 벌어 준다 */
+  $('btnHear').addEventListener('click', function(){
+    var key = this.dataset.word;
+    if (!key) return;
+    sayWord(key);
+    if (S && locked && !ended) scheduleAdv(Math.max(1600, hearDelay(key, 800)));
+  });
+  /* 문제의 단어·블록 카드 자체를 눌러도 발음이 나온다 (답을 고르기 전엔 정답을 알려 주지 않는다) */
+  $('tiles').addEventListener('click', function(){
+    if (!S || ended) return;
+    var key = this.dataset.speak;
+    if (!key) return;
+    if (S.mode === 'daily' && !locked) return;
+    sayWord(key);
+    if (locked) scheduleAdv(Math.max(1600, hearDelay(key, 800)));
+  });
+  $('btnCard').addEventListener('click', saveCard);
+  $('btnSelect').addEventListener('click', function(){
+    var box = $('shareBox');
+    try{ box.focus(); box.select(); if (box.setSelectionRange) box.setSelectionRange(0, box.value.length); }catch(e){}
+    markSelected();
+  });
+  function markSelected(){
+    var note = $('selNote'), b = $('btnSelect');
+    note.textContent = 'selected!';
+    note.classList.add('on');
+    b.textContent = 'selected!';
+    b.classList.add('copied');
+    if (selTimer) clearTimeout(selTimer);
+    selTimer = setTimeout(function(){
+      note.classList.remove('on');
+      b.textContent = 'select all';
+      b.classList.remove('copied');
+    }, 1800);
+  }
+  $('shareBox').addEventListener('click', function(){ try{ this.select(); }catch(e){} markSelected(); });
+  $('tabL').addEventListener('click', function(){ tabTo('L'); });
+  $('tabV').addEventListener('click', function(){ tabTo('V'); });
+  $('tabT').addEventListener('click', function(){ tabTo('T'); });
+  $('btnHint').addEventListener('click', function(){
+    hint = !hint; set(K.hint, hint ? '1' : '0'); renderHint();
+  });
+  $('btnSound').addEventListener('click', function(){
+    mute = !mute; set(K.mute, mute ? '1' : '0'); renderSound();
+    if (!mute) sndRight();
+  });
+  $('btnReset').addEventListener('click', resetProgress);
+
+  document.addEventListener('keydown', function(e){
+    if (scr.play.classList.contains('on')){
+      var n = parseInt(e.key, 10);
+      var btns = $('options').children;
+      if (n >= 1 && n <= 4 && btns[n - 1]){ btns[n - 1].click(); e.preventDefault(); }
+      if (e.key === 'Enter' && locked){ advance(); e.preventDefault(); }
+      if (e.key === 'Escape'){ quitPlay(); }
+    }
+  });
+
+  /* ── init ── */
+  mute = get(K.mute) === '1';
+  hint = get(K.hint) !== '0';
+  pack = packOf(get(K.pack) || 'mix').id;
+  renderSound();
+  renderHint();
+  renderHome();
+})();
+</script>
+</body>
+</html>
